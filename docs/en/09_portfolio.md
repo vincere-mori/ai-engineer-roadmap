@@ -12,6 +12,18 @@ Give a short demo to someone seeing the service for the first time. Start with a
 - [ ] Task success, p95 and cost table. Label measurements that used stubs.
 - [ ] One reproducible failure, the fix and a regression test.
 
+## Before the demo
+
+Choose one case per branch and record the expected result before running.
+
+| Situation | Evidence |
+| --- | --- |
+| Code valid for 48 hours | Current article and exact duration |
+| Missing price | Handoff without an invented number |
+| "When will it arrive?" | Known order in this thread, clarification in a new one |
+| Two submissions | One ticket in storage |
+| Interrupted stream | Subscription resumes without repeating the action |
+
 ## Mock interview
 
 Answer each question before opening the notes.

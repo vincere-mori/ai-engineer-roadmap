@@ -24,6 +24,10 @@ Run twice. Supply the reference article first, then enable retrieval. Compare ou
 
 **Check.** Include one retrieval error and one generation error in the report. If a model grades the answers, compare its calls with human labels on ambiguous cases first.
 
+## Practice with 150 intents
+
+Run the [intent classifier](../../lab/README.en.md). Isolate errors between two similar topics. Compare automatic routing with a three-item shortlist. Include out-of-scope examples for rejection tests.
+
 ## Reading
 
 - [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)

@@ -23,6 +23,33 @@ RAG добавляет к вопросу найденные фрагменты �
 
 **Проверка.** Поменяй срок в справочнике, пересобери индекс и повтори вопрос. Покажи, какой документ выбрала система, что увидела модель и почему исчез старый ответ.
 
+## PostgreSQL и pgvector
+
+Сделай два варианта нарезки, например по 300 токенов без перекрытия и с перекрытием в 50 токенов. Кодируй фрагменты и запросы одной совместимой моделью. При смене модели пересобери индекс. Для локального запуска подойдёт Sentence Transformers, для внешнего API есть [руководство по эмбеддингам](https://ai.google.dev/gemini-api/docs/embeddings).
+
+В таблице `chunks` поле `embedding` имеет тип `vector(d)`, где `d` - размерность выбранной модели. Сначала выполни точный поиск. В запросе ниже `$1` - вектор вопроса, `$2` - идентификатор организации из проверенной сессии.
+
+```sql
+SELECT chunk_id, body, embedding <=> $1 AS distance
+FROM chunks
+WHERE tenant_id = $2 AND is_current
+ORDER BY embedding <=> $1
+LIMIT 5;
+```
+
+Затем добавь приближённый индекс и повтори замеры на той же базе.
+
+```sql
+CREATE INDEX chunks_cosine_idx ON chunks
+USING hnsw (embedding vector_cosine_ops);
+```
+
+Меньшая косинусная дистанция означает более близкий результат. Подбери порог на валидации. Сравни p95, долю совпадений с точным top-5 и долю вопросов с нужным документом. При фильтрации проверь, не стало ли результатов меньше пяти. Посмотри план через `EXPLAIN ANALYZE`.
+
+Для запроса "А сколько он действует?" попробуй переписать вопрос с учётом предыдущей реплики. Сохрани исходную версию, чтобы увидеть, где переписывание изменило смысл.
+
+[pgvector и HNSW](https://github.com/pgvector/pgvector) / [Разбиение текста](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter)
+
 ## Материалы
 
 - [Retrieve and re-rank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)

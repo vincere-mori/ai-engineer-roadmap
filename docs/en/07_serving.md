@@ -25,6 +25,23 @@ If no tasks succeed, report total spend and zero successes separately.
 
 **Check.** Introduce a failure in staging. Locate the slow step in one trace and show recovery after rollback.
 
+## Streaming and Langfuse
+
+Separate job creation from reading updates. `POST /ask` creates a request and returns its ID. Subscribe via `GET /requests/{id}/events`. Check ownership on both connection and reconnection.
+
+| SSE event | What the client receives |
+| --- | --- |
+| `status` | Current stage, such as "Searching the handbook" |
+| `delta` | Text fragment safe to show |
+| `done` | Validated result with sources |
+| `error` | Error code and support reference |
+
+When full validation is required, send progress only until the entire answer passes. Disconnect before `done`. Verify replay by event ID without creating a second ticket.
+
+In Langfuse, group retrieval, tool calls and generation under one trace. Add anonymized failures to an evaluation dataset. Compare two prompt versions on it, then check improvements on fresh queries.
+
+[FastAPI SSE](https://fastapi.tiangolo.com/tutorial/server-sent-events/) / [Tracing](https://langfuse.com/docs/observability/overview) / [Evaluation](https://langfuse.com/docs/evaluation/overview)
+
 ## Reading
 
 - [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)

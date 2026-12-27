@@ -27,6 +27,10 @@ Move the articles to SQLite. Keep the original function for comparison. Run the 
 
 **Check.** You can distinguish missing evidence from a storage outage in the logs. Tests never touch the external network.
 
+## Keep responsibilities separate
+
+The FastAPI route validates the request and sets the HTTP status. An `answer` function chooses retrieval or a tool. A repository loads articles, and the model client receives only the question and allowed passages. Swap SQLite for PostgreSQL and rerun the same HTTP tests without an LLM call.
+
 ## Reading
 
 - [Python tutorial](https://docs.python.org/3/tutorial/)

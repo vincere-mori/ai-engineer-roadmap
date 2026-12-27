@@ -27,6 +27,12 @@ Start with recorded responses. Then connect an available model via API or a loca
 
 **Check.** Replace "48 hours" with "24 hours" while keeping the correct source ID. The schema still passes. The next chapter covers checking the facts.
 
+## From a dictionary to a typed reply
+
+Start with the [local client](../../lab/ask.py). It attaches the source in code. For the API, define a Pydantic union discriminated by `status`. Require a real source for `answered` and a null one for `handoff`. Validate the ID against retrieved results.
+
+Move the instruction into a LangChain template. Compose `prompt | model | parser` with LCEL. Run both versions on identical queries and compare cost and parsing failures.
+
 ## Reading
 
 - [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/chapter1/1)

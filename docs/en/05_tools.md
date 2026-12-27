@@ -24,6 +24,26 @@ To practice MCP, expose order lookup on a local server. Discover it via `tools/l
 
 **Check.** The trace explains why a draft was created. Delivered orders produce no draft.
 
+## LangGraph and conversation memory
+
+A customer asks "Check order 124" and then "When will it arrive?" The second turn omits the ID. Keep it in thread state and recheck access on every lookup.
+
+| Node | Input | Next step |
+| --- | --- | --- |
+| Router | Question and current thread | Handbook, orders or clarification |
+| Retrieval | Contextualized query | Reply with evidence or hand off |
+| Orders | Order ID and session context | Reply or draft if delayed |
+| Draft | Reason and order ID | Await confirmation or cancellation |
+
+1. Define graph state, nodes and conditional edges. Start with fixed branches. Compare with ReAct, where the model chooses the next step after observing a tool result.
+2. Pass user and tenant through `ToolRuntime`. Let the model select the order number. The session determines ownership.
+3. Use a checkpointer for recovery by `thread_id`. Check thread ownership. Use persistent storage to survive process restarts.
+4. Keep explicit long-term preferences such as language separate from messages. Support inspection and deletion.
+
+**Test.** Pause before submission. Restart and resume the graph, then confirm once. A different conversation without an order ID should ask for clarification.
+
+[Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) / [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) / [Tool context](https://docs.langchain.com/oss/python/langchain/tools)
+
 ## Reading
 
 - [Function calling](https://developers.openai.com/api/docs/guides/function-calling)
