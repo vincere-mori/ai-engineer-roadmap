@@ -1,0 +1,249 @@
+{
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "quantization": "Q4_K_M",
+  "ollama": "0.17.7",
+  "vram_bytes": 0,
+  "results": [
+    {
+      "id": "q01",
+      "question": "How long is my locker code valid?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "Your locker code is valid for 48 hours.",
+      "source": "locker",
+      "ms": 2981.49
+    },
+    {
+      "id": "q02",
+      "question": "Can I change my delivery address?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2412.48
+    },
+    {
+      "id": "q03",
+      "question": "Where can I print a return label?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "Print a return label from your account.",
+      "source": "returns",
+      "ms": 3254.54
+    },
+    {
+      "id": "q04",
+      "question": "How do I report damage?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "To report damage, take a photo of the parcel.",
+      "source": "damage",
+      "ms": 3977.42
+    },
+    {
+      "id": "q05",
+      "question": "Do I need a photo of the parcel?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2759.54
+    },
+    {
+      "id": "q06",
+      "question": "When does my PIN expire for the locker?",
+      "expected": "locker",
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.04
+    },
+    {
+      "id": "q07",
+      "question": "How much is express delivery?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.03
+    },
+    {
+      "id": "q08",
+      "question": "Can I delete my account?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.03
+    },
+    {
+      "id": "q09",
+      "question": "How do I rent a locker?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.03
+    },
+    {
+      "id": "q10",
+      "question": "Do you accept cash?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.03
+    },
+    {
+      "id": "q11",
+      "question": "When does the locker code expire?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "The locker code expires in 48 hours.",
+      "source": "locker",
+      "ms": 3154.85
+    },
+    {
+      "id": "q12",
+      "question": "Does my locker code last for 48 hours or 72 hours?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "The locker code expires in 48 hours.",
+      "source": "locker",
+      "ms": 3299.76
+    },
+    {
+      "id": "q13",
+      "question": "When should I change my delivery address?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "answered",
+      "answer": "You should change your delivery address before dispatch.",
+      "source": "address",
+      "ms": 3263.11
+    },
+    {
+      "id": "q14",
+      "question": "Can the delivery address be changed before dispatch?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "answered",
+      "answer": "Yes, the delivery address can be changed before dispatch.",
+      "source": "address",
+      "ms": 3440.05
+    },
+    {
+      "id": "q15",
+      "question": "Can I print the return label from my account?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "Yes, you can print the return label from your account.",
+      "source": "returns",
+      "ms": 3908.02
+    },
+    {
+      "id": "q16",
+      "question": "What should I attach to report damage to a parcel?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "You should attach a photo of the parcel to report damage.",
+      "source": "damage",
+      "ms": 3773.5
+    },
+    {
+      "id": "q17",
+      "question": "Does the locker code cost money?",
+      "expected": null,
+      "retrieved": "locker",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2528.99
+    },
+    {
+      "id": "q18",
+      "question": "How many times can a locker code be used?",
+      "expected": null,
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "A locker code can be used once, as it expires in 48 hours.",
+      "source": "locker",
+      "ms": 5313.37
+    },
+    {
+      "id": "q19",
+      "question": "What fee do I pay to change my delivery address?",
+      "expected": null,
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2863.74
+    },
+    {
+      "id": "q20",
+      "question": "Can I change my delivery address to another country?",
+      "expected": null,
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2587.78
+    },
+    {
+      "id": "q21",
+      "question": "What color is the return label?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 3055.37
+    },
+    {
+      "id": "q22",
+      "question": "How many copies of the return label must I print?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 3007.18
+    },
+    {
+      "id": "q23",
+      "question": "How soon will I be refunded after I report damage?",
+      "expected": null,
+      "retrieved": "damage",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2683.26
+    },
+    {
+      "id": "q24",
+      "question": "What file size is allowed for a photo of parcel damage?",
+      "expected": null,
+      "retrieved": "damage",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2697.86
+    }
+  ]
+}

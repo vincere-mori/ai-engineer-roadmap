@@ -1,0 +1,14 @@
+{"id":"q11","question":"When does the locker code expire?","expected":"locker"}
+{"id":"q12","question":"Does my locker code last for 48 hours or 72 hours?","expected":"locker"}
+{"id":"q13","question":"When should I change my delivery address?","expected":"address"}
+{"id":"q14","question":"Can the delivery address be changed before dispatch?","expected":"address"}
+{"id":"q15","question":"Can I print the return label from my account?","expected":"returns"}
+{"id":"q16","question":"What should I attach to report damage to a parcel?","expected":"damage"}
+{"id":"q17","question":"Does the locker code cost money?","expected":null}
+{"id":"q18","question":"How many times can a locker code be used?","expected":null}
+{"id":"q19","question":"What fee do I pay to change my delivery address?","expected":null}
+{"id":"q20","question":"Can I change my delivery address to another country?","expected":null}
+{"id":"q21","question":"What color is the return label?","expected":null}
+{"id":"q22","question":"How many copies of the return label must I print?","expected":null}
+{"id":"q23","question":"How soon will I be refunded after I report damage?","expected":null}
+{"id":"q24","question":"What file size is allowed for a photo of parcel damage?","expected":null}

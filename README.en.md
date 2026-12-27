@@ -14,7 +14,7 @@
 
 - **No keys or installs.** Check when [search should abstain](#first-experiment).
 - **Real data.** Reproduce [routing on 4,500 queries](lab/README.en.md). The correct intent ranked first **92.47%** of the time and appeared in the top three **97.42%** of the time.
-- **Local LLM.** Connect [Ollama](lab/README.en.md#3-generate-a-grounded-answer) and see what happens when the retrieved article lacks a crucial fact.
+- **Local LLM.** [Qwen3 via Ollama](lab/README.en.md#ollama-results) handled 16 of the 19 questions it received correctly. Including retrieval, the assistant made **20 correct decisions out of 24**.
 
 ## Curriculum
 

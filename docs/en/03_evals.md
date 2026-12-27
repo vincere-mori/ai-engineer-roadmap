@@ -24,6 +24,10 @@ Run twice. Supply the reference article first, then enable retrieval. Compare ou
 
 **Check.** Include one retrieval error and one generation error in the report. If a model grades the answers, compare its calls with human labels on ambiguous cases first.
 
+## Local run review
+
+Compare `q06` and `q18` in the [Ollama run](../../lab/README.en.md#ollama-results). Supplying the reference article fixed the first case. In the second, the model already had the right article but invented a restriction. Test a retrieval synonym and an explicit citation requirement separately.
+
 ## Practice with 150 intents
 
 Run the [intent classifier](../../lab/README.en.md). Isolate errors between two similar topics. Compare automatic routing with a three-item shortlist. Include out-of-scope examples for rejection tests.

@@ -51,4 +51,51 @@ The [client](ask.py) sends only the question and retrieved article to `127.0.0.1
 - The second should return `handoff` without contacting the model.
 - Try `Does the locker code cost money?`. The article matches but contains no price. This tests the model's own judgment.
 
-[Tests](test_ask.py) use simulated HTTP responses. To check actual content, record your model's replies and run an [evaluation](../docs/en/03_evals.md).
+## Ollama results
+
+**20 of 24 decisions correct (83.3%)** in each of two local runs. Status, answer text and source matched for every question across runs. Both runs used the same questions.
+
+[First run](qwen3-1.7b.json) / [Repeat and control](qwen3-1.7b-repeat.json) / [Evaluation code](evaluate_ollama.py)
+
+We used [10 original questions](cases.jsonl) and [14 additional ones](ollama_cases.jsonl), all in English. Twelve have an answer and twelve require a handoff. Eight of the latter deliberately match an article that lacks the requested fact.
+
+| Check | Correct |
+| --- | ---: |
+| End-to-end assistant | 20/24 |
+| Qwen3 decisions alone | 16/19 |
+| Answerable questions with the right source | 9/12 |
+| Handoffs on unanswerable questions | 11/12 |
+| Of those, matches with a missing fact | 7/8 |
+
+Retrieval stopped five queries before calling the model. Four of those handoffs were correct. The script checks status and source. A manual reading confirmed that the articles supported nine of the ten substantive replies. The application supplies the text `Please contact support.`
+
+### Error analysis
+
+| Case | What happened |
+| --- | --- |
+| `q02` | The model declined an address change question. The article allows changes before dispatch. It answered the more specific `q14` correctly. |
+| `q05` | It declined a question about a photo. The label assumes a damage report, which the question leaves implicit. |
+| `q06` | Retrieval missed the article because of the word `PIN`. Given the reference article directly, Qwen3 replied "Your PIN expires in 48 hours." This control was excluded from the scores. |
+| `q18` | The model said the code was single-use. The article specifies only its lifetime. |
+
+### Setup and latency
+
+28 December 2026. Ollama 0.17.7, `qwen3:1.7b`, Q4_K_M, AMD Ryzen 5 1600 CPU, 4096-token context. We kept the existing [client](ask.py) settings. Retrieval requires two matches, `temperature=0`, `think=false`, `num_predict=160`.
+
+| Run | Median | p95 |
+| --- | ---: | ---: |
+| 1 | 3.06 s | 5.31 s |
+| 2 | 2.50 s | 4.30 s |
+
+Timing covers `ask()` for 19 sequential model-backed requests after one warm-up call. With 19 observations, nearest-rank p95 equals the maximum. This set covers four fictional articles.
+
+### Reproduce
+
+Run the first command with Ollama running and the model installed. The second recomputes metrics from recorded responses offline.
+
+```bash
+python lab/evaluate_ollama.py --output my-run.json
+python lab/evaluate_ollama.py --replay lab/qwen3-1.7b-repeat.json
+```
+
+[Client tests](test_ask.py) use simulated HTTP. [Report checks](test_ollama_report.py) use saved responses. See [chapter 3](../docs/en/03_evals.md) for the evaluation method.
