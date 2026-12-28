@@ -2,7 +2,7 @@
 
 [Curriculum](../../README.en.md) / [Русский](../ru/resources.md) / [Lab](../../lab/README.en.md)
 
-[Error analysis in marimo and Google Colab](notebooks.md) / [Free books](#free-books)
+[FAQ](notebooks.md) / [Free books](#free-books)
 
 The reading material is free. A CPU is enough for the first two exercises. Paid APIs, rented GPUs and hosted platforms are optional.
 
@@ -36,6 +36,6 @@ For retrieval, start with the RAG chapter. To test the assistant without a model
 
 ## Working without a GPU
 
-Start with [search](../../lab/desk.py) and [classification](../../lab/intents.py). Compare recorded Qwen3 decisions in the [notebook](notebooks.md). For fresh queries, [Ollama](../../lab/README.en.md#ollama-results) can also run on CPU.
+Start with [search](../../lab/desk.py) and [classification](../../lab/intents.py). Compare recorded Qwen3 decisions in the [notebook](../../lab/ollama.ipynb). For fresh queries, [Ollama](../../lab/README.en.md#ollama-results) can also run on CPU.
 
 [First chapter](01_service.md) / [Track progress](../../PROGRESS.en.md)

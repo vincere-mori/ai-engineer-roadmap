@@ -1,6 +1,8 @@
 # 2. Language models
 
-[Curriculum](../../README.en.md) / [Русский](../ru/02_llm.md)
+[Chapter 2 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/02_llm.md)
+
+> **Exercise**  |  [Validate a model response](#build)
 
 A language model predicts the next token given the context. You decide which evidence it gets, which outputs to accept and when to end a request.
 
@@ -41,4 +43,7 @@ Move the instruction into a LangChain template. Compose `prompt | model | parser
 
 ---
 
-[1. Foundations and a first API](01_service.md) / [Curriculum](../../README.en.md) / [3. Evaluation](03_evals.md)
+> [!TIP]
+> **[Go to chapter 3. Evaluation](03_evals.md)**
+
+[Back](01_service.md) / [All chapters](../../README.en.md#curriculum)

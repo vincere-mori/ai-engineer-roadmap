@@ -1,6 +1,8 @@
 # 5. Tools, agents and MCP
 
-[Curriculum](../../README.en.md) / [Русский](../ru/05_tools.md)
+[Chapter 5 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/05_tools.md)
+
+> **Exercise**  |  [Look up an order and draft a ticket](#build-two-tools)
 
 A handbook can answer "How long do you keep parcels?" For "Where is my order?" you need an order lookup. Start with two explicit routes in code.
 
@@ -47,9 +49,12 @@ A customer asks "Check order 124" and then "When will it arrive?" The second tur
 ## Reading
 
 - [Function calling](https://developers.openai.com/api/docs/guides/function-calling)
-- [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [How agents work](https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure)
 - [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
 
 ---
 
-[4. Retrieval and RAG](04_retrieval.md) / [Curriculum](../../README.en.md) / [6. Access and safety](06_safety.md)
+> [!TIP]
+> **[Go to chapter 6. Access and safety](06_safety.md)**
+
+[Back](04_retrieval.md) / [All chapters](../../README.en.md#curriculum)

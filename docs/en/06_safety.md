@@ -1,6 +1,8 @@
 # 6. Access and safety
 
-[Curriculum](../../README.en.md) / [Русский](../ru/06_safety.md)
+[Chapter 6 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/06_safety.md)
+
+> **Exercise**  |  [Check for cross-account leaks](#test-cases)
 
 Use fictional orders for two customers. Follow data from retrieval to request logs. Treat article text and model-supplied arguments as untrusted data.
 
@@ -31,4 +33,7 @@ Use fictional orders for two customers. Follow data from retrieval to request lo
 
 ---
 
-[5. Tools, agents and MCP](05_tools.md) / [Curriculum](../../README.en.md) / [7. Deployment and monitoring](07_serving.md)
+> [!TIP]
+> **[Go to chapter 7. Deployment and monitoring](07_serving.md)**
+
+[Back](05_tools.md) / [All chapters](../../README.en.md#curriculum)

@@ -1,6 +1,8 @@
 # 4. Retrieval and RAG
 
-[Curriculum](../../README.en.md) / [Русский](../ru/04_retrieval.md)
+[Chapter 4 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/04_retrieval.md)
+
+> **Exercise**  |  [Compare retrieval methods](#run-an-experiment)
 
 Retrieval-augmented generation (RAG) supplies documents alongside the question. Start with a changing delivery policy. Use 24 hours for the old locker code lifetime and 48 for the current one.
 
@@ -57,4 +59,7 @@ For "How long does it last?" rewrite the query using the previous turn. Keep the
 
 ---
 
-[3. Evaluation](03_evals.md) / [Curriculum](../../README.en.md) / [5. Tools, agents and MCP](05_tools.md)
+> [!TIP]
+> **[Go to chapter 5. Tools, agents and MCP](05_tools.md)**
+
+[Back](03_evals.md) / [All chapters](../../README.en.md#curriculum)

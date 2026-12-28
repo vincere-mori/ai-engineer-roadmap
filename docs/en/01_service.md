@@ -1,8 +1,18 @@
 # 1. Foundations and a first API
 
-[Curriculum](../../README.en.md) / [Русский](../ru/01_service.md)
+[Chapter 1 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/01_service.md)
 
-Reproduce the [experiment](../../README.en.md#first-experiment). The first version can simply return the full text of a matching article.
+> **Exercise**  |  [Test a search endpoint](#build)
+
+Try the ten search questions first. From the project root, run the last command below if you already have the repository.
+
+```bash
+git clone https://github.com/vincere-mori/ai-engineer-roadmap.git
+cd ai-engineer-roadmap
+python lab/evaluate.py
+```
+
+One matching word gives 7/10 correct decisions. Two words give 9/10 but miss the locker PIN. Compare `search(question, min_hits=2)` and `retrieve(question)` in [desk.py](../../lab/desk.py) on the same question.
 
 ## Learn
 
@@ -39,4 +49,7 @@ The FastAPI route validates the request and sets the HTTP status. An `answer` fu
 
 ---
 
-[Curriculum](../../README.en.md) / [2. Language models](02_llm.md)
+> [!TIP]
+> **[Go to chapter 2. Language models](02_llm.md)**
+
+[All chapters](../../README.en.md#curriculum)

@@ -8,15 +8,16 @@
 
 </div>
 
-**How do you build a support assistant customers can rely on?** In 12 weeks, turn a four-article search function into a service with conversation memory, order lookups and answer evaluation.
+This guide is for Python developers building their first application with a language model. The lab includes a four-article delivery handbook, a search function, an Ollama client and saved replies. You build the API and add order lookups as you work through the chapters.
 
 ## Where to start
 
-- **No keys or installs.** Check when [search should abstain](#first-experiment).
-- **Real data.** Reproduce [routing on 4,500 queries](lab/README.en.md). The correct intent ranked first **92.47%** of the time and appeared in the top three **97.42%** of the time.
-- **Local LLM.** The [Ollama assistant](lab/README.en.md#ollama-results) improved from 20/24 to **24/24** on the original questions. On all 96 cases it reached **96.9%** after tuning. See the first-pass results alongside the fixes.
+> [!TIP]
+> **[Start with chapter 1. Search and a first API](docs/en/01_service.md)**
+>
+> The first exercise uses ten questions and the Python standard library. [Notebook FAQ](docs/en/notebooks.md)
 
-[Explore the runs in marimo](docs/en/notebooks.md) / [Open in Colab, RU](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb) / [Free books](docs/en/resources.md#free-books)
+Already working with a model? Open [the evaluation chapter](docs/en/03_evals.md) or [view the saved notebook](lab/ollama.ipynb). Two versions scored 21/24 on the same set, with very different mistakes. The [full report](lab/README.en.md#ollama-results) includes first-pass results and the 93/96 score after tuning.
 
 ## Curriculum
 
@@ -52,7 +53,9 @@ python -m unittest discover -s lab
 
 The stricter rule removed three false matches but missed `q06`. The customer called the code a `PIN`. Only `locker` matched the article.
 
-**Try it.** Add a synonym for `PIN`, rerun the experiment and check that the locker rental question still gets no answer. Write five new questions before your next change. These [ten cases](lab/cases.jsonl) help debug retrieval. They say little about the quality of a deployed assistant.
+Compare `search(question, min_hits=2)` and `retrieve(question)` in [desk.py](lab/desk.py). The latter already handles the locker PIN. Check that a card PIN and a locker rental question still produce no result.
+
+**[Continue with the API exercise in chapter 1](docs/en/01_service.md#build)**
 
 ## Choose your focus
 

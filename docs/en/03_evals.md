@@ -1,6 +1,8 @@
 # 3. Evaluation
 
-[Curriculum](../../README.en.md) / [Русский](../ru/03_evals.md)
+[Chapter 3 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/03_evals.md)
+
+> **Exercise**  |  [Compare the saved runs](#local-run-review)
 
 The system can fetch the wrong article or misstate the right one. Evaluate the two steps separately to find out which one to fix.
 
@@ -26,7 +28,9 @@ Run twice. Supply the reference article first, then enable retrieval. Compare ou
 
 ## Local run review
 
-Compare `q06` and `q18` in the [Ollama run](../../lab/README.en.md#ollama-results). Supplying the reference article fixed the first case. In the second, the model already had the right article but invented a restriction. Open the [comparison notebook](notebooks.md). Compare the first and final runs on the last set. Why should a new evaluation use different questions?
+[Read the notebook with outputs](../../lab/ollama.ipynb). Both runs in the default comparison scored 21/24. Compare the cost of unnecessary handoffs and unsupported answers.
+
+Compare `q06` and `q18` in the [Ollama run](../../lab/README.en.md#ollama-results). Supplying the reference article fixed the first case. In the second, the model already had the right article but invented a restriction. Open the [comparison notebook](../../lab/ollama.ipynb). Compare the first and final runs on the last set. Why should a new evaluation use different questions?
 
 ## Practice with 150 intents
 
@@ -38,4 +42,7 @@ Run the [intent classifier](../../lab/README.en.md). Isolate errors between two 
 
 ---
 
-[2. Language models](02_llm.md) / [Curriculum](../../README.en.md) / [4. Retrieval and RAG](04_retrieval.md)
+> [!TIP]
+> **[Go to chapter 4. Retrieval and RAG](04_retrieval.md)**
+
+[Back](02_llm.md) / [All chapters](../../README.en.md#curriculum)

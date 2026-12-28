@@ -1,6 +1,8 @@
 # 9. Portfolio and interviews
 
-[Curriculum](../../README.en.md) / [Русский](../ru/09_portfolio.md)
+[Chapter 9 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/09_portfolio.md)
+
+> **Exercise**  |  [Rehearse the demo](#mock-interview)
 
 Give a short demo to someone seeing the service for the first time. Start with a delivery question. Show the article, answer and trace span where the application chose a tool or a handoff.
 
@@ -53,4 +55,7 @@ Check context length, steps per task, retries and resolution rate. Compute the t
 
 ---
 
-[8. Model selection and tuning](08_optimization.md) / [Curriculum](../../README.en.md)
+> [!TIP]
+> **[Record your project results](../../PROGRESS.en.md)**
+
+[Back](08_optimization.md) / [All chapters](../../README.en.md#curriculum)

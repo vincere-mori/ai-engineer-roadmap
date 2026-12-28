@@ -1,6 +1,8 @@
 # 7. Deployment and monitoring
 
-[Curriculum](../../README.en.md) / [Русский](../ru/07_serving.md)
+[Chapter 7 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/07_serving.md)
+
+> **Exercise**  |  [Find a slow request](#build)
 
 Customers see total waiting time. Split a request into retrieval, generation and tool calls to find the source of a delay.
 
@@ -49,4 +51,7 @@ In Langfuse, group retrieval, tool calls and generation under one trace. Add ano
 
 ---
 
-[6. Access and safety](06_safety.md) / [Curriculum](../../README.en.md) / [8. Model selection and tuning](08_optimization.md)
+> [!TIP]
+> **[Go to chapter 8. Model selection and tuning](08_optimization.md)**
+
+[Back](06_safety.md) / [All chapters](../../README.en.md#curriculum)

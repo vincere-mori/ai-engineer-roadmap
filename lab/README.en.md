@@ -2,7 +2,7 @@
 
 [Curriculum](../README.en.md) / [Русский](README.md)
 
-Three independent exercises. Run commands from the repository root.
+For a guided exercise, [start with search in chapter 1](../docs/en/01_service.md). Run the commands below from the repository root.
 
 ## 1. Intent routing
 
@@ -53,7 +53,7 @@ Try asking how long the code is valid, then how many times it can be used. Both 
 
 The assistant fixed all four original errors. Across 96 English questions it improved from **83/96 (86.5%) to 93/96 (96.9%)**. These are regression scores after tuning. The last set was also used for corrections.
 
-[Explore in marimo](../docs/en/notebooks.md) / [Open in Colab, RU](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb) / [Evaluation code](evaluate_ollama.py)
+**[View results](ollama.ipynb)** / [Run in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb) / [FAQ and local marimo setup](../docs/en/notebooks.md) / [Evaluation code](evaluate_ollama.py)
 
 | Set | Before | After | Remaining errors |
 | --- | ---: | ---: | --- |
@@ -125,3 +125,5 @@ python lab/evaluate_ollama.py --compare lab/qwen3-1.7b.json my-original.json
 The [old evaluation script](https://github.com/vincere-mori/ai-engineer-roadmap/tree/d5f405fa94fb28d31835ba1492ad2451a534e0e3/lab) reads two files. To repeat the additional baseline runs, use a separate checkout of that revision, put the selected set in `lab/cases.jsonl` and leave `lab/ollama_cases.jsonl` empty.
 
 [Client tests](test_ask.py) mock HTTP. [Report checks](test_ollama_report.py) use saved responses. See [chapter 3](../docs/en/03_evals.md) for the evaluation method.
+
+**[Return to the exercise](../docs/en/03_evals.md)**
