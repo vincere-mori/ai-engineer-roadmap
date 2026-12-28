@@ -14,7 +14,9 @@
 
 - **No keys or installs.** Check when [search should abstain](#first-experiment).
 - **Real data.** Reproduce [routing on 4,500 queries](lab/README.en.md). The correct intent ranked first **92.47%** of the time and appeared in the top three **97.42%** of the time.
-- **Local LLM.** [Qwen3 via Ollama](lab/README.en.md#ollama-results) handled 16 of the 19 questions it received correctly. Including retrieval, the assistant made **20 correct decisions out of 24**.
+- **Local LLM.** The [Ollama assistant](lab/README.en.md#ollama-results) improved from 20/24 to **24/24** on the original questions. On all 96 cases it reached **96.9%** after tuning. See the first-pass results alongside the fixes.
+
+[Explore the runs in marimo](docs/en/notebooks.md) / [Open in Colab, RU](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb) / [Free books](docs/en/resources.md#free-books)
 
 ## Curriculum
 

@@ -1,0 +1,24 @@
+{"id":"x01","question":"How many hours will the locker PIN work for?","expected":"locker"}
+{"id":"x02","question":"Is the locker code good for two days?","expected":"locker"}
+{"id":"x03","question":"What is the lifetime of a locker code?","expected":"locker"}
+{"id":"x04","question":"Is it possible to change the delivery address before it ships?","expected":"address"}
+{"id":"x05","question":"What is the deadline for editing my delivery address?","expected":"address"}
+{"id":"x06","question":"When am I allowed to update the delivery address?","expected":"address"}
+{"id":"x07","question":"Where do I go to print my return label?","expected":"returns"}
+{"id":"x08","question":"How can I get a paper return label?","expected":"returns"}
+{"id":"x09","question":"Is the return label available in my account?","expected":"returns"}
+{"id":"x10","question":"What evidence should I send with a damage report?","expected":"damage"}
+{"id":"x11","question":"What must I photograph when I report damage?","expected":"damage"}
+{"id":"x12","question":"Should I send a picture when reporting parcel damage?","expected":"damage"}
+{"id":"x13","question":"Can I reset my bank PIN at the ATM?","expected":null}
+{"id":"x14","question":"Can a second person use my locker PIN?","expected":null}
+{"id":"x15","question":"How do I renew an expired locker code?","expected":null}
+{"id":"x16","question":"Can I schedule delivery for a Saturday?","expected":null}
+{"id":"x17","question":"How many address changes are allowed before dispatch?","expected":null}
+{"id":"x18","question":"Will I get an email when I change the delivery address?","expected":null}
+{"id":"x19","question":"Can the courier bring a return label?","expected":null}
+{"id":"x20","question":"What paper size should I use to print a return label?","expected":null}
+{"id":"x21","question":"When does my return label expire?","expected":null}
+{"id":"x22","question":"Should the photo of the damaged parcel be a JPEG?","expected":null}
+{"id":"x23","question":"How long do I have to report damage?","expected":null}
+{"id":"x24","question":"Is there a phone number to report damage?","expected":null}

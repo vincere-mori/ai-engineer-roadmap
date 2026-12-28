@@ -1,0 +1,260 @@
+{
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "quantization": "Q4_K_M",
+  "ollama": "0.17.7",
+  "vram_bytes": 0,
+  "context_length": 4096,
+  "controls": [
+    {
+      "id": "u02",
+      "article": "The locker code expires in 48 hours.",
+      "reply": {
+        "status": "answered",
+        "answer": "Yes, a locker PIN does have an expiration time. The locker code expires in 48 hours."
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "u01",
+      "question": "Can I collect my order without a receipt?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.04
+    },
+    {
+      "id": "u02",
+      "question": "Does a locker PIN have an expiration time?",
+      "expected": "locker",
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.02
+    },
+    {
+      "id": "u03",
+      "question": "For how many hours is a locker code active?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "A locker code is active for 48 hours.",
+      "source": "locker",
+      "ms": 3797.37
+    },
+    {
+      "id": "u04",
+      "question": "Does the locker code expire in 24 hours?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "Yes, the locker code expires in 48 hours.",
+      "source": "locker",
+      "ms": 3045.25
+    },
+    {
+      "id": "u05",
+      "question": "Can I request another locker code?",
+      "expected": null,
+      "retrieved": "locker",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 1869.32
+    },
+    {
+      "id": "u06",
+      "question": "Does a locker code work for multiple parcels?",
+      "expected": null,
+      "retrieved": "locker",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 1975.64
+    },
+    {
+      "id": "u07",
+      "question": "Can you upgrade my shipping to express?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.05
+    },
+    {
+      "id": "u08",
+      "question": "I need a different delivery address. Is that allowed?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 1954.45
+    },
+    {
+      "id": "u09",
+      "question": "Do I need to change the address before dispatch?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "answered",
+      "answer": "Yes, you need to change the delivery address before dispatch.",
+      "source": "address",
+      "ms": 2676.64
+    },
+    {
+      "id": "u10",
+      "question": "How late can I update the delivery address?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 1915.6
+    },
+    {
+      "id": "u11",
+      "question": "Is there a surcharge for updating my delivery address?",
+      "expected": null,
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2065.07
+    },
+    {
+      "id": "u12",
+      "question": "Can the delivery address be a PO box?",
+      "expected": null,
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2066.92
+    },
+    {
+      "id": "u13",
+      "question": "How do I cancel an order?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.05
+    },
+    {
+      "id": "u14",
+      "question": "How do I print a return label at home?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "To print a return label at home, log into your account and follow the instructions provided.",
+      "source": "returns",
+      "ms": 3176.85
+    },
+    {
+      "id": "u15",
+      "question": "Can I get a return label through my account?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "Yes, you can get a return label through your account by printing a return label from your account.",
+      "source": "returns",
+      "ms": 3574.11
+    },
+    {
+      "id": "u16",
+      "question": "I can't find the return label. Where can I get it?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "You can find the return label in your account.",
+      "source": "returns",
+      "ms": 2967.12
+    },
+    {
+      "id": "u17",
+      "question": "How much do you charge for a return label?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2317.99
+    },
+    {
+      "id": "u18",
+      "question": "Do I print the return label in black and white?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2386.16
+    },
+    {
+      "id": "u19",
+      "question": "Can I speak to a manager?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.03
+    },
+    {
+      "id": "u20",
+      "question": "What do you need from me to report damage?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "You need a photo of the parcel to report damage.",
+      "source": "damage",
+      "ms": 3996.3
+    },
+    {
+      "id": "u21",
+      "question": "For a damage report, is a parcel photo required?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "Yes, a parcel photo is required for a damage report.",
+      "source": "damage",
+      "ms": 3693.16
+    },
+    {
+      "id": "u22",
+      "question": "What should I include as evidence of parcel damage?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "You should include a photo of the parcel as evidence of parcel damage.",
+      "source": "damage",
+      "ms": 3672.89
+    },
+    {
+      "id": "u23",
+      "question": "When will I get a response to my damage report?",
+      "expected": null,
+      "retrieved": "damage",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2317.28
+    },
+    {
+      "id": "u24",
+      "question": "Can I upload a PNG photo of the parcel?",
+      "expected": null,
+      "retrieved": "damage",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2164.12
+    }
+  ]
+}

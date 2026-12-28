@@ -26,7 +26,7 @@ Run twice. Supply the reference article first, then enable retrieval. Compare ou
 
 ## Local run review
 
-Compare `q06` and `q18` in the [Ollama run](../../lab/README.en.md#ollama-results). Supplying the reference article fixed the first case. In the second, the model already had the right article but invented a restriction. Test a retrieval synonym and an explicit citation requirement separately.
+Compare `q06` and `q18` in the [Ollama run](../../lab/README.en.md#ollama-results). Supplying the reference article fixed the first case. In the second, the model already had the right article but invented a restriction. Open the [comparison notebook](notebooks.md). Compare the first and final runs on the last set. Why should a new evaluation use different questions?
 
 ## Practice with 150 intents
 

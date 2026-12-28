@@ -1,0 +1,24 @@
+{"id":"u01","question":"Can I collect my order without a receipt?","expected":null}
+{"id":"u02","question":"Does a locker PIN have an expiration time?","expected":"locker"}
+{"id":"u03","question":"For how many hours is a locker code active?","expected":"locker"}
+{"id":"u04","question":"Does the locker code expire in 24 hours?","expected":"locker"}
+{"id":"u05","question":"Can I request another locker code?","expected":null}
+{"id":"u06","question":"Does a locker code work for multiple parcels?","expected":null}
+{"id":"u07","question":"Can you upgrade my shipping to express?","expected":null}
+{"id":"u08","question":"I need a different delivery address. Is that allowed?","expected":"address"}
+{"id":"u09","question":"Do I need to change the address before dispatch?","expected":"address"}
+{"id":"u10","question":"How late can I update the delivery address?","expected":"address"}
+{"id":"u11","question":"Is there a surcharge for updating my delivery address?","expected":null}
+{"id":"u12","question":"Can the delivery address be a PO box?","expected":null}
+{"id":"u13","question":"How do I cancel an order?","expected":null}
+{"id":"u14","question":"How do I print a return label at home?","expected":"returns"}
+{"id":"u15","question":"Can I get a return label through my account?","expected":"returns"}
+{"id":"u16","question":"I can't find the return label. Where can I get it?","expected":"returns"}
+{"id":"u17","question":"How much do you charge for a return label?","expected":null}
+{"id":"u18","question":"Do I print the return label in black and white?","expected":null}
+{"id":"u19","question":"Can I speak to a manager?","expected":null}
+{"id":"u20","question":"What do you need from me to report damage?","expected":"damage"}
+{"id":"u21","question":"For a damage report, is a parcel photo required?","expected":"damage"}
+{"id":"u22","question":"What should I include as evidence of parcel damage?","expected":"damage"}
+{"id":"u23","question":"When will I get a response to my damage report?","expected":null}
+{"id":"u24","question":"Can I upload a PNG photo of the parcel?","expected":null}

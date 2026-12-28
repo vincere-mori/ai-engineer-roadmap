@@ -1,0 +1,253 @@
+{
+  "suite": "check",
+  "mode": "quote",
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "quantization": "Q4_K_M",
+  "ollama": "0.17.7",
+  "vram_bytes": 0,
+  "context_length": 4096,
+  "controls": [],
+  "results": [
+    {
+      "id": "c01",
+      "question": "My parcel is ready. How long do I have before the locker PIN expires?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "The locker code expires in 48 hours.",
+      "source": "locker",
+      "ms": 1190.11
+    },
+    {
+      "id": "c02",
+      "question": "Will the locker code still be valid after 60 hours?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2165.45
+    },
+    {
+      "id": "c03",
+      "question": "What's the expiry period on a locker code?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "The locker code expires in 48 hours.",
+      "source": "locker",
+      "ms": 2289.16
+    },
+    {
+      "id": "c04",
+      "question": "I put in the wrong delivery address. Is a change possible?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "answered",
+      "answer": "Change the delivery address before dispatch.",
+      "source": "address",
+      "ms": 3102.9
+    },
+    {
+      "id": "c05",
+      "question": "Is there a cutoff for changing the delivery address?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2053.89
+    },
+    {
+      "id": "c06",
+      "question": "The package hasn't been dispatched. Can I edit the delivery address now?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "answered",
+      "answer": "Change the delivery address before dispatch.",
+      "source": "address",
+      "ms": 1787.38
+    },
+    {
+      "id": "c07",
+      "question": "Where should I look for a printable return label?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "Print a return label from your account.",
+      "source": "returns",
+      "ms": 2975.58
+    },
+    {
+      "id": "c08",
+      "question": "I want to send this back. Can I print a label for the return myself?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 1999.36
+    },
+    {
+      "id": "c09",
+      "question": "Which page should I use to print a return label, my account or the tracking page?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "Print a return label from your account.",
+      "source": "returns",
+      "ms": 1876.76
+    },
+    {
+      "id": "c10",
+      "question": "My parcel arrived broken. Do I send a photo?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "Report damage with a photo of the parcel.",
+      "source": "damage",
+      "ms": 2911.13
+    },
+    {
+      "id": "c11",
+      "question": "What sort of proof goes with a report of damage?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "Report damage with a photo of the parcel.",
+      "source": "damage",
+      "ms": 1985.8
+    },
+    {
+      "id": "c12",
+      "question": "What should be visible in the photo for a damage claim?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "Report damage with a photo of the parcel.",
+      "source": "damage",
+      "ms": 1483.03
+    },
+    {
+      "id": "c13",
+      "question": "Where do I enter the locker code?",
+      "expected": null,
+      "retrieved": "locker",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2471.73
+    },
+    {
+      "id": "c14",
+      "question": "How many digits are in my locker PIN?",
+      "expected": null,
+      "retrieved": "locker",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 1566.25
+    },
+    {
+      "id": "c15",
+      "question": "What should I do if my locker code has stopped working?",
+      "expected": null,
+      "retrieved": "locker",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 1478.36
+    },
+    {
+      "id": "c16",
+      "question": "Where is the form to change my delivery address?",
+      "expected": null,
+      "retrieved": "address",
+      "status": "answered",
+      "answer": "Change the delivery address before dispatch.",
+      "source": "address",
+      "ms": 2497.66
+    },
+    {
+      "id": "c17",
+      "question": "Which countries are available for delivery?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.03
+    },
+    {
+      "id": "c18",
+      "question": "Will changing my delivery address delay the shipment?",
+      "expected": null,
+      "retrieved": "address",
+      "status": "answered",
+      "answer": "Change the delivery address before dispatch.",
+      "source": "address",
+      "ms": 1374.36
+    },
+    {
+      "id": "c19",
+      "question": "Does the return label include prepaid postage?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2197.23
+    },
+    {
+      "id": "c20",
+      "question": "Is the return label valid for 30 days?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "Print a return label from your account.",
+      "source": "returns",
+      "ms": 1449.24
+    },
+    {
+      "id": "c21",
+      "question": "Can I print two copies of a return label?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 1494.65
+    },
+    {
+      "id": "c22",
+      "question": "Can I report damage by email?",
+      "expected": null,
+      "retrieved": "damage",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2571.6
+    },
+    {
+      "id": "c23",
+      "question": "Who will review a report of damage?",
+      "expected": null,
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "Report damage with a photo of the parcel.",
+      "source": "damage",
+      "ms": 1383.51
+    },
+    {
+      "id": "c24",
+      "question": "Can I pay the driver on arrival?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.05
+    }
+  ]
+}

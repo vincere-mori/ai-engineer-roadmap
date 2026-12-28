@@ -33,9 +33,9 @@ python lab/evaluate.py
 python -m unittest discover -s lab
 ```
 
-[Search](desk.py) counts distinct common words. Compare thresholds 1 and 2 on [ten questions](cases.jsonl). At threshold 2 the code article is lost on `q06`. Add a `PIN` synonym, then a new query about a banking PIN to test where the fix breaks.
+[Search](desk.py) counts distinct common words. Compare thresholds 1 and 2 on [ten questions](cases.jsonl). At threshold 2 the code article is lost on `q06`. Compare the original search with `retrieve()`, then try a banking PIN.
 
-## 3. Generate a grounded answer
+## 3. Answer from a retrieved article
 
 Use [Ollama](https://docs.ollama.com/quickstart) with its local server running. The first command downloads [model weights](https://ollama.com/library/qwen3:1.7b). The tests run without them.
 
@@ -45,57 +45,83 @@ python lab/ask.py "How long is my locker code valid?"
 python lab/ask.py "How much is express delivery?"
 ```
 
-The [client](ask.py) sends only the question and retrieved article to `127.0.0.1`. The model chooses an answer or handoff. The client attaches the source ID and validates JSON fields.
+The [client](ask.py) sends the question, retrieved article and its scope to local Ollama. Qwen3 judges whether that article answers the question. The client checks for unsupported details and quotes the one-sentence article verbatim when appropriate.
 
-- Check the 48-hour fact and `locker` source in the first case.
-- The second should return `handoff` without contacting the model.
-- Try `Does the locker code cost money?`. The article matches but contains no price. This tests the model's own judgment.
+Try asking how long the code is valid, then how many times it can be used. Both retrieve the same article. Only the first question has an answer.
 
 ## Ollama results
 
-**20 of 24 decisions correct (83.3%)** in each of two local runs. Status, answer text and source matched for every question across runs. Both runs used the same questions.
+The assistant fixed all four original errors. Across 96 English questions it improved from **83/96 (86.5%) to 93/96 (96.9%)**. These are regression scores after tuning. The last set was also used for corrections.
 
-[First run](qwen3-1.7b.json) / [Repeat and control](qwen3-1.7b-repeat.json) / [Evaluation code](evaluate_ollama.py)
+[Explore in marimo](../docs/en/notebooks.md) / [Open in Colab, RU](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb) / [Evaluation code](evaluate_ollama.py)
 
-We used [10 original questions](cases.jsonl) and [14 additional ones](ollama_cases.jsonl), all in English. Twelve have an answer and twelve require a handoff. Eight of the latter deliberately match an article that lacks the requested fact.
+| Set | Before | After | Remaining errors |
+| --- | ---: | ---: | --- |
+| [Original 10](cases.jsonl) and [14 more](ollama_cases.jsonl) | [20/24](qwen3-1.7b.json) | [24/24](runs/original-after.json) | None |
+| [Paraphrases](extra_cases.jsonl) | [22/24](runs/extra-before.json) | [24/24](runs/extra-after.json) | None |
+| [Hard cases](check_cases.jsonl) | [20/24](runs/check-before.json) | [22/24](runs/check-after.json) | Two unnecessary handoffs |
+| [Last set](unseen_cases.jsonl) | [21/24](runs/unseen-before.json) | [23/24](runs/unseen-after.json) | One unnecessary handoff |
 
-| Check | Correct |
-| --- | ---: |
-| End-to-end assistant | 20/24 |
-| Qwen3 decisions alone | 16/19 |
-| Answerable questions with the right source | 9/12 |
-| Handoffs on unanswerable questions | 11/12 |
-| Of those, matches with a missing fact | 7/8 |
+A correct decision requires either `answered` with the expected source or `handoff` with no source when the fact is missing. The comparison checks IDs, questions and labels. Scoring free-form prose is outside this metric.
 
-Retrieval stopped five queries before calling the model. Four of those handoffs were correct. The script checks status and source. A manual reading confirmed that the articles supported nine of the ten substantive replies. The application supplies the text `Please contact support.`
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Answerable with the right source | 38/48 | 45/48 |
+| Correct handoff on missing facts | 45/48 | 48/48 |
+| Qwen3 decisions among model calls | 69/80 | 73/84 |
+| Assistant on the original set | 83.3% | 100% |
 
-### Error analysis
+Retrieval stopped 12 of 96 requests in the new version. Qwen3 got 73 of the other 84 right. A [small vocabulary check](ask.py) blocked eight further unsupported answers, for example a question about image format when the article only asks for a photo. This heuristic can miss synonyms or block legitimate answers. Compare `retrieved`, `model_status`, `missing` and `status` in the JSON.
 
-| Case | What happened |
-| --- | --- |
-| `q02` | The model declined an address change question. The article allows changes before dispatch. It answered the more specific `q14` correctly. |
-| `q05` | It declined a question about a photo. The label assumes a damage report, which the question leaves implicit. |
-| `q06` | Retrieval missed the article because of the word `PIN`. Given the reference article directly, Qwen3 replied "Your PIN expires in 48 hours." This control was excluded from the scores. |
-| `q18` | The model said the code was single-use. The article specifies only its lifetime. |
+### Four original errors
+
+| ID | Before | After |
+| --- | --- | --- |
+| `q02` | Declined a general address change question | The scope permits a conditional answer. Change the address before dispatch. |
+| `q05` | Declined a photo question | The full quote makes the damage-report context explicit. The question itself is ambiguous. |
+| `q06` | Retrieval missed PIN | Treat PIN as a code only in a locker context. The model sees the original question. |
+| `q18` | Invented a single-use restriction | The model hands off. A lifetime says nothing about usage count. |
+
+### Generalization
+
+After the first perfect original run, [paraphrases scored 21/24](runs/extra-first.json). A later candidate scored [17/24 on hard cases](runs/check-first.json). This is why the table shows all four sets.
+
+On the [first pass over the last set](runs/unseen-first.json), the candidate scored **21/24 (87.5%)**, tied with the original client. Adding checks for address restrictions and printing options after seeing these errors raised that score to 23/24. A fresh independent set is needed to estimate generalization.
+
+Three unnecessary handoffs remain. Two questions suggest durations of 60 and 24 hours (`c02`, `u04`). The third asks about printing a return label oneself (`c08`). All three retrieved the right article.
 
 ### Setup and latency
 
-28 December 2026. Ollama 0.17.7, `qwen3:1.7b`, Q4_K_M, AMD Ryzen 5 1600 CPU, 4096-token context. We kept the existing [client](ask.py) settings. Retrieval requires two matches, `temperature=0`, `think=false`, `num_predict=160`.
+Ollama 0.17.7, `qwen3:1.7b`, Q4_K_M, AMD Ryzen 5 1600 CPU, 4096-token context. Same model digest, four fictional articles and settings across runs. Temperature 0, `think=false`, `num_predict=160`.
 
-| Run | Median | p95 |
-| --- | ---: | ---: |
-| 1 | 3.06 s | 5.31 s |
-| 2 | 2.50 s | 4.30 s |
+| Original set | Correct | Median | p95 |
+| --- | ---: | ---: | ---: |
+| [Before](qwen3-1.7b.json) | 20/24 | 3.06 s | 5.31 s |
+| [Before, repeat](qwen3-1.7b-repeat.json) | 20/24 | 2.50 s | 4.30 s |
+| [After](runs/original-after.json) | 24/24 | 1.97 s | 2.69 s |
+| [After, repeat](runs/original-after-repeat.json) | 24/24 | 1.89 s | 2.88 s |
 
-Timing covers `ask()` for 19 sequential model-backed requests after one warm-up call. With 19 observations, nearest-rank p95 equals the maximum. This set covers four fictional articles.
+Timings cover `ask()` after one warm-up, for model-backed calls only (19 before, 20 after). We used nearest-rank p95. The model now generates just a status, which changes the workload. Repeats count as the same questions.
 
 ### Reproduce
 
-Run the first command with Ollama running and the model installed. The second recomputes metrics from recorded responses offline.
+Compare recorded runs offline.
 
 ```bash
-python lab/evaluate_ollama.py --output my-run.json
-python lab/evaluate_ollama.py --replay lab/qwen3-1.7b-repeat.json
+python lab/evaluate_ollama.py --compare lab/qwen3-1.7b.json lab/runs/original-after.json
+python lab/evaluate_ollama.py --compare lab/runs/unseen-first.json lab/runs/unseen-after.json
 ```
 
-[Client tests](test_ask.py) use simulated HTTP. [Report checks](test_ollama_report.py) use saved responses. See [chapter 3](../docs/en/03_evals.md) for the evaluation method.
+For new runs, start Ollama and install the model first.
+
+```bash
+python lab/evaluate_ollama.py --output my-original.json
+python lab/evaluate_ollama.py --suite extra --output my-extra.json
+python lab/evaluate_ollama.py --suite check --output my-check.json
+python lab/evaluate_ollama.py --suite unseen --output my-last.json
+python lab/evaluate_ollama.py --compare lab/qwen3-1.7b.json my-original.json
+```
+
+The [old evaluation script](https://github.com/vincere-mori/ai-engineer-roadmap/tree/d5f405fa94fb28d31835ba1492ad2451a534e0e3/lab) reads two files. To repeat the additional baseline runs, use a separate checkout of that revision, put the selected set in `lab/cases.jsonl` and leave `lab/ollama_cases.jsonl` empty.
+
+[Client tests](test_ask.py) mock HTTP. [Report checks](test_ollama_report.py) use saved responses. See [chapter 3](../docs/en/03_evals.md) for the evaluation method.

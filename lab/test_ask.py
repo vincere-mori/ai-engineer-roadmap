@@ -19,9 +19,10 @@ class AssistantTests(unittest.TestCase):
         send.assert_not_called()
 
     def test_grounded_request(self, send):
-        send.return_value = response({"status": "answered", "answer": "48 hours."})
+        send.return_value = response({"status": "answered", "answer": "24 hours"})
         result = ask("How long is my locker code valid?", "test")
         self.assertEqual(result["source"], "locker")
+        self.assertEqual(result["answer"], "The locker code expires in 48 hours.")
         payload = json.loads(send.call_args.args[0].data)
         self.assertFalse(payload["stream"])
         self.assertIn("48 hours", payload["messages"][1]["content"])
@@ -33,8 +34,23 @@ class AssistantTests(unittest.TestCase):
         self.assertIsNone(result["source"])
         self.assertNotIn("ignore", result["answer"])
 
+    def test_details_need_evidence(self, send):
+        send.return_value = response({"status": "answered"})
+        result = ask("Should I attach a WEBP file to a damage report?", "test")
+        self.assertEqual(result["model_status"], "answered")
+        self.assertEqual(result["status"], "handoff")
+        self.assertEqual(result["missing"], "file")
+        self.assertIsNone(result["source"])
+
+    def test_pin_preserves_original_question(self, send):
+        send.return_value = response({"status": "answered"})
+        result = ask("When does my locker PIN expire?", "test")
+        self.assertEqual(result["source"], "locker")
+        payload = json.loads(send.call_args.args[0].data)
+        self.assertIn("locker PIN", payload["messages"][1]["content"])
+
     def test_invalid_reply(self, send):
-        send.return_value = response({"status": "answered", "answer": ""})
+        send.return_value = response({"status": "maybe"})
         with self.assertRaises(ValueError):
             ask("Where is the return label?", "test")
 

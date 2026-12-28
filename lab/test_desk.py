@@ -1,6 +1,6 @@
 import unittest
 
-from desk import search
+from desk import retrieve, search
 
 
 class SearchTests(unittest.TestCase):
@@ -22,3 +22,8 @@ class SearchTests(unittest.TestCase):
     def test_threshold_tradeoff(self):
         self.assertEqual(search("When does my locker PIN expire?", 1), "locker")
         self.assertIsNone(search("When does my locker PIN expire?", 2))
+
+    def test_pin_alias_needs_context(self):
+        self.assertEqual(retrieve("When does my locker PIN expire?"), "locker")
+        self.assertIsNone(retrieve("My bank PIN expires tomorrow"))
+        self.assertIsNone(retrieve("PIN PIN"))

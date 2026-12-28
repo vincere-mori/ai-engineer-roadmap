@@ -1,0 +1,24 @@
+{"id":"c01","question":"My parcel is ready. How long do I have before the locker PIN expires?","expected":"locker"}
+{"id":"c02","question":"Will the locker code still be valid after 60 hours?","expected":"locker"}
+{"id":"c03","question":"What's the expiry period on a locker code?","expected":"locker"}
+{"id":"c04","question":"I put in the wrong delivery address. Is a change possible?","expected":"address"}
+{"id":"c05","question":"Is there a cutoff for changing the delivery address?","expected":"address"}
+{"id":"c06","question":"The package hasn't been dispatched. Can I edit the delivery address now?","expected":"address"}
+{"id":"c07","question":"Where should I look for a printable return label?","expected":"returns"}
+{"id":"c08","question":"I want to send this back. Can I print a label for the return myself?","expected":"returns"}
+{"id":"c09","question":"Which page should I use to print a return label, my account or the tracking page?","expected":"returns"}
+{"id":"c10","question":"My parcel arrived broken. Do I send a photo?","expected":"damage"}
+{"id":"c11","question":"What sort of proof goes with a report of damage?","expected":"damage"}
+{"id":"c12","question":"What should be visible in the photo for a damage claim?","expected":"damage"}
+{"id":"c13","question":"Where do I enter the locker code?","expected":null}
+{"id":"c14","question":"How many digits are in my locker PIN?","expected":null}
+{"id":"c15","question":"What should I do if my locker code has stopped working?","expected":null}
+{"id":"c16","question":"Where is the form to change my delivery address?","expected":null}
+{"id":"c17","question":"Which countries are available for delivery?","expected":null}
+{"id":"c18","question":"Will changing my delivery address delay the shipment?","expected":null}
+{"id":"c19","question":"Does the return label include prepaid postage?","expected":null}
+{"id":"c20","question":"Is the return label valid for 30 days?","expected":null}
+{"id":"c21","question":"Can I print two copies of a return label?","expected":null}
+{"id":"c22","question":"Can I report damage by email?","expected":null}
+{"id":"c23","question":"Who will review a report of damage?","expected":null}
+{"id":"c24","question":"Can I pay the driver on arrival?","expected":null}

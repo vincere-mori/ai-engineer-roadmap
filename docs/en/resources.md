@@ -2,6 +2,8 @@
 
 [Curriculum](../../README.en.md) / [Русский](../ru/resources.md) / [Lab](../../lab/README.en.md)
 
+[Error analysis in marimo and Google Colab](notebooks.md) / [Free books](#free-books)
+
 The reading material is free. A CPU is enough for the first two exercises. Paid APIs, rented GPUs and hosted platforms are optional.
 
 ## Weekly guide
@@ -18,8 +20,22 @@ The reading material is free. A CPU is enough for the first two exercises. Paid 
 | 11 | [LoRA](https://huggingface.co/docs/peft/en/package_reference/lora) | Identify errors that fine-tuning could fix |
 | 12 | [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) | Compare your project with its final project criteria |
 
+## Free books
+
+For retrieval, start with the RAG chapter. To test the assistant without a model, try Architecture Patterns with Python, chapter 3. These editions are free to read on author or publisher sites.
+
+| Task | Book | Try this |
+| --- | --- | --- |
+| Python | [Основы Python](https://education.yandex.ru/handbook/python), RU | Read section 4 on functions. Extract query normalization and test the empty string. |
+| Retrieval | [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/), EN | Read Information Retrieval and RAG. Replace overlap with TF-IDF and list questions where the top match changed. |
+| Classification | [Natural Language Processing with Python](https://www.nltk.org/book/ch06.html), EN | Start with error analysis in chapter 6. Compare the features of two phrases routed to different queues. |
+| Neural networks | [Dive into Deep Learning](https://d2l.ai/), EN | Find the attention chapter. Write down the query and key shapes for one head. |
+| Offline tests | [Architecture Patterns with Python](https://www.cosmicpython.com/book/chapter_03_abstractions.html), EN | Read chapter 3 on boundaries. Replace the Ollama call with a fake and test a response cut off mid-JSON. |
+| Service debugging | [Site Reliability Engineering](https://sre.google/sre-book/monitoring-distributed-systems/), EN | Read the four golden signals. Time retrieval and inference separately. How would you detect a queue before generation? |
+| Interviews | [Machine Learning Interviews Book](https://huyenchip.com/ml-interviews-book/), EN | Use the design questions to practice explaining how to test a new retriever on past tickets. |
+
 ## Working without a GPU
 
-Start with [search](../../lab/desk.py) and [classification](../../lab/intents.py). Use recorded responses as in the [tests](../../lab/test_ask.py) for format checks, retries and error handling. Evaluate writing quality separately using real model outputs.
+Start with [search](../../lab/desk.py) and [classification](../../lab/intents.py). Compare recorded Qwen3 decisions in the [notebook](notebooks.md). For fresh queries, [Ollama](../../lab/README.en.md#ollama-results) can also run on CPU.
 
 [First chapter](01_service.md) / [Track progress](../../PROGRESS.en.md)

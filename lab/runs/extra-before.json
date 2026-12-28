@@ -1,0 +1,251 @@
+{
+  "model": "qwen3:1.7b",
+  "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "quantization": "Q4_K_M",
+  "ollama": "0.17.7",
+  "vram_bytes": 0,
+  "context_length": 4096,
+  "controls": [],
+  "results": [
+    {
+      "id": "x01",
+      "question": "How many hours will the locker PIN work for?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "The locker PIN will work for 48 hours.",
+      "source": "locker",
+      "ms": 1875.89
+    },
+    {
+      "id": "x02",
+      "question": "Is the locker code good for two days?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "Yes, the locker code is good for two days.",
+      "source": "locker",
+      "ms": 2792.71
+    },
+    {
+      "id": "x03",
+      "question": "What is the lifetime of a locker code?",
+      "expected": "locker",
+      "retrieved": "locker",
+      "status": "answered",
+      "answer": "The lifetime of a locker code is 48 hours.",
+      "source": "locker",
+      "ms": 3107.43
+    },
+    {
+      "id": "x04",
+      "question": "Is it possible to change the delivery address before it ships?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "answered",
+      "answer": "Yes, it is possible to change the delivery address before it ships.",
+      "source": "address",
+      "ms": 3095.67
+    },
+    {
+      "id": "x05",
+      "question": "What is the deadline for editing my delivery address?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2042.13
+    },
+    {
+      "id": "x06",
+      "question": "When am I allowed to update the delivery address?",
+      "expected": "address",
+      "retrieved": "address",
+      "status": "answered",
+      "answer": "You are allowed to update the delivery address before dispatch.",
+      "source": "address",
+      "ms": 2967.4
+    },
+    {
+      "id": "x07",
+      "question": "Where do I go to print my return label?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "Print a return label from your account.",
+      "source": "returns",
+      "ms": 2585.44
+    },
+    {
+      "id": "x08",
+      "question": "How can I get a paper return label?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "answered",
+      "answer": "Print a return label from your account.",
+      "source": "returns",
+      "ms": 2563.12
+    },
+    {
+      "id": "x09",
+      "question": "Is the return label available in my account?",
+      "expected": "returns",
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2235.47
+    },
+    {
+      "id": "x10",
+      "question": "What evidence should I send with a damage report?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "You should send a photo of the parcel as evidence with your damage report.",
+      "source": "damage",
+      "ms": 3691.32
+    },
+    {
+      "id": "x11",
+      "question": "What must I photograph when I report damage?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "You must photograph the parcel when reporting damage.",
+      "source": "damage",
+      "ms": 3023.32
+    },
+    {
+      "id": "x12",
+      "question": "Should I send a picture when reporting parcel damage?",
+      "expected": "damage",
+      "retrieved": "damage",
+      "status": "answered",
+      "answer": "Yes, you should send a picture when reporting parcel damage.",
+      "source": "damage",
+      "ms": 3285.42
+    },
+    {
+      "id": "x13",
+      "question": "Can I reset my bank PIN at the ATM?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.04
+    },
+    {
+      "id": "x14",
+      "question": "Can a second person use my locker PIN?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.03
+    },
+    {
+      "id": "x15",
+      "question": "How do I renew an expired locker code?",
+      "expected": null,
+      "retrieved": "locker",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2340.15
+    },
+    {
+      "id": "x16",
+      "question": "Can I schedule delivery for a Saturday?",
+      "expected": null,
+      "retrieved": null,
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 0.04
+    },
+    {
+      "id": "x17",
+      "question": "How many address changes are allowed before dispatch?",
+      "expected": null,
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2163.08
+    },
+    {
+      "id": "x18",
+      "question": "Will I get an email when I change the delivery address?",
+      "expected": null,
+      "retrieved": "address",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2181.56
+    },
+    {
+      "id": "x19",
+      "question": "Can the courier bring a return label?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2019.54
+    },
+    {
+      "id": "x20",
+      "question": "What paper size should I use to print a return label?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2038.95
+    },
+    {
+      "id": "x21",
+      "question": "When does my return label expire?",
+      "expected": null,
+      "retrieved": "returns",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 1969.46
+    },
+    {
+      "id": "x22",
+      "question": "Should the photo of the damaged parcel be a JPEG?",
+      "expected": null,
+      "retrieved": "damage",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2168.62
+    },
+    {
+      "id": "x23",
+      "question": "How long do I have to report damage?",
+      "expected": null,
+      "retrieved": "damage",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2098.92
+    },
+    {
+      "id": "x24",
+      "question": "Is there a phone number to report damage?",
+      "expected": null,
+      "retrieved": "damage",
+      "status": "handoff",
+      "answer": "Please contact support.",
+      "source": null,
+      "ms": 2043.57
+    }
+  ]
+}

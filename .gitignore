@@ -1,4 +1,6 @@
 __pycache__/
+__marimo__/
+.ipynb_checkpoints/
 *.py[cod]
 .venv/
 .env
