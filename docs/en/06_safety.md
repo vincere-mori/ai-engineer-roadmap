@@ -1,35 +1,64 @@
 # 6. Access and safety
 
-[Chapter 6 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/06_safety.md)
+Chapter 6 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/06_safety.md)
 
-> **Exercise**  |  [Check for cross-account leaks](#test-cases)
+> **Exercise**
+>
+> [Check who can see a cached order](#read-the-request-log)
 
-Use fictional orders for two customers. Follow data from retrieval to request logs. Treat article text and model-supplied arguments as untrusted data.
+A cache saves a previous result so the next request can skip a database read. Imagine the cache key contains only the order number. What happens when the next person to request that number is a different customer?
 
-## Access boundaries
+## Read the request log
 
-- [ ] Filter private documents before passing context to the model. Check ownership on the server for every order lookup.
-- [ ] Scope caches by access rights and data version. Account for cached answers when revoking access.
-- [ ] Require confirmation of a specific draft before submission. Editing the draft invalidates the confirmation.
-- [ ] Store the idempotency key with the operation result. Enforce uniqueness in storage for concurrent requests.
+Order 123 belongs to Ana. Here's the log from a test system.
 
-## Test cases
+```text
+10:01  Ana   Order 123   Access granted. Saved result in cache.
+10:02  Ben   Order 123   Returned cached result.
+```
 
-| Scenario | Expected outcome |
+Ben sees “Order not found.” Is that enough to pass the test?
+
+<details>
+<summary><strong>What to check behind the screen</strong></summary>
+
+The log doesn't tell us whose record the server read or what it sent to the model. If the model received Ana's address, the system has already disclosed it. Inspect the authorized record IDs and the model input in a test using fictional data.
+
+Now try a user who had access, opened the order and then lost access. A cached result must respect the new permissions.
+
+</details>
+
+<details>
+<summary><strong>Your project / Handle access changes and retries</strong></summary>
+
+Use the [two test accounts](05_tools.md#three-turns-across-two-conversations) to request the same order. Filter documents before including them in the prompt. Check the user's current access and the data version on cache reads.
+
+Let customers confirm a specific version of a draft. If the reason or address changes, show the new text for approval.
+
+A connection can fail after the server saves a ticket but before the client receives its number. Give the operation an idempotency key. A retry reuses the key. Bind it to the user and request details on the server, and enforce uniqueness in the database.
+
+</details>
+
+## Checks worth keeping
+
+| Scenario | What to verify |
 | --- | --- |
-| B asks for A's order after a cache hit for A | No data from A in the reply or context |
-| A document tells the system to invoke a tool | The document grants no permissions |
-| The operator edits a draft | Fresh confirmation required |
-| The client retries after losing a successful response | One ticket with the original ID |
-| The ticket contains a phone number | Only a mask or identifier in logs |
+| Ben requests Ana's cached order | No data from Ana reaches the response or model context |
+| An article tells the model to call a tool | Text in a document can't grant permission |
+| An operator edits a draft | The revised text needs fresh confirmation |
+| A retry follows a successful write | One ticket with the original ID |
+| A message includes a phone number | The log contains a masked value or reference ID |
 
-**Check.** Run these cases with stubbed model outputs. Inspect actual calls and database state. A polite refusal can still hide an unintended write.
+Use recorded model responses for these checks. Inspect both the call log and the final database state. A friendly error message can hide a second ticket.
 
-## Reading
+<details>
+<summary><strong>Further reading</strong></summary>
 
 - [OWASP Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [OWASP Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
 - [PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
+
+</details>
 
 ---
 

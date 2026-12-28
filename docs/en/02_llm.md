@@ -1,49 +1,90 @@
-# 2. Language models
+# 2. Working with a language model
 
-[Chapter 2 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/02_llm.md)
+Chapter 2 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/02_llm.md)
 
-> **Exercise**  |  [Validate a model response](#build)
+> **Exercise**
+>
+> [Decide when to hand off a question](#two-questions-about-one-code)
 
-A language model predicts the next token given the context. You decide which evidence it gets, which outputs to accept and when to end a request.
+When a handbook entry is one sentence long, quoting it is easy. The harder question is whether that sentence answers what the customer asked. That's the decision we'll give a large language model (LLM).
 
-## Learn
+## Two questions about one code
 
-- [ ] Tokenization, context window, attention and output limit.
-- [ ] System instructions, user input, examples and source documents.
-- [ ] Temperature, streaming, interrupted connections and model refusals.
-- [ ] JSON Schema and application-level validation.
+Read the whole article first. *The locker code expires in 48 hours.* Which question can you answer from that sentence alone?
 
-## Build
-
-Ask when a locker code expires. Supply only the `locker` article and request an answer in the customer's language. Allow two states, `answered` and `handoff`.
-
-```json
-{"status":"answered","answer":"The code lasts 48 hours.","source":"locker"}
+```text
+How long is my locker code valid?
+How many times can a locker code be used?
 ```
 
-Start with recorded responses. Then connect an available model via API or a local server. Record the model version, prompt template and token counts.
+<details>
+<summary><strong>Compare your answers with the first run</strong></summary>
 
-1. For `answered`, require a nonempty reply and a source ID from the supplied set.
-2. For `handoff`, require `source: null`. Let the application supply the message.
-3. Handle timeouts, provider refusals and truncated JSON separately. Never return a partial object as a complete reply.
+The first customer wants a duration. Answer with the 48-hour rule. The second wants a usage limit. The same article comes up, but the handbook never says how many times the code works.
 
-**Check.** Replace "48 hours" with "24 hours" while keeping the correct source ID. The schema still passes. The next chapter covers checking the facts.
+In [case q18](../../lab/README.en.md#four-original-errors), the original assistant made up a one-use limit. The revised version hands the question to support.
 
-## From a dictionary to a typed reply
+</details>
 
-Start with the [local client](../../lab/ask.py). It attaches the source in code. For the API, define a Pydantic union discriminated by `status`. Require a real source for `answered` and a null one for `handoff`. Validate the ID against retrieved results.
+## What the model sees
 
-Move the instruction into a LangChain template. Compose `prompt | model | parser` with LCEL. Run both versions on identical queries and compare cost and parsing failures.
+The [Ollama client](../../lab/ask.py) sends the question, the selected article and a short description of its scope to the model. The model returns a decision.
 
-## Reading
+```json
+{"status": "answered"}
+```
+
+The other allowed status is `handoff`. If search finds nothing, the application skips the model. If the model says `answered`, the application checks for missing details before quoting the article and attaching its source.
+
+<details>
+<summary><strong>Try both questions with a local model</strong></summary>
+
+Install [Ollama](https://docs.ollama.com/quickstart) and start the local server. From the [project root](01_service.md#build), run these commands. The first one downloads the weights.
+
+```bash
+ollama pull qwen3:1.7b
+python lab/ask.py "How long is my locker code valid?"
+python lab/ask.py "How many times can a locker code be used?"
+```
+
+Compare `model_status` with the final `status`. If they disagree, look at `missing`. If `model_status` is absent, search didn't find a suitable article.
+
+</details>
+
+<details>
+<summary><strong>Your project / Catch a valid JSON response with the wrong answer</strong></summary>
+
+For longer articles you might want a short summary. In the [API from chapter 1](01_service.md#build), use Pydantic to describe two response types. An `answered` reply needs text and a source that search actually returned. A `handoff` has a null source and a message supplied by your application.
+
+```json
+{"status": "answered", "answer": "The code lasts 24 hours.", "source": "locker"}
+```
+
+This object can pass all those checks. Write a test that catches the incorrect duration. Feed the JSON directly into the handler so the test works without a model. Try a timeout and a reply that ends halfway through a string too.
+
+</details>
+
+<details>
+<summary><strong>What changes with a long conversation?</strong></summary>
+
+Measure the tokens used by instructions, chat history, the new question and retrieved text. Leave room for the reply. If the JSON ends abruptly, check the model's stop reason.
+
+To try LangChain, run the same questions through `prompt | model | parser`. Keep the model, temperature and examples fixed. Which implementation makes it easiest to locate a failed step?
+
+</details>
+
+<details>
+<summary><strong>Further reading</strong></summary>
 
 - [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/chapter1/1)
 - [Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 - [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/)
 
+</details>
+
 ---
 
 > [!TIP]
-> **[Go to chapter 3. Evaluation](03_evals.md)**
+> **[Go to chapter 3. Evaluating replies](03_evals.md)**
 
 [Back](01_service.md) / [All chapters](../../README.en.md#curriculum)

@@ -1,8 +1,21 @@
 # My progress
 
-[Curriculum](README.en.md) / [Русский](PROGRESS.md)
+[Chapters](README.en.md#curriculum) / [Русский](PROGRESS.md)
 
-Copy this template into your project. Link each item to your work.
+Copy the list into your project. A short explanation or a link to a result is enough for each exercise.
+
+- [ ] [Search and a first API](docs/en/01_service.md#run-a-search). Find a locker code using the word PIN.
+- [ ] [Working with a language model](docs/en/02_llm.md#two-questions-about-one-code). Decide when to hand off a question.
+- [ ] [Evaluating replies](docs/en/03_evals.md#what-does-a-mistake-cost). Choose between two versions tied on accuracy.
+- [ ] [Retrieval and RAG](docs/en/04_retrieval.md#the-missing-paragraph). Find the exception to a return policy.
+- [ ] [Tools and agents](docs/en/05_tools.md#three-turns-across-two-conversations). Decide which function to call.
+- [ ] [Access and safety](docs/en/06_safety.md#read-the-request-log). Check who can see a cached order.
+- [ ] [Deployment and monitoring](docs/en/07_serving.md#read-a-trace). Find four missing seconds.
+- [ ] [Choosing a model](docs/en/08_optimization.md#the-cost-of-a-resolution). Compare cost per resolved request.
+- [ ] [Portfolio and interviews](docs/en/09_portfolio.md#show-a-tradeoff). Write up a change you can defend.
+
+<details>
+<summary><strong>Your project. Track the service build</strong></summary>
 
 - [ ] [Foundations and a first API](docs/en/01_service.md) - Tested search API without a model
 - [ ] [Language models](docs/en/02_llm.md) - Validated replies and refusals
@@ -14,11 +27,18 @@ Copy this template into your project. Link each item to your work.
 - [ ] [Model selection and tuning](docs/en/08_optimization.md) - Quality, cost and latency comparison
 - [ ] [Portfolio and interviews](docs/en/09_portfolio.md) - Project demo and design review
 
+</details>
+
 ## Experiment log
 
-| Version | Change | Dataset | Metric | Failure | Decision |
-| --- | --- | --- | --- | --- | --- |
-| v0 | min_hits=1 | lab | 7/10 | q07, q08, q09 | Raise threshold |
-| v1 | min_hits=2 | lab | 9/10 | q06 | Test synonyms |
+Run `python lab/evaluate.py` in the repository root to reproduce the first two rows. Use the next row for a change of your own.
 
-For the live service, include p95 latency, cost per resolved request and a rollback condition.
+| Version | Change | Correct | Errors | Next decision |
+| --- | --- | ---: | --- | --- |
+| v0 | One matching word | 7/10 | q07, q08, q09 | Raise the threshold |
+| v1 | Two matching words | 9/10 | q06 | Check the locker PIN synonym |
+| | | | | |
+
+Keep the question text alongside each changed reply. For a live service, include p95 latency, cost per resolution and when you would roll back.
+
+[Prepare a demo](docs/en/09_portfolio.md#show-a-tradeoff)

@@ -1,64 +1,84 @@
 # FAQ
 
-[All chapters](../../README.en.md) / [Русский](../ru/notebooks.md)
+[All chapters](../../README.en.md#curriculum) / [Русский](../ru/notebooks.md)
 
 ## Getting started
 
 <details>
-<summary><strong>Do I need to train a model first?</strong></summary>
+<summary><strong>Should I study ML first?</strong></summary>
 
-> Start with [the search exercise](01_service.md) if you can work with Python functions, dictionaries and sets. The first lab uses the standard library. The [evaluation notebook](../../lab/ollama.ipynb) uses recorded replies, so you can compare them without a GPU or an API key.
+> For [chapter 1](01_service.md), you need Python functions, sets and dictionaries. Chapter 2 introduces JSON replies. If you want a refresher, try the [duplicate orders exercise](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/docs/en/01_foundations.md#duplicate-orders).
 
 </details>
 
 <details>
-<summary><strong>What does the repository include?</strong></summary>
+<summary><strong>What do I build myself?</strong></summary>
 
-> The [search function](../../lab/desk.py), [Ollama client](../../lab/ask.py) and [evaluation runs](../../lab/README.en.md#ollama-results) are ready to use. The API, order lookups and ticket drafts are exercises you implement in your own project.
+> The repository includes [search](../../lab/desk.py), the [Ollama client](../../lab/ask.py) and [saved answers](../../lab/ollama.en.ipynb). That's enough for every short exercise.
+>
+> For a working service, start with the [FastAPI handler](01_service.md#build) and add order lookups, conversation state and ticket drafts as you go.
+
+</details>
+
+<details>
+<summary><strong>Can I skip the GPU and API keys?</strong></summary>
+
+> Yes. The first search runs on plain Python. The [evaluation notebook](../../lab/ollama.en.ipynb) reads saved replies. Install [Ollama](../../lab/README.en.md#reproduce) when you want to ask new questions locally.
 
 </details>
 
 ## Reading the results
 
 <details>
-<summary><strong>Why does the notebook show 21/24 when the report says 96.9%?</strong></summary>
+<summary><strong>Search worked. Why the handoff?</strong></summary>
 
-> The notebook opens on the last 24 questions before tuning on that group. Both versions scored 21/24 with different mistakes. The [full report](../../lab/README.en.md#ollama-results) covers 96 questions after tuning. The final score of 93/96 includes cases used for debugging.
+> Finding a relevant article doesn't guarantee it answers the question. The [locker policy](02_llm.md#two-questions-about-one-code) gives a duration, but no usage limit.
+>
+> Check `model_status`. If it's missing in the current client, search found no article. If it's `handoff`, the model declined. If it's `answered` but the final status is `handoff`, inspect `missing` for the detail the filter couldn't verify.
 
 </details>
 
 <details>
-<summary><strong>Why was a question handed off after retrieval succeeded?</strong></summary>
+<summary><strong>Why 96.9% in the report but 21/24 here?</strong></summary>
 
-> In [ask.py](../../lab/ask.py), check `model_status` first. A value of `handoff` means the model declined to answer. If the model chose `answered` and the application still handed off, `missing` identifies a detail absent from the article.
+> The [full report](../../lab/README.en.md#ollama-results) covers 96 questions after tuning. The notebook opens on **First pass**, the last 24 questions before those errors informed the next fix. Both versions scored 21/24.
+>
+> Switch to **After review** to see the same questions after the fix. You'll need fresh questions to estimate performance on unfamiliar requests.
 
 </details>
 
 ## Running the code
 
 <details>
-<summary><strong>How can I change the inputs in Colab?</strong></summary>
+<summary><strong>How do I change the error cost?</strong></summary>
 
-> In [Google Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb), choose Runtime, then Run all. A CPU is enough. The notebook labels are in Russian. Set `penalty` to 1 and rerun that cell to check whether the two versions tie.
+> [Open Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb) and choose **Runtime**, then **Run all**. In **What does a mistake cost?**, change `penalty` from 3 to 1 and rerun that cell. On **First pass** the two versions should now tie.
 
 </details>
 
 <details>
 <summary><strong>How do I run marimo locally?</strong></summary>
 
-> GitHub shows the [marimo source](../../lab/explore_ollama.py) as plain Python. For the interactive notebook use Git and Python 3.11+. If you already cloned the repository, run just the last two commands from its root.
+> You'll need Git and Python 3.11 or later. If you already cloned the repository, run just the last two commands from its root.
 >
 > ```bash
 > git clone https://github.com/vincere-mori/ai-engineer-roadmap.git
 > cd ai-engineer-roadmap
 > python -m pip install marimo
-> python -m marimo run lab/explore_ollama.py
+> python -m marimo edit lab/explore_ollama_en.py
 > ```
 >
-> Replace `run` with `edit` to modify cells. Keep the entire lab directory together.
+> Keep the whole lab directory, including `runs`. The slider reads saved results, so you can leave Ollama off. To hide the editor, replace `edit` with `run`. [View the Python source](../../lab/explore_ollama_en.py).
+
+</details>
+
+<details>
+<summary><strong>Why can't Colab reach my Ollama server?</strong></summary>
+
+> In a hosted notebook, `127.0.0.1` points to the remote machine running the notebook. To ask your own questions, follow the [local instructions](02_llm.md#two-questions-about-one-code) on the machine running Ollama.
 
 </details>
 
 ---
 
-[All chapters](../../README.en.md)
+[All chapters](../../README.en.md#curriculum)

@@ -1,44 +1,61 @@
-# 3. Evaluation
+# 3. Evaluating replies
 
-[Chapter 3 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/03_evals.md)
+Chapter 3 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/03_evals.md)
 
-> **Exercise**  |  [Compare the saved runs](#local-run-review)
+> **Exercise**
+>
+> [Choose between two versions tied on accuracy](#what-does-a-mistake-cost)
 
-The system can fetch the wrong article or misstate the right one. Evaluate the two steps separately to find out which one to fix.
+Both versions of our assistant got 21 of the same 24 questions right. If we only kept the accuracy score, we'd have no way to choose between them.
 
-## Build a dataset
+## What does a mistake cost?
 
-- [ ] Start from the [retrieval cases](../../lab/cases.jsonl). Each `expected` value is an article ID or `null`.
-- [ ] Add typos, paraphrases, unanswerable questions and conflicting document revisions.
-- [ ] For generation, record required facts and forbidden claims separately. For `q06`, require 48 hours and reject any promise of an extension.
-- [ ] Group variants of each question together. Hold out entire groups for the final check.
+An extra handoff sends a customer to support when the handbook had an answer. A wrong answer gives advice without the right source. Count an extra handoff as one point and a wrong answer as three. Lower cost wins.
 
-## Compute metrics
+| Version | Correct | Extra handoffs | Wrong answers |
+| --- | ---: | ---: | ---: |
+| [Original](../../lab/runs/unseen-before.json) | 21/24 | 3 | 0 |
+| [First revision](../../lab/runs/unseen-first.json) | 21/24 | 1 | 2 |
 
-| Metric | Numerator | Denominator |
-| --- | --- | --- |
-| Hit@k | Correct article among the top k | Answerable questions |
-| Correct abstention | Assistant abstained | Unanswerable questions |
-| Answer precision | All facts correct and supported | Answers given |
-| Coverage | Answers given | All questions |
+Which version would you keep? Try it on paper or open **First pass** in the [notebook](../../lab/ollama.en.ipynb).
 
-Run twice. Supply the reference article first, then enable retrieval. Compare outcomes by question ID. Repeat unstable generations and report the spread.
+<details>
+<summary><strong>Compare costs and inspect the changed replies</strong></summary>
 
-**Check.** Include one retrieval error and one generation error in the report. If a model grades the answers, compare its calls with human labels on ambiguous cases first.
+The original loses 3 points. The revision loses `1 + 2 * 3 = 7`. I'd keep the original at those prices. Set `penalty` to 1 in [Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb) and rerun the cell. The two versions tie again.
 
-## Local run review
+Inspect `u12` and `u18`. The revision answered questions about delivery and printing details missing from the handbook. The next filter change brought the score to [23/24](../../lab/runs/unseen-after.json). Switch to **After review** to see it. These questions have now influenced the design.
 
-[Read the notebook with outputs](../../lab/ollama.ipynb). Both runs in the default comparison scored 21/24. Compare the cost of unnecessary handoffs and unsupported answers.
+</details>
 
-Compare `q06` and `q18` in the [Ollama run](../../lab/README.en.md#ollama-results). Supplying the reference article fixed the first case. In the second, the model already had the right article but invented a restriction. Open the [comparison notebook](../../lab/ollama.ipynb). Compare the first and final runs on the last set. Why should a new evaluation use different questions?
+## What the score tells you
 
-## Practice with 150 intents
+The test checks status and source. A reply saying “24 hours” and citing `locker` could still pass. Read the text separately and check every number against the article.
 
-Run the [intent classifier](../../lab/README.en.md). Isolate errors between two similar topics. Compare automatic routing with a three-item shortlist. Include out-of-scope examples for rejection tests.
+Across [all 96 questions](../../lab/README.en.md#ollama-results), the system improved from 83 to 93 correct decisions. The 96.9% figure includes the search code, the model and the filter after tuning on those examples. Some questions never reached the model. To measure how well the system handles unfamiliar requests, set aside fresh ones.
 
-## Reading
+<details>
+<summary><strong>Your project / Build a small evaluation set</strong></summary>
+
+Before changing the code, collect questions and record an acceptable source, a fact the answer must include and whether a handoff is appropriate. Keep paraphrases of the same question together when you split the data. Leave one group untouched.
+
+For a failure, supply the right article manually. If that fixes it, work on retrieval. Otherwise, check whether the article contains the missing fact. Sometimes the next change belongs in the handbook.
+
+</details>
+
+<details>
+<summary><strong>Try routing 4,500 real questions</strong></summary>
+
+In the [CLINC150 lab](../../lab/README.en.md#1-intent-routing), the correct topic ranks first 92.47% of the time and appears in the top three 97.42% of the time. Use the first number if the software routes tickets automatically. The second tells you how often a human would find the right option on a three-item shortlist.
+
+</details>
+
+<details>
+<summary><strong>Further reading</strong></summary>
 
 - [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
+
+</details>
 
 ---
 

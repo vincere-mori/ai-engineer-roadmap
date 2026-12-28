@@ -2,7 +2,9 @@
 
 [Curriculum](../README.en.md) / [Русский](README.md)
 
-For a guided exercise, [start with search in chapter 1](../docs/en/01_service.md). Run the commands below from the repository root.
+Follow [chapter 1](../docs/en/01_service.md#run-a-search) for the short exercise. To reproduce the numbers below, use [the setup commands](../docs/en/01_service.md#a-threshold-that-loses-a-good-match) and run each script from the repository root.
+
+[Search](#2-search-and-abstention) / [Local model](#3-answer-from-a-retrieved-article) / [Results](#ollama-results)
 
 ## 1. Intent routing
 
@@ -22,9 +24,11 @@ The [script](intents.py) fetches JSON at a pinned revision. Removing two exact t
 
 On Python 3.12 with scikit-learn 1.9.0, the second model routed 52 additional queries correctly. It still confused `improve_credit_score` with `credit_score` eight times. Use Top-1 for automatic routing and Top-3 when a human picks one of three suggestions.
 
-**Scope.** These scores cover known intents. They do not measure LLM answer quality or rejection of unfamiliar topics.
+Every test question here belongs to a known topic. To find out how the classifier handles unfamiliar ones, add a separate test.
 
-**Next experiment.** Use `val` and `oos_val` to select a handoff threshold. LinearSVC decision scores are not probabilities. Evaluate on `test` and `oos_test`, reporting false rejections and missed unknowns separately.
+Use `val` and `oos_val` to select a handoff threshold. LinearSVC decision scores are not probabilities. Evaluate on `test` and `oos_test`, reporting false rejections and missed unknowns separately.
+
+[Back to evaluation](../docs/en/03_evals.md#what-does-a-mistake-cost)
 
 ## 2. Search and abstention
 
@@ -33,7 +37,7 @@ python lab/evaluate.py
 python -m unittest discover -s lab
 ```
 
-[Search](desk.py) counts distinct common words. Compare thresholds 1 and 2 on [ten questions](cases.jsonl). At threshold 2 the code article is lost on `q06`. Compare the original search with `retrieve()`, then try a banking PIN.
+[Search](desk.py) counts distinct common words. Compare thresholds 1 and 2 on [ten questions](cases.jsonl). The higher threshold misses the locker article on `q06`. Try the same request with `retrieve()`, then change the question to one about a bank PIN. [Why does context matter?](../docs/en/01_service.md#a-threshold-that-loses-a-good-match)
 
 ## 3. Answer from a retrieved article
 
@@ -51,9 +55,11 @@ Try asking how long the code is valid, then how many times it can be used. Both 
 
 ## Ollama results
 
-The assistant fixed all four original errors. Across 96 English questions it improved from **83/96 (86.5%) to 93/96 (96.9%)**. These are regression scores after tuning. The last set was also used for corrections.
+The revised assistant got all four previously missed questions right on the original set. Across all 96 questions, the score rose from **83/96 (86.5%) to 93/96 (96.9%)**. These figures measure the full system after tuning on these questions, including the last set.
 
-**[View results](ollama.ipynb)** / [Run in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb) / [FAQ and local marimo setup](../docs/en/notebooks.md) / [Evaluation code](evaluate_ollama.py)
+In the notebook, **First pass** shows the last set before fixes. Use **After review** for the final row in the table below.
+
+**[View results](ollama.en.ipynb)** / [Run in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb) / [FAQ and local marimo setup](../docs/en/notebooks.md) / [Evaluation code](evaluate_ollama.py)
 
 | Set | Before | After | Remaining errors |
 | --- | ---: | ---: | --- |
@@ -126,4 +132,4 @@ The [old evaluation script](https://github.com/vincere-mori/ai-engineer-roadmap/
 
 [Client tests](test_ask.py) mock HTTP. [Report checks](test_ollama_report.py) use saved responses. See [chapter 3](../docs/en/03_evals.md) for the evaluation method.
 
-**[Return to the exercise](../docs/en/03_evals.md)**
+**[Compare the cost of mistakes in chapter 3](../docs/en/03_evals.md#what-does-a-mistake-cost)**

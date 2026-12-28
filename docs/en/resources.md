@@ -4,7 +4,7 @@
 
 [FAQ](notebooks.md) / [Free books](#free-books)
 
-The reading material is free. A CPU is enough for the first two exercises. Paid APIs, rented GPUs and hosted platforms are optional.
+Pick the row for the chapter you're working on. The [first exercise](01_service.md#run-a-search) only needs a Python cell. You can read the books below for free and work through the short exercises without a paid API.
 
 ## Weekly guide
 
@@ -26,7 +26,7 @@ For retrieval, start with the RAG chapter. To test the assistant without a model
 
 | Task | Book | Try this |
 | --- | --- | --- |
-| Python | [Основы Python](https://education.yandex.ru/handbook/python), RU | Read section 4 on functions. Extract query normalization and test the empty string. |
+| Python | [Yandex Python Handbook](https://education.yandex.ru/handbook/python), RU | Read section 4 on functions. Extract query normalization and test the empty string. |
 | Retrieval | [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/), EN | Read Information Retrieval and RAG. Replace overlap with TF-IDF and list questions where the top match changed. |
 | Classification | [Natural Language Processing with Python](https://www.nltk.org/book/ch06.html), EN | Start with error analysis in chapter 6. Compare the features of two phrases routed to different queues. |
 | Neural networks | [Dive into Deep Learning](https://d2l.ai/), EN | Find the attention chapter. Write down the query and key shapes for one head. |
@@ -36,6 +36,6 @@ For retrieval, start with the RAG chapter. To test the assistant without a model
 
 ## Working without a GPU
 
-Start with [search](../../lab/desk.py) and [classification](../../lab/intents.py). Compare recorded Qwen3 decisions in the [notebook](../../lab/ollama.ipynb). For fresh queries, [Ollama](../../lab/README.en.md#ollama-results) can also run on CPU.
+Run [search](01_service.md#run-a-search) and the [topic classifier](../../lab/README.en.md#1-intent-routing) on CPU. The [notebook](../../lab/ollama.en.ipynb) compares recorded Qwen3 replies. For fresh queries, [Ollama](../../lab/README.en.md#ollama-results) can also run on CPU.
 
 [First chapter](01_service.md) / [Track progress](../../PROGRESS.en.md)

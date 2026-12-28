@@ -1,57 +1,75 @@
 # 7. Deployment and monitoring
 
-[Chapter 7 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/07_serving.md)
+Chapter 7 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/07_serving.md)
 
-> **Exercise**  |  [Find a slow request](#build)
+> **Exercise**
+>
+> [Find four missing seconds](#read-a-trace)
 
-Customers see total waiting time. Split a request into retrieval, generation and tool calls to find the source of a delay.
+A customer used to wait one second for a reply. Now it takes five. Before changing models, trace one slow request. Give the queue, search, order lookup and generation steps the same request ID so you can see where the time went.
 
-## What to measure
+## Read a trace
 
-| Signal | Interpretation |
+These example timings are in milliseconds. Each step starts when the previous one finishes.
+
+| Stage | Earlier | Now |
+| --- | ---: | ---: |
+| Queue | 50 | 50 |
+| Search | 100 | 100 |
+| Order lookup | 150 | 4,150 |
+| Generation | 700 | 700 |
+
+Where did the extra four seconds go? If you cut generation time in half, how long would the customer still wait?
+
+<details>
+<summary><strong>Check the arithmetic</strong></summary>
+
+Order lookup took 4,000 ms longer. Halving generation time would still leave `50 + 100 + 4150 + 350 = 4650` ms of waiting. I'd look inside `get_order` first. How long did it wait for a database connection?
+
+</details>
+
+<details>
+<summary><strong>Your project / Measure the search API</strong></summary>
+
+Run [the FastAPI example](01_service.md#build) locally. Measure time around `retrieve` with `time.perf_counter()`. Send the same questions one by one, then concurrently. Repeat inside Docker if you have a container.
+
+Set deadlines and a limit on concurrent model calls. Test retries on reads before you try writes with [idempotency keys](06_safety.md#read-the-request-log).
+
+Record median and p95 end-to-end latency. For streaming generation, measure time to first token separately from the first status message. Split requests that reach the model from quick handoffs. More handoffs can improve the median while generation gets slower.
+
+In a test environment, delay an order lookup. Locate the step in a trace and roll back. Record the code revision, prompt, model and index together.
+
+</details>
+
+## Streaming progress
+
+For a slow task, `POST /ask` can return a request ID. The browser subscribes to `GET /requests/{id}/events` using server-sent events (SSE). Check ownership at connection time and again on reconnect.
+
+| Event | Payload |
 | --- | --- |
-| Time to first token (TTFT) | How long the customer waits for output to begin |
-| End-to-end p50 and p95 | Typical and slow requests |
-| Task success rate | Whether the customer finished without contacting support again |
-| Cost per resolution | Cost of all attempts / resolved tasks over the same period |
+| `status` | Current step, such as “Looking up your order” |
+| `delta` | A fragment that's safe to display |
+| `done` | Validated reply with sources |
+| `error` | Error code and a reference for support |
 
-If no tasks succeed, report total spend and zero successes separately.
+If you need the complete answer to validate it, stream only progress until validation finishes. Disconnect before `done`. Resume using the last event ID without creating another ticket.
 
-## Build
+In Langfuse, group retrieval, tool calls and generation under one trace. Save anonymized failures for prompt comparisons. Check the next version on fresh questions too.
 
-- [ ] Package the service in Docker. Separate process health from readiness to accept traffic.
-- [ ] Connect spans with a trace ID. Record model, prompt and index versions, tokens, retries and failures. Avoid logging raw messages by default.
-- [ ] Replay the same workload at concurrency 1 and 10. Report sample size, warm-up and test environment limits.
-- [ ] Slow down a test dependency. Check the overall deadline, queue bound and human handoff.
-- [ ] Run tests and compare against the previous release in CI. Roll back the model, prompt and index as a compatible set.
+<details>
+<summary><strong>Further reading</strong></summary>
 
-**Check.** Introduce a failure in staging. Locate the slow step in one trace and show recovery after rollback.
-
-## Streaming and Langfuse
-
-Separate job creation from reading updates. `POST /ask` creates a request and returns its ID. Subscribe via `GET /requests/{id}/events`. Check ownership on both connection and reconnection.
-
-| SSE event | What the client receives |
-| --- | --- |
-| `status` | Current stage, such as "Searching the handbook" |
-| `delta` | Text fragment safe to show |
-| `done` | Validated result with sources |
-| `error` | Error code and support reference |
-
-When full validation is required, send progress only until the entire answer passes. Disconnect before `done`. Verify replay by event ID without creating a second ticket.
-
-In Langfuse, group retrieval, tool calls and generation under one trace. Add anonymized failures to an evaluation dataset. Compare two prompt versions on it, then check improvements on fresh queries.
-
-[FastAPI SSE](https://fastapi.tiangolo.com/tutorial/server-sent-events/) / [Tracing](https://langfuse.com/docs/observability/overview) / [Evaluation](https://langfuse.com/docs/evaluation/overview)
-
-## Reading
-
+- [FastAPI SSE](https://fastapi.tiangolo.com/tutorial/server-sent-events/)
+- [Tracing](https://langfuse.com/docs/observability/overview)
+- [Evaluation](https://langfuse.com/docs/evaluation/overview)
 - [OpenTelemetry traces](https://opentelemetry.io/docs/concepts/signals/traces/)
 - [Docker Learn](https://docs.docker.com/learn/)
+
+</details>
 
 ---
 
 > [!TIP]
-> **[Go to chapter 8. Model selection and tuning](08_optimization.md)**
+> **[Go to chapter 8. Choosing a model](08_optimization.md)**
 
 [Back](06_safety.md) / [All chapters](../../README.en.md#curriculum)

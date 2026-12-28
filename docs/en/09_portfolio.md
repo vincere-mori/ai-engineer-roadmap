@@ -1,61 +1,65 @@
 # 9. Portfolio and interviews
 
-[Chapter 9 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/09_portfolio.md)
+Chapter 9 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/09_portfolio.md)
 
-> **Exercise**  |  [Rehearse the demo](#mock-interview)
+> **Exercise**
+>
+> [Write up a change you can defend](#show-a-tradeoff)
 
-Give a short demo to someone seeing the service for the first time. Start with a delivery question. Show the article, answer and trace span where the application chose a tool or a handoff.
+I'd put one request, the actual reply and the command to reproduce it near the top of a project's README. A reader can try that before deciding whether to dig into the code. If the demo requires paid credentials, include a few saved examples.
 
-## What to include
+## Show a tradeoff
 
-- [ ] README with the problem, sample requests and a local command using test data.
-- [ ] Service diagram showing access boundaries and external dependencies.
-- [ ] Test cases, index version and comparison with keyword search.
-- [ ] Task success, p95 and cost table. Label measurements that used stubs.
-- [ ] One reproducible failure, the fix and a regression test.
-
-## Before the demo
-
-Choose one case per branch and record the expected result before running.
-
-| Situation | Evidence |
-| --- | --- |
-| Code valid for 48 hours | Current article and exact duration |
-| Missing price | Handoff without an invented number |
-| "When will it arrive?" | Known order in this thread, clarification in a new one |
-| Two submissions | One ticket in storage |
-| Interrupted stream | Subscription resumes without repeating the action |
-
-## Mock interview
-
-Answer each question before opening the notes.
+Choose a change you had second thoughts about. In [chapter 1](01_service.md), raising the threshold fixed three questions and broke one. Show the question, the two outcomes and the check you would keep for future changes.
 
 <details>
-<summary>Hit@3 improved but more customers ask for a human. What do you check?</summary>
+<summary><strong>Example using just the short exercises</strong></summary>
 
-Compare identical queries. Inspect which passages survived context truncation and check for conflicting versions. Supply the correct passage manually. Break down answers and refusals by query type.
+“I compared two search thresholds on ten support questions. Raising the minimum from one word to two improved the score from 7/10 to 9/10. Search stopped returning a code policy for a question about renting a locker, but missed a valid question that used the word PIN.”
+
+Include [the ten questions](../../lab/cases.jsonl) and the command `python lab/evaluate.py`. For your own explanation, try `q08`. Why would the words in that request lead to the returns article?
 
 </details>
 
 <details>
-<summary>How do you avoid duplicate tickets after a timeout?</summary>
+<summary><strong>Your project / Prepare a demo</strong></summary>
 
-Retry with the same operation key. The server checks ownership and arguments, then returns the stored result or processing status. An external ticket service needs its own deduplication mechanism or a status check before retrying.
+Trace one request from the API to the response. Mark where access is checked, what leaves the server and who authorizes ticket submission. Stop the local model server during the demo and show what the client sees.
+
+Include a command that runs in a clean environment, a small sanitized dataset and an [experiment log](../../PROGRESS.en.md). Distinguish the baseline, tuned results and any fresh evaluation. For speed comparisons, record hardware, request lengths and concurrency.
+
+</details>
+
+## Try a mock interview
+
+Answer aloud, then open the notes. Hit@3 measures how often a relevant document appears among the first three search results.
+
+<details>
+<summary><strong>Hit@3 improved. Why are more customers asking for a person?</strong></summary>
+
+Check what actually reaches the model after truncation. Look for conflicting policy versions. Supply the right passage manually and compare answer and handoff rates by question type.
 
 </details>
 
 <details>
-<summary>Token prices halved but support costs increased. Why?</summary>
+<summary><strong>How would you avoid a second ticket after a timeout?</strong></summary>
 
-Check context length, steps per task, retries and resolution rate. Compute the total cost of all attempts per successful resolution.
+Retry with the same operation key. Check the owner and request details, then return the stored result or the operation's current state. If another system creates the ticket, use its deduplication mechanism or check its status before retrying.
 
 </details>
 
-**Final check.** Another developer can run your demo, reproduce the table and find a case where the simpler approach wins.
+<details>
+<summary><strong>Token prices dropped by half. Why did the bill go up?</strong></summary>
+
+Compare prompt length, number of steps, retries, traffic and resolution rate. Divide the cost of every attempt by the number of solved cases.
+
+</details>
+
+Ask someone to run the demo from your README. If you had to send them a missing command, put it next to the example.
 
 ---
 
 > [!TIP]
-> **[Record your project results](../../PROGRESS.en.md)**
+> **[Review your answers and record the results](../../PROGRESS.en.md)**
 
 [Back](08_optimization.md) / [All chapters](../../README.en.md#curriculum)

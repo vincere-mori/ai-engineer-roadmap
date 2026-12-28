@@ -1,34 +1,66 @@
-# 8. Model selection and tuning
+# 8. Choosing a model
 
-[Chapter 8 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/08_optimization.md)
+Chapter 8 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/08_optimization.md)
 
-> **Exercise**  |  [Compare cost per resolution](#build)
+> **Exercise**
+>
+> [Compare cost per resolved request](#the-cost-of-a-resolution)
 
-Review errors before adding compute. If retrieval returned an outdated policy, check dates and indexing. If the right fact was present, investigate generation.
+A cheap model can make support more expensive if most customers still need an agent. To estimate the cost of an automated resolution, count what you spent on every attempt, including unsuccessful ones, then divide by the number of cases solved without an operator.
 
-## What to compare
+## The cost of a resolution
 
-| Observation | Experiment | Measure |
-| --- | --- | --- |
-| Ticket reasons get confused | Add borderline examples | Macro F1 and confusion matrix |
-| Recurring errors with consistent labels | Train a small LoRA adapter | Held-out F1 change |
-| Most cases are simple | Route some queries to a smaller model | Cost per resolution and escalation rate |
-| Local inference runs out of memory | Quantize weights and limit context | Peak memory, p95 and quality loss |
+Two models each received 1,000 requests. The costs below are illustrative.
 
-## Build
+| Model | Total spend | Resolved without an operator |
+| --- | ---: | ---: |
+| A | 600 RUB | 300 |
+| B | 900 RUB | 750 |
 
-- [ ] Freeze the test set. Compare a short instruction with a few-shot prompt. Keep test paraphrases out of the prompt.
-- [ ] If you can train LoRA, freeze base weights, train an adapter and save the run configuration. Compare with your best prompt.
-- [ ] For APIs, price input and output tokens separately. For self-hosting, count machine time including idle periods. Record the price source and date.
-- [ ] For image work, add damaged parcel labels. Compare OCR and a multimodal model on exact ID matches. Evaluate unreadable labels separately.
+Which model costs less per request? Would you pick the same one if you paid attention to cost per resolution?
 
-**Check.** Select a release and explain what request volume or error pattern would change your choice.
+<details>
+<summary><strong>Check the two rates</strong></summary>
 
-## Reading
+A costs 0.60 RUB per request and B costs 0.90. Per resolution, A costs `600 / 300 = 2` RUB and B costs `900 / 750 = 1.20` RUB.
+
+Decide what counts as a resolution before the experiment. If the customer asks twice and still needs an agent, I'd count both attempts as costs and give the system no credit for resolving the issue.
+
+</details>
+
+<details>
+<summary><strong>Your project / Compare two prompts</strong></summary>
+
+Take the [questions you set aside](03_evals.md) and compare a short instruction with a version that includes borderline examples. Draw the examples from a different set. Keep the model and handbook fixed. Record resolution rate, p95 latency and total cost.
+
+For an API, price input and output tokens separately at the rates on the test date. Include idle time on rented machines. For a laptop experiment, wall time and peak memory may be enough.
+
+</details>
+
+## Choose the next experiment
+
+| Failure you observed | What to try |
+| --- | --- |
+| Replies quote an expired policy | Check document versions in the index |
+| Two intent labels keep getting confused | Review their definitions and compare F1 for each class |
+| The model runs out of memory | Try a shorter context or quantization, then measure quality again |
+| A receipt photo contains a reference number | Compare OCR and a multimodal model on exact field matches |
+
+<details>
+<summary><strong>When would I try LoRA?</strong></summary>
+
+Once the labels are stable and you have enough examples of a recurring mistake, freeze the base weights and train a small adapter. Keep the training settings. Compare it with the best prompt on the same held-out examples, including easy cases the original already got right.
+
+</details>
+
+<details>
+<summary><strong>Further reading</strong></summary>
 
 - [PEFT LoRA](https://huggingface.co/docs/peft/en/package_reference/lora)
 - [vLLM](https://docs.vllm.ai/en/latest/)
 - [Multimodal chat templates](https://huggingface.co/docs/transformers/en/chat_templating_multimodal)
+
+</details>
 
 ---
 

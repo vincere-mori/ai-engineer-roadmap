@@ -1,55 +1,136 @@
-# 1. Foundations and a first API
+# 1. Search and a first API
 
-[Chapter 1 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/01_service.md)
+Chapter 1 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/01_service.md)
 
-> **Exercise**  |  [Test a search endpoint](#build)
+> **Exercise**
+>
+> [Find a locker code using the word PIN](#run-a-search)
 
-Try the ten search questions first. From the project root, run the last command below if you already have the repository.
+The delivery company's [handbook](../../lab/desk.py) has four one-sentence articles. We can read them all in a few seconds. That makes it easy to tell whether a bad answer came from the search code or from a gap in the handbook.
+
+## Run a search
+
+Open [Colab](https://colab.research.google.com/), create a blank notebook and run this cell with Shift+Enter. On your computer, you can save it as `search_demo.py` and run `python search_demo.py`.
+
+The question has two keywords. A Python `set` keeps each word once, and `&` finds the words that appear in both texts.
+
+```python
+question = "locker pin"
+article = "the locker code expires in 48 hours"
+
+words = set(question.split())
+matches = words & set(article.split())
+print(sorted(matches))
+print(len(matches) >= 2)
+```
+
+Only `locker` matches, so the second line prints `False`. Change `pin` to `code` and run the cell again. You should see `['code', 'locker']` and `True`.
+
+## A threshold that loses a good match
+
+The full search compares all four articles. It ignores common words such as *the* and returns the highest-scoring article if there's a clear winner with enough matches. A tie means the question goes to support.
+
+Of the [ten test questions](../../lab/cases.jsonl), six have an answer in the handbook. The other four have `expected` set to `null`.
+
+| Minimum matches | Right article | Correct handoff | Total |
+| --- | ---: | ---: | ---: |
+| One word | 6/6 | 1/4 | 7/10 |
+| Two words | 5/6 | 4/4 | 9/10 |
+
+The missed question, `q06`, asks “When does my PIN expire for the locker?” The article says “The locker code expires in 48 hours.” Even *expire* and *expires* count as different words here.
+
+Lowering the threshold to one word fixes that question. What will the same rule do with “How do I rent a locker?”
+
+<details>
+<summary><strong>Check your prediction</strong></summary>
+
+The shared word *locker* is enough to retrieve the article about the code. It says nothing about rentals.
+
+In [desk.py](../../lab/desk.py), `retrieve` keeps the two-word threshold and treats *PIN* as *code* when the question also mentions a locker. Try a bank PIN as a counterexample.
+
+</details>
+
+<details>
+<summary><strong>Run all ten questions from a terminal</strong></summary>
+
+Use Git and Python 3.10 or newer. If you have the repository already, run the last two commands from its root.
 
 ```bash
 git clone https://github.com/vincere-mori/ai-engineer-roadmap.git
 cd ai-engineer-roadmap
 python lab/evaluate.py
+python -m unittest discover -s lab
 ```
 
-One matching word gives 7/10 correct decisions. Two words give 9/10 but miss the locker PIN. Compare `search(question, min_hits=2)` and `retrieve(question)` in [desk.py](../../lab/desk.py) on the same question.
+The evaluation compares the thresholds without synonyms. Look for `correct=7/10` and `correct=9/10`. The tests also check the synonym rule and the bank PIN case.
 
-## Learn
-
-- [ ] Python functions, dictionaries, sets, reading JSONL and unit tests.
-- [ ] Git branches, virtual environments and tests in CI.
-- [ ] HTTP status codes, data types and request validation.
-- [ ] SQL keys, indexes and selecting the latest published article revision.
-- [ ] Timeouts, cancellation and bounded concurrency.
+</details>
 
 ## Build
 
-Wrap [search](../../lab/desk.py) in a FastAPI `POST /ask` endpoint. Start with `{"question":"Where is my return label?"}` and a threshold of 2.
+If you can explain why the rental question went wrong, you're ready for chapter 2. For a working API, expand the project below.
 
-| Input | Expected result |
+<details>
+<summary><strong>Your project / Serve the search function with FastAPI</strong></summary>
+
+Use the clone instructions above. Create `service.py` in the project root, next to the `lab` directory. The endpoint accepts a JSON question and returns a source and an answer.
+
+```python
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+from lab.desk import ARTICLES, retrieve
+
+app = FastAPI()
+
+class Question(BaseModel):
+    question: str = Field(pattern=r"\S")
+
+@app.post("/ask")
+def ask(request: Question):
+    source = retrieve(request.question)
+    return {"source": source, "answer": ARTICLES.get(source, "Please contact support.")}
+```
+
+Run the server from the same folder.
+
+```bash
+python -m pip install fastapi uvicorn
+python -m uvicorn service:app
+```
+
+Open `http://127.0.0.1:8000/docs`. Expand `POST /ask`, click **Try it out**, paste this request and click **Execute**.
+
+```json
+{"question": "Where is my return label?"}
+```
+
+| Input | Expected response |
 | --- | --- |
-| Return label question | 200, `returns` and the article text |
-| Cash payment question | 200, `source: null` and an offer to contact support |
-| Empty string or missing field | 422 with a validation error |
-| Storage unavailable | 503 with a request ID |
+| The request above | 200, source `returns` and the article text |
+| “Do you accept cash?” | 200, `source: null` and a handoff |
+| A missing question or only spaces | 422, input validation error |
+| Article storage unavailable | 503 with a request ID once you add storage |
 
-Move the articles to SQLite. Keep the original function for comparison. Run the same requests through a test client before and after the move.
+The first three cases work with this example. The pattern `\S` requires a non-whitespace character. Stop the server with Ctrl+C.
 
-**Check.** You can distinguish missing evidence from a storage outage in the logs. Tests never touch the external network.
+For the fourth case, move article text into SQLite and simulate an unavailable database. If the app treats a read failure like a missing article, a database outage will look like a sudden rush of unfamiliar questions.
 
-## Keep responsibilities separate
+[Your first FastAPI endpoint](https://fastapi.tiangolo.com/tutorial/first-steps/) / [Testing](https://fastapi.tiangolo.com/tutorial/testing/)
 
-The FastAPI route validates the request and sets the HTTP status. An `answer` function chooses retrieval or a tool. A repository loads articles, and the model client receives only the question and allowed passages. Swap SQLite for PostgreSQL and rerun the same HTTP tests without an LLM call.
+</details>
 
-## Reading
+<details>
+<summary><strong>Further reading</strong></summary>
 
 - [Python tutorial](https://docs.python.org/3/tutorial/)
-- [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/)
 - [asyncio tasks](https://docs.python.org/3/library/asyncio-task.html)
+
+</details>
 
 ---
 
 > [!TIP]
-> **[Go to chapter 2. Language models](02_llm.md)**
+> **[Go to chapter 2. Working with a language model](02_llm.md)**
 
 [All chapters](../../README.en.md#curriculum)

@@ -1,56 +1,72 @@
-# 5. Tools, agents and MCP
+# 5. Tools and agents
 
-[Chapter 5 of 9](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/05_tools.md)
+Chapter 5 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/05_tools.md)
 
-> **Exercise**  |  [Look up an order and draft a ticket](#build-two-tools)
+> **Exercise**
+>
+> [Decide which function to call](#three-turns-across-two-conversations)
 
-A handbook can answer "How long do you keep parcels?" For "Where is my order?" you need an order lookup. Start with two explicit routes in code.
+A handbook can tell you how long a parcel stays in a locker. To find out whether order 123 has arrived, you need the order system. A function that the application can call at the model's request is called a tool.
 
-## Build two tools
+## Three turns across two conversations
 
-| Call | Application check | Result |
-| --- | --- | --- |
-| `get_order(order_id)` | Customer has access to the order | Status and update time |
-| `draft_ticket(order_id, reason)` | Order is accessible and reason is allowed | Unsent draft |
+| Tool | What the server does |
+| --- | --- |
+| `get_order(order_id)` | Checks ownership and returns the current status |
+| `draft_ticket(order_id, reason)` | Checks access and saves a draft for review |
 
-- [ ] Describe arguments with JSON Schema. Take the user identity from the server session.
-- [ ] The model proposes a call. Code checks the name, arguments and access, executes the function and returns the result to the model.
-- [ ] Distinguish missing data from timeouts. Never infer a status when the service is down.
-- [ ] Cap time, steps and retries. Stop repeated calls that yield no new information.
+Choose a function and its arguments for each message. You can also ask a follow-up question.
 
-## When to use an agent
+1. “Where's order 123?”
+2. The same customer adds, “The courier never came. Can I file a complaint?”
+3. In a new conversation, another customer asks, “Can I file a complaint about it?”
 
-Compare a fixed workflow with an agent that picks its own steps for "Check my order and draft a ticket if it's late." Give both the same mock responses. Measure task success, redundant calls and latency.
+<details>
+<summary><strong>Compare the calls</strong></summary>
 
-To practice MCP, expose order lookup on a local server. Discover it via `tools/list` and invoke it via `tools/call`. Keep authorization in the order service.
+First call `get_order(123)`. In the same conversation you have enough information to call `draft_ticket(123, "Courier never arrived")`. Show the draft to the customer.
 
-**Check.** The trace explains why a draft was created. Delivered orders produce no draft.
+In the new conversation, ask for an order number. Carrying over 123 would expose another customer's order.
 
-## LangGraph and conversation memory
+</details>
 
-A customer asks "Check order 124" and then "When will it arrive?" The second turn omits the ID. Keep it in thread state and recheck access on every lookup.
+<details>
+<summary><strong>Your project / Keep the order number between turns</strong></summary>
 
-| Node | Input | Next step |
-| --- | --- | --- |
-| Router | Question and current thread | Handbook, orders or clarification |
-| Retrieval | Contextualized query | Reply with evidence or hand off |
-| Orders | Order ID and session context | Reply or draft if delayed |
-| Draft | Reason and order ID | Await confirmation or cancellation |
+Make two fictional orders in a dictionary or SQLite. Implement the two tools above. Store the current order separately for each conversation. Get the user's identity from the server session and check ownership on every call.
 
-1. Define graph state, nodes and conditional edges. Start with fixed branches. Compare with ReAct, where the model chooses the next step after observing a tool result.
-2. Pass user and tenant through `ToolRuntime`. Let the model select the order number. The session determines ownership.
-3. Use a checkpointer for recovery by `thread_id`. Check thread ownership. Use persistent storage to survive process restarts.
-4. Keep explicit long-term preferences such as language separate from messages. Support inspection and deletion.
+Replay the three messages. Expect two tool calls and one saved draft. Leave submission for chapter 6.
 
-**Test.** Pause before submission. Restart and resume the graph, then confirm once. A different conversation without an order ID should ask for clarification.
+</details>
+
+## When to try an agent
+
+For a known sequence of steps, call the functions directly. Compare that code with an [agent](https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure) that picks the next step after seeing a tool result. It might ask for the complaint reason or prepare the draft immediately.
+
+Run both versions on the same conversations. Count the calls needed to produce a correct draft. Set a step limit and a deadline. Three consecutive attempts to find the same missing order make a useful test case for stopping.
+
+<details>
+<summary><strong>Repeat the conversation with LangGraph</strong></summary>
+
+Keep the order number, complaint reason and draft ID in graph state. Use a checkpointer between turns. Check who owns `thread_id` when opening a conversation, and supply the verified session through `ToolRuntime`.
+
+Stop the process after saving a draft. On restart, the customer should see the same text and the database should still contain one draft.
 
 [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) / [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) / [Tool context](https://docs.langchain.com/oss/python/langchain/tools)
 
-## Reading
+</details>
+
+## Sharing tools with another client
+
+The Model Context Protocol (MCP) lets a client discover tool descriptions and argument schemas through `tools/list` and invoke a tool through `tools/call`. Try the same two conversations over that interface. Keep the ownership check on the server.
+
+<details>
+<summary><strong>Further reading</strong></summary>
 
 - [Function calling](https://developers.openai.com/api/docs/guides/function-calling)
-- [How agents work](https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure)
 - [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+
+</details>
 
 ---
 
