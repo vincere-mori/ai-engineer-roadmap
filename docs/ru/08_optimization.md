@@ -48,11 +48,13 @@
 
 На встрече с поддержкой вы договорились о двух условиях. По каждой теме потери должны хотя бы не вырасти, а в сумме должны снизиться. У команды сервиса есть ещё лимит на p95. Пройдёт ли новая версия с лимитом 2500 мс? А с 2400?
 
+**[Решить в Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb#scrollTo=release-task)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) / задание 6 `release`
+
 <details>
 <summary><strong>Написать <code>release</code> и пройти тесты</strong></summary>
 <p></p>
 
-Реализуй `release(before, after, limit_ms)` в [lab/practice.py](../../lab/practice.py) на [96 сохранённых вопросах](review.md). Оба прогона можно получить вызовом `before, after = load_runs()` из [review.py](../../lab/review.py). Сравнивай потери в баллах.
+Реализуй `release(before, after, limit_ms)` на [96 сохранённых вопросах](review.md). Оба прогона доступны через `old, new = load_runs()`. Для локального запуска импортируй `load_runs` из [review.py](../../lab/review.py). Сравнивай потери в баллах.
 
 1. Вызови `review(before, after)`. Эта функция проверяет совпадение вопросов и разметки по ID, возвращает счётчики переходов и список новых ошибок. Неполные или противоречивые пары должны дать `ValueError`.
 2. Считай потери через `outcome(row)`. За `correct` начисли 0 баллов, за `miss` один, за `wrong` три. Группируй по `expected`, включая `None` как отдельную группу.
@@ -60,7 +62,7 @@
 
 Верни `(потери до, потери после, p95, список ID новых ошибок, разрешить пилот)`. ID отсортируй по возрастанию. Последнее поле должно быть `True`, только если выполнены все условия.
 
-[Как запустить тесты](notebooks.md#задания-с-тестами) из корня проекта
+Для [локального запуска](notebooks.md#задания-с-тестами) пиши код в [lab/practice.py](../../lab/practice.py). Проверка из корня проекта
 
 ```bash
 python lab/check_practice.py Release

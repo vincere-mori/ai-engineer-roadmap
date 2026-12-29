@@ -43,11 +43,13 @@ The follow-ups cost another `200 * 0.90 = 180` RUB. B now costs `1080 / 750 = 1.
 
 Support will accept a pilot only if total loss drops and no topic gets worse. The service team also sets a p95 limit. Does the revision qualify at 2,500 ms? What about 2,400?
 
+**[Solve in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb#scrollTo=release-task)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm) / exercise 6 `release`
+
 <details>
 <summary><strong>Implement <code>release</code> and run the tests</strong></summary>
 <p></p>
 
-Implement `release(before, after, limit_ms)` in [lab/practice.py](../../lab/practice.py) using the [96 saved questions](review.md). Use `from review import load_runs` and `before, after = load_runs()` to get both runs. Score decisions in loss points.
+Implement `release(before, after, limit_ms)` using the [96 saved questions](review.md). Use `old, new = load_runs()` for the full dataset. Locally, import `load_runs` from `review` first. Score decisions in loss points.
 
 1. Call `review(before, after)` from [review.py](../../lab/review.py). It checks that questions and labels match by ID, then returns transition counts and regression IDs. Incomplete or inconsistent pairs must raise `ValueError`.
 2. Use `outcome(row)` to price each decision. A `correct` decision costs 0, a `miss` costs 1 and a `wrong` answer costs 3. Group by `expected`, keeping `None` as its own group.
@@ -55,7 +57,7 @@ Implement `release(before, after, limit_ms)` in [lab/practice.py](../../lab/prac
 
 Return `(old_loss, new_loss, p95, regression_ids, allow_pilot)`. Sort the list of regression IDs in ascending order. The last field is `True` only if all conditions hold.
 
-Run this from the project root. [Test instructions](notebooks.md#coding-exercises)
+To [work locally](notebooks.md#coding-exercises), edit [lab/practice.py](../../lab/practice.py) and run this from the project root.
 
 ```bash
 python lab/check_practice.py Release

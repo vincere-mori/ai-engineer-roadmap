@@ -12,7 +12,9 @@ Start with [search in chapter 1](../docs/en/01_service.md#run-a-search). You can
 2. [Latency after retries](../docs/en/07_serving.md#latency-after-retries) in chapter 7
 3. [Can we start a pilot](../docs/en/08_optimization.md#can-we-start-a-pilot) in chapter 8
 
-Edit [practice.py](practice.py). Look in each chapter for hints and worked solutions. [How to run the tests](../docs/en/notebooks.md#coding-exercises)
+These are exercises 4-6 in [Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb#scrollTo=pack_context-task) and molab. Complete exercise 5 before `release`.
+
+To work locally, edit [practice.py](practice.py). [Run the tests](../docs/en/notebooks.md#coding-exercises)
 
 <details>
 <summary><strong>Get the project</strong></summary>
@@ -84,7 +86,7 @@ In the notebook, **First pass** shows the last set before fixes. Use **After rev
 
 [Preview the notebook on GitHub](ollama.en.ipynb) / [Evaluation code](evaluate_ollama.py)
 
-Try three exercises with saved Qwen3 replies. Price a decision, find the questions that got worse and group errors by article. Each exercise has its own check, hint and solution.
+The first three exercises use saved Qwen3 replies. Price a decision, find the questions that got worse and group errors by article. Each exercise has its own check, hint and solution.
 
 | Set | Before | After | Remaining errors |
 | --- | ---: | ---: | --- |

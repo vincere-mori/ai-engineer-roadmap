@@ -98,15 +98,17 @@ To verify the second row, run `python lab/evaluate_ollama.py --replay lab/qwen3-
 
 The first attempt took 50 ms, the retry another 80. The log contains the first row twice. What would your dashboard show if it treated each row as a separate customer?
 
+**[Solve in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb#scrollTo=request_p95-task)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm) / exercise 5 `request_p95`
+
 <details>
 <summary><strong>Implement <code>request_p95</code> and run the tests</strong></summary>
 <p></p>
 
-Implement `request_p95(attempts)` in [lab/practice.py](../../lab/practice.py). Accept a list or generator. Each record is `(request_id, attempt_number, ms)`. Records may arrive out of order. Attempts run sequentially and each retry includes its preceding wait.
+Implement `request_p95(attempts)`. Accept a list or generator. Each record is `(request_id, attempt_number, ms)`. Records may arrive out of order. Attempts run sequentially and each retry includes its preceding wait.
 
 Count exact duplicates once. Raise `ValueError` for conflicting times on the same attempt, missing numbers in the sequence starting at 1, or an empty log. Sum times per request, then return the nearest-rank p95. For `n` requests take position `ceil(0.95 * n)` counting from one.
 
-Run this from the project root. [Test instructions](notebooks.md#coding-exercises)
+To [work locally](notebooks.md#coding-exercises), edit [lab/practice.py](../../lab/practice.py) and run this from the project root.
 
 ```bash
 python lab/check_practice.py Latency

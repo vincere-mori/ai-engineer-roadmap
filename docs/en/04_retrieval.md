@@ -36,15 +36,17 @@ Imagine the customer never opened the box. Which passage explains why that detai
 
 You have 80 tokens left. The return policy costs 60, the headphones exception another 30. A standalone passage farther down the list costs 20. What reaches the model?
 
+**[Solve in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb#scrollTo=pack_context-task)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm) / exercise 4 `pack_context`
+
 <details>
 <summary><strong>Implement <code>pack_context</code> and run the tests</strong></summary>
 <p></p>
 
-Implement `pack_context(ranked, chunks, budget)` in [lab/practice.py](../../lab/practice.py). Search has already ordered the IDs in `ranked`. Each entry in `chunks` maps an ID to `(token_count, required_next_id)`. A value of `None` ends the chain.
+Implement `pack_context(ranked, chunks, budget)`. Search has already ordered the IDs in `ranked`. Each entry in `chunks` maps an ID to `(token_count, required_next_id)`. A value of `None` ends the chain.
 
 Visit candidates in rank order. Take a passage only with its entire chain. If an ID is missing or the chain won't fit, skip that candidate and try the next one. Return the IDs in insertion order. Never charge twice for a shared passage. On a cycle, stop before the repeated ID and include each passage once.
 
-Run this from the project root. [Test instructions](notebooks.md#coding-exercises)
+To [work locally](notebooks.md#coding-exercises), edit [lab/practice.py](../../lab/practice.py) and run this from the project root.
 
 ```bash
 python lab/check_practice.py Context

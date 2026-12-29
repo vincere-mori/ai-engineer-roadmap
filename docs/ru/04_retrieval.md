@@ -38,15 +38,17 @@
 
 Модель может получить ещё 80 токенов. Правило возврата занимает 60, исключение про наушники ещё 30. Ниже в выдаче есть самостоятельный фрагмент на 20 токенов. Что отправить модели?
 
+**[Решить в Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb#scrollTo=pack_context-task)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) / задание 4 `pack_context`
+
 <details>
 <summary><strong>Написать <code>pack_context</code> и пройти тесты</strong></summary>
 <p></p>
 
-В [lab/practice.py](../../lab/practice.py) допиши `pack_context(ranked, chunks, budget)`. Поиск уже упорядочил ID в `ranked`. Словарь `chunks` хранит для каждого ID пару `(число токенов, ID обязательного продолжения)`. Значение `None` завершает цепочку.
+Допиши `pack_context(ranked, chunks, budget)`. Поиск уже упорядочил ID в `ranked`. Словарь `chunks` хранит для каждого ID пару `(число токенов, ID обязательного продолжения)`. Значение `None` завершает цепочку.
 
 Обходи выдачу по порядку. Бери фрагмент только со всей цепочкой. Если чего-то нет в словаре или места мало, пропусти эту цепочку и попробуй следующий результат. Возвращай список ID в порядке добавления. Уже добавленный фрагмент повторно места не занимает. Если ссылки замкнулись в цикл, остановись перед повтором. Каждый ID нужен один раз.
 
-[Как запустить тесты](notebooks.md#задания-с-тестами) из корня проекта
+Для [локального запуска](notebooks.md#задания-с-тестами) пиши код в [lab/practice.py](../../lab/practice.py). Проверка из корня проекта
 
 ```bash
 python lab/check_practice.py Context

@@ -123,8 +123,12 @@
 
 ## Coding exercises
 
+[Exercises 4-6 in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb#scrollTo=pack_context-task) / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm)
+
+The last three functions are `pack_context`, `request_p95`, `release`. Complete exercise 5 before `release`. In Colab, start with **Run all**.
+
 <details>
-<summary><strong>Where do I write the code and run the tests?</strong></summary>
+<summary><strong>How do I run the same exercises locally?</strong></summary>
 <p></p>
 
 > Start with Git and Python 3.11 or newer. Clone the project once.

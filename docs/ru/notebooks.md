@@ -127,8 +127,12 @@
 
 ## Задания с тестами
 
+[Задания 4-6 в Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb#scrollTo=pack_context-task) / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm)
+
+В Colab выбери «Выполнить все». В конце блокнота найдёшь `pack_context`, `request_p95`, `release`. Для `release` сначала реши задание 5.
+
 <details>
-<summary><strong>В каком файле писать код и как его проверить?</strong></summary>
+<summary><strong>Как запустить те же задания локально?</strong></summary>
 <p></p>
 
 > Для первого запуска выполни две команды. Понадобятся Git и Python 3.11 или новее.
