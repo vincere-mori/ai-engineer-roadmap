@@ -1,10 +1,8 @@
 # 9. Portfolio and interviews
 
-Chapter 9 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/09_portfolio.md)
+[Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/09_portfolio.md)
 
-> **Exercise**
->
-> [Write up a change you can defend](#show-a-tradeoff)
+> **Exercise** / [Write up a change you can defend](#show-a-tradeoff)
 
 I'd put one request, the actual reply and the command to reproduce it near the top of a project's README. A reader can try that before deciding whether to dig into the code. If the demo requires paid credentials, include a few saved examples.
 
@@ -23,7 +21,7 @@ Include [the ten questions](../../lab/cases.jsonl) and the command `python lab/e
 </details>
 
 <details>
-<summary><strong>Your project / Prepare a demo</strong></summary>
+<summary><strong>Your project</strong> / Prepare a demo</summary>
 <p></p>
 
 Trace one request from the API to the response. Mark where access is checked, what leaves the server and who authorizes ticket submission. Stop the local model server during the demo and show what the client sees.
@@ -63,7 +61,7 @@ Compare prompt length, number of steps, retries, traffic and resolution rate. Di
 Ask someone to run the demo from your README. If you had to send them a missing command, put it next to the example.
 
 <details>
-<summary><strong>Code review. What would you show in an interview?</strong></summary>
+<summary><strong>Code review</strong> / What would you show in an interview?</summary>
 <p></p>
 
 Give a teammate a clean checkout and one question that regressed. Can they find both replies and identify the first stage where the runs diverged?
@@ -74,7 +72,6 @@ Include a run command, handbook version, sanitized request and a reproducing tes
 
 ---
 
-> [!TIP]
-> **[Review your answers and record the results](../../PROGRESS.en.md)**
+**[Review your answers and record the results](../../PROGRESS.en.md)**
 
 [Back](08_optimization.md) / [All chapters](../../README.en.md#curriculum)

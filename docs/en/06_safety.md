@@ -1,10 +1,8 @@
 # 6. Access and safety
 
-Chapter 6 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/06_safety.md)
+[Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/06_safety.md)
 
-> **Exercise**
->
-> [Check who can see a cached order](#read-the-request-log)
+> **Exercise** / [Check who can see a cached order](#read-the-request-log)
 
 A cache saves a previous result so the next request can skip a database read. Imagine the cache key contains only the order number. What happens when the next person to request that number is a different customer?
 
@@ -30,7 +28,7 @@ Now try a user who had access, opened the order and then lost access. A cached r
 </details>
 
 <details>
-<summary><strong>Your project / Handle access changes and retries</strong></summary>
+<summary><strong>Your project</strong> / Handle access changes and retries</summary>
 <p></p>
 
 Use the [two test accounts](05_tools.md#three-turns-across-two-conversations) to request the same order. Filter documents before including them in the prompt. Check the user's current access and the data version on cache reads.
@@ -64,7 +62,7 @@ Use recorded model responses for these checks. Inspect both the call log and the
 </details>
 
 <details>
-<summary><strong>Code review. Who checks permission on a cache hit?</strong></summary>
+<summary><strong>Code review</strong> / Who checks permission on a cache hit?</summary>
 <p></p>
 
 Use two dummy accounts. Let Anna read her own order, warm the cache, switch to Boris and request it again. Now revoke Anna's access and retry from her original session.
@@ -75,7 +73,6 @@ Instrument the order read and the context sent to the model. For both denials, p
 
 ---
 
-> [!TIP]
-> **[Go to chapter 7. Deployment and monitoring](07_serving.md)**
+**[Chapter 7. Deployment and monitoring](07_serving.md)**
 
 [Back](05_tools.md) / [All chapters](../../README.en.md#curriculum)

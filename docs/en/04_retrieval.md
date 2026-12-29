@@ -1,10 +1,8 @@
 # 4. Retrieval and RAG
 
-Chapter 4 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/04_retrieval.md)
+[Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/04_retrieval.md)
 
-> **Exercise**
->
-> [Find the exception to a return policy](#the-missing-paragraph)
+> **Exercise** / [Find the exception to a return policy](#the-missing-paragraph)
 
 A long handbook rarely fits into a single useful answer. Retrieval-augmented generation (RAG) looks up passages and sends them to a language model along with the question. The choice of passages matters most when the rule has exceptions.
 
@@ -27,7 +25,7 @@ Search returned only the first entry. Which passage would you add? Write a one-s
 </details>
 
 <details>
-<summary><strong>Your project / Split a handbook without losing exceptions</strong></summary>
+<summary><strong>Your project</strong> / Split a handbook without losing exceptions</summary>
 <p></p>
 
 Choose a page with a rule and a qualification. Split at headings. Store the heading, URL, document version and effective date with each passage. Print exactly what the model receives.
@@ -45,6 +43,8 @@ A part number is a good candidate for exact matching. “My parcel hasn't arrive
 3. If the methods complement each other, combine their ranked lists with reciprocal rank fusion. Try a reranker that reads each query and candidate together.
 
 Check the final answers too. Getting the exception into the top five doesn't mean the model used it.
+
+<a name="pgvector"></a>
 
 <details>
 <summary><strong>Try exact and approximate searches with PostgreSQL and pgvector</strong></summary>
@@ -85,7 +85,7 @@ For a follow-up such as “How long does it last?”, try rewriting the query wi
 </details>
 
 <details>
-<summary><strong>Code review. The policy was retrieved. The exception wasn't.</strong></summary>
+<summary><strong>Code review</strong> / The policy was retrieved. The exception wasn't.</summary>
 <p></p>
 
 A complete answer needs passages A and B. Search returns A, C and D. You have a hit and recall of 1/2, yet the answer is incomplete.
@@ -96,7 +96,6 @@ Measure the share of queries whose top three results contain **all** required pa
 
 ---
 
-> [!TIP]
-> **[Go to chapter 5. Tools and agents](05_tools.md)**
+**[Chapter 5. Tools and agents](05_tools.md)**
 
 [Back](03_evals.md) / [All chapters](../../README.en.md#curriculum)

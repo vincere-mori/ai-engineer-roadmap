@@ -1,10 +1,8 @@
 # 8. Choosing a model
 
-Chapter 8 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/08_optimization.md)
+[Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/08_optimization.md)
 
-> **Exercise**
->
-> [Compare cost per resolved request](#the-cost-of-a-resolution)
+> **Exercise** / [Compare cost per resolved request](#the-cost-of-a-resolution)
 
 A cheap model can make support more expensive if most customers still need an agent. To estimate the cost of an automated resolution, count what you spent on every attempt, including unsuccessful ones, then divide by the number of cases solved without an operator.
 
@@ -30,7 +28,7 @@ Decide what counts as a resolution before the experiment. If the customer asks t
 </details>
 
 <details>
-<summary><strong>Your project / Compare two prompts</strong></summary>
+<summary><strong>Your project</strong> / Compare two prompts</summary>
 <p></p>
 
 Take the [questions you set aside](03_evals.md) and compare a short instruction with a version that includes borderline examples. Draw the examples from a different set. Keep the model and handbook fixed. Record resolution rate, p95 latency and total cost.
@@ -47,6 +45,8 @@ For an API, price input and output tokens separately at the rates on the test da
 | Two intent labels keep getting confused | Review their definitions and compare F1 for each class |
 | The model runs out of memory | Try a shorter context or quantization, then measure quality again |
 | A receipt photo contains a reference number | Compare OCR and a multimodal model on exact field matches |
+
+<a name="lora"></a>
 
 <details>
 <summary><strong>When would I try LoRA?</strong></summary>
@@ -67,7 +67,7 @@ Once the labels are stable and you have enough examples of a recurring mistake, 
 </details>
 
 <details>
-<summary><strong>Code review. What do retries do to your budget?</strong></summary>
+<summary><strong>Code review</strong> / What do retries do to your budget?</summary>
 <p></p>
 
 You received 100 tickets and resolved 80. Each model call costs two units. The log contains 100 initial attempts and 20 retries. What did one resolution cost?
@@ -78,7 +78,6 @@ Total spend is 240, or 3 per resolution. Group attempts by ticket ID. Counting a
 
 ---
 
-> [!TIP]
-> **[Go to chapter 9. Portfolio and interviews](09_portfolio.md)**
+**[Chapter 9. Portfolio and interviews](09_portfolio.md)**
 
 [Back](07_serving.md) / [All chapters](../../README.en.md#curriculum)

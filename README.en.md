@@ -2,42 +2,46 @@
 
 <div align="center">
 
-[Русский](README.md) / **English**
-
-[Map](#map) / [Chapters](#curriculum) / [Free books](docs/en/resources.md#free-books) / [FAQ](docs/en/notebooks.md)
+[Русский](README.md) / **English** / [Chapters](#curriculum) / [Books](docs/en/resources.md#free-books) / [FAQ](docs/en/notebooks.md)
 
 </div>
 
-Build a delivery support assistant in Python. Start with a handbook search, then teach the assistant to look up orders and hand a question to a human when the policy doesn't cover it. All nine exercises work without a paid API.
+Build a Python assistant that checks orders and answers delivery questions from a handbook. You can do all nine exercises without a paid API.
 
-## Where to start
-
-> [!TIP]
-> **[Chapter 1. Why did search miss the locker code?](docs/en/01_service.md)**
->
-> You can run the first example in your browser with basic Python. To build the full service, follow **Your project** after each exercise.
-
-The assistant's score went up, but it stopped answering [three questions it used to handle](docs/en/review.md). See if you can trace each one. For mid-level interview practice, try the **Code review** exercises at the end of each chapter.
+**[Chapter 1. Search for a locker PIN](docs/en/01_service.md)**
 
 ## Map
 
-![AI roadmap. Search, language models, evaluation, order tools, access checks, monitoring, model selection and portfolio work.](assets/map.en.svg)
+<a href="#curriculum">
+  <picture>
+    <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/vincere-mori/ai-engineer-roadmap/main/assets/map-mobile.en.svg">
+    <img width="100%" alt="Start at 1-3. Connect the handbook and orders in 4 and 5, then check permissions in 6. Finish with monitoring, cost and a demo in 7-9." src="assets/map.en.svg">
+  </picture>
+</a>
 
 ## Curriculum
 
-Allow about 6-8 hours a week for the full project. Start with the [search code](lab/desk.py) and the [Ollama client](lab/ask.py). Already have a working service? Try [choosing between versions with the same accuracy](docs/en/03_evals.md#what-does-a-mistake-cost).
+| Chapter | Optional |
+| --- | --- |
+| [01. Python and FastAPI](docs/en/01_service.md) | [First endpoint](docs/en/01_service.md#build) |
+| [02. Language models](docs/en/02_llm.md) | [Run Ollama](docs/en/02_llm.md#ollama) |
+| [03. Evaluation](docs/en/03_evals.md) | [96-case review](docs/en/review.md) |
+| [04. Retrieval and RAG](docs/en/04_retrieval.md) | [pgvector](docs/en/04_retrieval.md#pgvector) |
+| [05. Tools and agents](docs/en/05_tools.md) | [MCP](docs/en/05_tools.md#sharing-tools-with-another-client) |
+| [06. Access control](docs/en/06_safety.md) | [Access tests](docs/en/06_safety.md#checks-worth-keeping) |
+| [07. Monitoring](docs/en/07_serving.md) | [Langfuse](docs/en/07_serving.md#streaming-progress) |
+| [08. Model selection](docs/en/08_optimization.md) | [LoRA](docs/en/08_optimization.md#lora) |
+| [09. Portfolio](docs/en/09_portfolio.md) | [Mock interview](docs/en/09_portfolio.md#try-a-mock-interview) |
 
-| Week | Chapter | Exercise |
-| :---: | --- | --- |
-| 1 | [01. Search and FastAPI](docs/en/01_service.md) | Find a locker code using the word PIN |
-| 2-3 | [02. Language models](docs/en/02_llm.md) | Decide when to hand off a question |
-| 4 | [03. Evaluation](docs/en/03_evals.md) | Choose between two versions tied on accuracy |
-| 5-6 | [04. Retrieval and RAG](docs/en/04_retrieval.md) | Find the exception to a return policy |
-| 7 | [05. Tools and agents](docs/en/05_tools.md) | Decide which function to call |
-| 8 | [06. Access and safety](docs/en/06_safety.md) | Check who can see a cached order |
-| 9-10 | [07. Monitoring](docs/en/07_serving.md) | Find four missing seconds |
-| 11 | [08. Model selection](docs/en/08_optimization.md) | Compare cost per resolved request |
-| 12 | [09. Portfolio](docs/en/09_portfolio.md) | Write up a change you can defend |
+<details>
+<summary><strong>How to build the service in 12 weeks</strong></summary>
+<p></p>
+
+The [12-week plan](docs/en/resources.md#weekly-guide) assumes 6-8 hours a week. Follow **Your project** after each exercise. Start with the [search code](lab/desk.py) and [Ollama client](lab/ask.py).
+
+Already have a service? Try [comparing two versions tied on accuracy](docs/en/03_evals.md#what-does-a-mistake-cost). For interview practice, open **Code review** at the end of a chapter.
+
+</details>
 
 ## First experiment
 
@@ -57,7 +61,9 @@ The handbook says a locker code expires in 48 hours. Can you open the locker twi
 
 </details>
 
-[Free books](docs/en/resources.md#free-books) / [Experiment log](PROGRESS.en.md) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md)
+[Experiment log](PROGRESS.en.md) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md)
+
+---
 
 [![Stars](https://img.shields.io/github/stars/vincere-mori/ai-engineer-roadmap?style=social)](https://github.com/vincere-mori/ai-engineer-roadmap/stargazers) If this helped, leave a star
 

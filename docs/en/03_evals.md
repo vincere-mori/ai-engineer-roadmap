@@ -1,10 +1,8 @@
 # 3. Evaluating replies
 
-Chapter 3 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/03_evals.md)
+[Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/03_evals.md)
 
-> **Exercise**
->
-> [Choose between two versions tied on accuracy](#what-does-a-mistake-cost)
+> **Exercise** / [Choose between two versions tied on accuracy](#what-does-a-mistake-cost)
 
 Both versions of our assistant got 21 of the same 24 questions right. If we only kept the accuracy score, we'd have no way to choose between them.
 
@@ -36,7 +34,7 @@ The test checks status and source. A reply saying “24 hours” and citing `loc
 Across [all 96 questions](../../lab/README.en.md#ollama-results), the system improved from 83 to 93 correct decisions. The 96.9% figure includes the search code, the model and the filter after tuning on those examples. Some questions never reached the model. To measure how well the system handles unfamiliar requests, set aside fresh ones.
 
 <details>
-<summary><strong>Your project / Build a small evaluation set</strong></summary>
+<summary><strong>Your project</strong> / Build a small evaluation set</summary>
 <p></p>
 
 Before changing the code, collect questions and record an acceptable source, a fact the answer must include and whether a handoff is appropriate. Keep paraphrases of the same question together when you split the data. Leave one group untouched.
@@ -62,7 +60,7 @@ In the [CLINC150 lab](../../lab/README.en.md#1-intent-routing), the correct topi
 </details>
 
 <details>
-<summary><strong>Code review. Both versions scored 11 out of 13. What moved?</strong></summary>
+<summary><strong>Code review</strong> / Both versions scored 11 out of 13. What moved?</summary>
 <p></p>
 
 The locker category has an identical score in both runs. Join by ID and find the questions that changed. Read the old reply to `u04`. Would you give it credit?
@@ -73,7 +71,6 @@ The locker category has an identical score in both runs. Join by ID and find the
 
 ---
 
-> [!TIP]
-> **[Go to chapter 4. Retrieval and RAG](04_retrieval.md)**
+**[Chapter 4. Retrieval and RAG](04_retrieval.md)**
 
 [Back](02_llm.md) / [All chapters](../../README.en.md#curriculum)

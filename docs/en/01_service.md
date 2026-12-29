@@ -1,10 +1,8 @@
 # 1. Search and a first API
 
-Chapter 1 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/01_service.md)
+[Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/01_service.md)
 
-> **Exercise**
->
-> [Find a locker code using the word PIN](#run-a-search)
+> **Exercise** / [Find a locker code using the word PIN](#run-a-search)
 
 The delivery company's [handbook](../../lab/desk.py) has four one-sentence articles. We can read them all in a few seconds. That makes it easy to tell whether a bad answer came from the search code or from a gap in the handbook.
 
@@ -73,7 +71,7 @@ The evaluation compares the thresholds without synonyms. Look for `correct=7/10`
 If you can explain why the rental question went wrong, you're ready for chapter 2. For a working API, expand the project below.
 
 <details>
-<summary><strong>Your project / Serve the search function with FastAPI</strong></summary>
+<summary><strong>Your project</strong> / Serve the search function with FastAPI</summary>
 <p></p>
 
 Use the clone instructions above. Create `service.py` in the project root, next to the `lab` directory. The endpoint accepts a JSON question and returns a source and an answer.
@@ -133,7 +131,7 @@ For the fourth case, move article text into SQLite and simulate an unavailable d
 </details>
 
 <details>
-<summary><strong>Code review. Can you change search without breaking API clients?</strong></summary>
+<summary><strong>Code review</strong> / Can you change search without breaking API clients?</summary>
 <p></p>
 
 A client sends `{"question": "locker PIN"}`. Agree on three separate responses. For example, return 422 for blank input, 200 with an empty result for a valid query without matches and 503 when the store is unavailable.
@@ -144,7 +142,6 @@ Cover all three with TestClient. In a fourth test, pad the query with spaces. Co
 
 ---
 
-> [!TIP]
-> **[Go to chapter 2. Working with a language model](02_llm.md)**
+**[Chapter 2. Working with a language model](02_llm.md)**
 
 [All chapters](../../README.en.md#curriculum)

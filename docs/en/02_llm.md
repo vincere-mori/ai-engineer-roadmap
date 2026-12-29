@@ -1,10 +1,8 @@
 # 2. Working with a language model
 
-Chapter 2 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/02_llm.md)
+[Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/02_llm.md)
 
-> **Exercise**
->
-> [Decide when to hand off a question](#two-questions-about-one-code)
+> **Exercise** / [Decide when to hand off a question](#two-questions-about-one-code)
 
 When a handbook entry is one sentence long, quoting it is easy. The harder question is whether that sentence answers what the customer asked. That's the decision we'll give a large language model (LLM).
 
@@ -37,6 +35,8 @@ The [Ollama client](../../lab/ask.py) sends the question, the selected article a
 
 The other allowed status is `handoff`. If search finds nothing, the application skips the model. If the model says `answered`, the application checks for missing details before quoting the article and attaching its source.
 
+<a name="ollama"></a>
+
 <details>
 <summary><strong>Try both questions with a local model</strong></summary>
 <p></p>
@@ -54,7 +54,7 @@ Compare `model_status` with the final `status`. If they disagree, look at `missi
 </details>
 
 <details>
-<summary><strong>Your project / Catch a valid JSON response with the wrong answer</strong></summary>
+<summary><strong>Your project</strong> / Catch a valid JSON response with the wrong answer</summary>
 <p></p>
 
 For longer articles you might want a short summary. In the [API from chapter 1](01_service.md#build), use Pydantic to describe two response types. An `answered` reply needs text and a source that search actually returned. A `handoff` has a null source and a message supplied by your application.
@@ -88,7 +88,7 @@ To try LangChain, run the same questions through `prompt | model | parser`. Keep
 </details>
 
 <details>
-<summary><strong>Code review. The JSON parses. Is it safe to answer?</strong></summary>
+<summary><strong>Code review</strong> / The JSON parses. Is it safe to answer?</summary>
 <p></p>
 
 Stub Ollama in a test. Return `{"status": "answered"}` for the question about allowed attempts. Then try an unknown status and truncated JSON.
@@ -99,7 +99,6 @@ Exercise the [client](../../lab/ask.py) with all three. Record the model decisio
 
 ---
 
-> [!TIP]
-> **[Go to chapter 3. Evaluating replies](03_evals.md)**
+**[Chapter 3. Evaluating replies](03_evals.md)**
 
 [Back](01_service.md) / [All chapters](../../README.en.md#curriculum)

@@ -1,10 +1,8 @@
 # 2. Языковые модели
 
-Глава 2 из 9 / [Оглавление](../../README.md#маршрут) / [FAQ](notebooks.md) / [English](../en/02_llm.md)
+[Оглавление](../../README.md#маршрут) / [FAQ](notebooks.md) / [English](../en/02_llm.md)
 
-> **Задание**
->
-> [Понять, когда звать оператора](#практика)
+> **Задание** / [Понять, когда звать оператора](#практика)
 
 Про код от постамата в справочнике одна строчка. Пересказывать её смысла мало. Попросим модель решить, когда эту строчку можно отправить клиенту, а когда лучше позвать оператора.
 
@@ -42,6 +40,8 @@ How many times can a locker code be used?
 
 </details>
 
+<a name="ollama"></a>
+
 <details>
 <summary><strong>Как задать оба вопроса локальной модели</strong></summary>
 <p></p>
@@ -59,7 +59,7 @@ python lab/ask.py "How many times can a locker code be used?"
 </details>
 
 <details>
-<summary><strong>Для своего проекта. Проверка ответа модели</strong></summary>
+<summary><strong>Для своего проекта</strong> / Проверка ответа модели</summary>
 <p></p>
 
 В [своём API](01_service.md#как-превратить-поиск-в-api) попробуй вернуть перевод статьи. Начни с подставного ответа, чтобы тест не зависел от установленной модели. В Pydantic опиши два варианта ответа с общим полем `status`. У `answered` проверь непустой текст и источник из результатов поиска. У `handoff` оставь `source` пустым, а сообщение для клиента составь в коде.
@@ -93,7 +93,7 @@ python lab/ask.py "How many times can a locker code be used?"
 </details>
 
 <details>
-<summary><strong>На ревью. Модель прислала валидный JSON. Ей можно верить?</strong></summary>
+<summary><strong>На ревью</strong> / Модель прислала валидный JSON. Ей можно верить?</summary>
 <p></p>
 
 Подмени ответ Ollama в тесте. Сначала верни `{"status": "answered"}` на вопрос о числе попыток. Потом верни неизвестный статус и оборванный JSON.
@@ -104,7 +104,6 @@ python lab/ask.py "How many times can a locker code be used?"
 
 ---
 
-> [!TIP]
-> **[Перейти к главе 3. Оценка качества](03_evals.md)**
+**[Глава 3. Оценка качества](03_evals.md)**
 
 [Назад](01_service.md) / [Все главы](../../README.md#маршрут)

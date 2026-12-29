@@ -1,6 +1,6 @@
 # Accuracy went up. Who got a worse answer?
 
-[Map](../../README.en.md#curriculum) / [Русский](../ru/review.md) / [Code](../../lab/review.py)
+[Chapters](../../README.en.md#curriculum) / [Русский](../ru/review.md) / [Code](../../lab/review.py)
 
 The new assistant ships tomorrow. Support wants to see the questions that used to get an answer but would now land in their queue. Can you give them the actual conversations?
 
@@ -23,6 +23,14 @@ python -m unittest discover -s lab
 | Unnecessary handoff became a correct answer | 10 |
 | Unsupported answer became a correct handoff | 3 |
 | Previously credited answer became an unnecessary handoff | 3 |
+
+<details>
+<summary><strong>Which of the 96 answers changed?</strong></summary>
+<p></p>
+
+![80 correct decisions in both runs, 13 fixes and 3 new errors.](../../assets/review.en.svg)
+
+</details>
 
 The score went from 83 to 93. Charge one point for an unnecessary handoff and three for an unsupported answer. Loss drops from 19 to 3. These are example weights. Ask your support team how long each kind of mistake takes to fix.
 

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="442" height="925" viewBox="0 0 442 925" role="img" aria-labelledby="title desc">
+  <title id="title">AI Engineer / chapter map</title>
+  <desc id="desc">Chapters 4 and 5 cover retrieval and tools. Check permissions for both in chapter 6.</desc>
+  <rect width="442" height="925" rx="8" fill="#e7eef4"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <rect x="0" y="333" width="442" height="244" rx="0" fill="#d7e3ed"/>
+    <path d="M0 333h442M0 577h442" fill="none" stroke="#adc0d0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M25 31h38" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="64" cy="31" r="5" fill="#1d4595"/>
+    <text x="81" y="37" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="start">Optional</text>
+    <path d="M36 96V381q0 17 -13 20q-12 3 -12 17V535q0 16 13 18q12 3 12 15V868" fill="none" stroke="#4b5a6f" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="36" cy="96" r="21" fill="#1d4595" stroke="#1d4595" stroke-width="2.0"/>
+    <text x="36" y="103" font-size="18" font-weight="bold" fill="#e7eef4" text-anchor="middle">01</text>
+    <text x="72" y="103" font-size="22" font-weight="bold" fill="#172337" text-anchor="start">Python and FastAPI</text>
+    <path d="M36 188v3q0 15 18 15h26" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="80" cy="206" r="5" fill="#1d4595"/>
+    <text x="96" y="212" font-size="19" font-weight="normal" fill="#1d4595" text-anchor="start">Ollama</text>
+    <circle cx="36" cy="168" r="21" fill="#e7eef4" stroke="#1d4595" stroke-width="2.0"/>
+    <text x="36" y="175" font-size="18" font-weight="bold" fill="#1d4595" text-anchor="middle">02</text>
+    <text x="72" y="175" font-size="22" font-weight="bold" fill="#172337" text-anchor="start">Language models</text>
+    <path d="M36 280v3q0 15 18 15h26" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="80" cy="298" r="5" fill="#1d4595"/>
+    <text x="96" y="304" font-size="19" font-weight="normal" fill="#1d4595" text-anchor="start">96-case review</text>
+    <circle cx="36" cy="260" r="21" fill="#e7eef4" stroke="#1d4595" stroke-width="2.0"/>
+    <text x="36" y="267" font-size="18" font-weight="bold" fill="#1d4595" text-anchor="middle">03</text>
+    <text x="72" y="267" font-size="22" font-weight="bold" fill="#172337" text-anchor="start">Evaluation</text>
+    <circle cx="36" cy="612" r="21" fill="#e7eef4" stroke="#1d4595" stroke-width="2.0"/>
+    <text x="36" y="619" font-size="18" font-weight="bold" fill="#1d4595" text-anchor="middle">06</text>
+    <text x="72" y="619" font-size="22" font-weight="bold" fill="#172337" text-anchor="start">Access control</text>
+    <path d="M36 704v3q0 15 18 15h26" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="80" cy="722" r="5" fill="#1d4595"/>
+    <text x="96" y="728" font-size="19" font-weight="normal" fill="#1d4595" text-anchor="start">Langfuse</text>
+    <circle cx="36" cy="684" r="21" fill="#e7eef4" stroke="#1d4595" stroke-width="2.0"/>
+    <text x="36" y="691" font-size="18" font-weight="bold" fill="#1d4595" text-anchor="middle">07</text>
+    <text x="72" y="691" font-size="22" font-weight="bold" fill="#172337" text-anchor="start">Monitoring</text>
+    <path d="M36 796v3q0 15 18 15h26" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="80" cy="814" r="5" fill="#1d4595"/>
+    <text x="96" y="820" font-size="19" font-weight="normal" fill="#1d4595" text-anchor="start">LoRA</text>
+    <circle cx="36" cy="776" r="21" fill="#e7eef4" stroke="#1d4595" stroke-width="2.0"/>
+    <text x="36" y="783" font-size="18" font-weight="bold" fill="#1d4595" text-anchor="middle">08</text>
+    <text x="72" y="783" font-size="22" font-weight="bold" fill="#172337" text-anchor="start">Model selection</text>
+    <circle cx="36" cy="868" r="21" fill="#1d4595" stroke="#1d4595" stroke-width="2.0"/>
+    <text x="36" y="875" font-size="18" font-weight="bold" fill="#e7eef4" text-anchor="middle">09</text>
+    <text x="72" y="875" font-size="22" font-weight="bold" fill="#172337" text-anchor="start">Portfolio</text>
+    <text x="72" y="370" font-size="20" font-weight="bold" fill="#1d4595" text-anchor="start">Build both parts of the service</text>
+    <path d="M29 399H301q16 0 16 16v22" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M119 399v38" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="119" cy="437" r="19" fill="#e7eef4" stroke="#1d4595" stroke-width="1.8"/>
+    <text x="119" y="443" font-size="16" font-weight="bold" fill="#1d4595" text-anchor="middle">04</text>
+    <text x="119" y="486" font-size="19" font-weight="bold" fill="#172337" text-anchor="middle">Retrieval</text>
+    <path d="M138 437h45q20 0 20 20v48q0 18 -18 18h-10" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="175" cy="523" r="5" fill="#1d4595"/>
+    <text x="162" y="529" font-size="19" font-weight="normal" fill="#1d4595" text-anchor="end">pgvector</text>
+    <circle cx="317" cy="437" r="19" fill="#e7eef4" stroke="#1d4595" stroke-width="1.8"/>
+    <text x="317" y="443" font-size="16" font-weight="bold" fill="#1d4595" text-anchor="middle">05</text>
+    <text x="317" y="486" font-size="19" font-weight="bold" fill="#172337" text-anchor="middle">Tools</text>
+    <path d="M336 437h45q20 0 20 20v48q0 18 -18 18h-10" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="373" cy="523" r="5" fill="#1d4595"/>
+    <text x="360" y="529" font-size="19" font-weight="normal" fill="#1d4595" text-anchor="end">MCP</text>
+    <path d="M30 338.0l6 6l6 -6" fill="none" stroke="#4b5a6f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M30 570.0l6 6l6 -6" fill="none" stroke="#4b5a6f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,10 +1,8 @@
 # 7. Deployment and monitoring
 
-Chapter 7 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/07_serving.md)
+[Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/07_serving.md)
 
-> **Exercise**
->
-> [Find four missing seconds](#read-a-trace)
+> **Exercise** / [Find four missing seconds](#read-a-trace)
 
 A customer used to wait one second for a reply. Now it takes five. Before changing models, trace one slow request. Give the queue, search, order lookup and generation steps the same request ID so you can see where the time went.
 
@@ -30,7 +28,7 @@ Order lookup took 4,000 ms longer. Halving generation time would still leave `50
 </details>
 
 <details>
-<summary><strong>Your project / Measure the search API</strong></summary>
+<summary><strong>Your project</strong> / Measure the search API</summary>
 <p></p>
 
 Run [the FastAPI example](01_service.md#build) locally. Measure time around `retrieve` with `time.perf_counter()`. Send the same questions one by one, then concurrently. Repeat inside Docker if you have a container.
@@ -71,7 +69,7 @@ In Langfuse, group retrieval, tool calls and generation under one trace. Save an
 </details>
 
 <details>
-<summary><strong>Code review. Why doesn't p95 add up?</strong></summary>
+<summary><strong>Code review</strong> / Why doesn't p95 add up?</summary>
 <p></p>
 
 Make 100 traces. Search takes 900 ms in the first ten. Generation takes 900 ms in the next ten. Each stage takes 100 ms otherwise. Run the stages sequentially.
@@ -82,7 +80,6 @@ Sort the values and use the 95th observation, counting from one. Each stage has 
 
 ---
 
-> [!TIP]
-> **[Go to chapter 8. Choosing a model](08_optimization.md)**
+**[Chapter 8. Choosing a model](08_optimization.md)**
 
 [Back](06_safety.md) / [All chapters](../../README.en.md#curriculum)

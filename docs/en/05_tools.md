@@ -1,10 +1,8 @@
 # 5. Tools and agents
 
-Chapter 5 of 9 / [Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/05_tools.md)
+[Contents](../../README.en.md#curriculum) / [FAQ](notebooks.md) / [Русский](../ru/05_tools.md)
 
-> **Exercise**
->
-> [Decide which function to call](#three-turns-across-two-conversations)
+> **Exercise** / [Decide which function to call](#three-turns-across-two-conversations)
 
 A handbook can tell you how long a parcel stays in a locker. To find out whether order 123 has arrived, you need the order system. A function that the application can call at the model's request is called a tool.
 
@@ -32,7 +30,7 @@ In the new conversation, ask for an order number. Carrying over 123 would expose
 </details>
 
 <details>
-<summary><strong>Your project / Keep the order number between turns</strong></summary>
+<summary><strong>Your project</strong> / Keep the order number between turns</summary>
 <p></p>
 
 Make two fictional orders in a dictionary or SQLite. Implement the two tools above. Store the current order separately for each conversation. Get the user's identity from the server session and check ownership on every call.
@@ -73,7 +71,7 @@ The Model Context Protocol (MCP) lets a client discover tool descriptions and ar
 </details>
 
 <details>
-<summary><strong>Code review. Two clicks. How many drafts?</strong></summary>
+<summary><strong>Code review</strong> / Two clicks. How many drafts?</summary>
 <p></p>
 
 The `draft_ticket` call saves a ticket but the client times out and retries. Add an operation key. On the server, associate it with the user, parameters and result. In SQLite make the user and key pair unique and store it in the same transaction as the draft.
@@ -84,7 +82,6 @@ Identical retries must return the same ID. Reusing the key for another reason sh
 
 ---
 
-> [!TIP]
-> **[Go to chapter 6. Access and safety](06_safety.md)**
+**[Chapter 6. Access and safety](06_safety.md)**
 
 [Back](04_retrieval.md) / [All chapters](../../README.en.md#curriculum)
