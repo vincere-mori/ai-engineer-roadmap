@@ -17,7 +17,7 @@ Build a delivery support assistant in Python. Start with a handbook search, then
 >
 > You can run the first example in your browser with basic Python. To build the full service, follow **Your project** after each exercise.
 
-Preparing for a mid-level interview? Try [finding three regressions in the assistant's replies](docs/en/review.md). Each chapter ends with a **Code review** exercise, from API tests to rolling back a change.
+The assistant's score went up, but it stopped answering [three questions it used to handle](docs/en/review.md). See if you can trace each one. For mid-level interview practice, try the **Code review** exercises at the end of each chapter.
 
 ## Map
 
@@ -47,6 +47,7 @@ The handbook says a locker code expires in 48 hours. Can you open the locker twi
 
 <details>
 <summary><strong>What else can I try?</strong></summary>
+<p></p>
 
 | Experiment | What to check |
 | --- | --- |

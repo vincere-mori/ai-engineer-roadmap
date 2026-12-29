@@ -38,6 +38,7 @@ Find each ID with Ctrl+F. Compare `expected`, `retrieved`, `model_status` and `s
 
 <details>
 <summary><strong>Where the answer went missing</strong></summary>
+<p></p>
 
 Search found the right article all three times. The model chose `handoff` before the final evidence check. I'd look at the instructions and examples involving numbers first.
 

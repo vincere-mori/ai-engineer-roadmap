@@ -19,6 +19,7 @@ How many times can a locker code be used?
 
 <details>
 <summary><strong>Compare your answers with the first run</strong></summary>
+<p></p>
 
 The first customer wants a duration. Answer with the 48-hour rule. The second wants a usage limit. The same article comes up, but the handbook never says how many times the code works.
 
@@ -38,6 +39,7 @@ The other allowed status is `handoff`. If search finds nothing, the application 
 
 <details>
 <summary><strong>Try both questions with a local model</strong></summary>
+<p></p>
 
 Install [Ollama](https://docs.ollama.com/quickstart) and start the local server. From the [project root](01_service.md#build), run these commands. The first one downloads the weights.
 
@@ -53,6 +55,7 @@ Compare `model_status` with the final `status`. If they disagree, look at `missi
 
 <details>
 <summary><strong>Your project / Catch a valid JSON response with the wrong answer</strong></summary>
+<p></p>
 
 For longer articles you might want a short summary. In the [API from chapter 1](01_service.md#build), use Pydantic to describe two response types. An `answered` reply needs text and a source that search actually returned. A `handoff` has a null source and a message supplied by your application.
 
@@ -66,6 +69,7 @@ This object can pass all those checks. Write a test that catches the incorrect d
 
 <details>
 <summary><strong>What changes with a long conversation?</strong></summary>
+<p></p>
 
 Measure the tokens used by instructions, chat history, the new question and retrieved text. Leave room for the reply. If the JSON ends abruptly, check the model's stop reason.
 
@@ -75,6 +79,7 @@ To try LangChain, run the same questions through `prompt | model | parser`. Keep
 
 <details>
 <summary><strong>Further reading</strong></summary>
+<p></p>
 
 - [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/chapter1/1)
 - [Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
@@ -84,6 +89,7 @@ To try LangChain, run the same questions through `prompt | model | parser`. Keep
 
 <details>
 <summary><strong>Code review. The JSON parses. Is it safe to answer?</strong></summary>
+<p></p>
 
 Stub Ollama in a test. Return `{"status": "answered"}` for the question about allowed attempts. Then try an unknown status and truncated JSON.
 

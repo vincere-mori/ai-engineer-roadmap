@@ -21,6 +21,7 @@ Ben sees “Order not found.” Is that enough to pass the test?
 
 <details>
 <summary><strong>What to check behind the screen</strong></summary>
+<p></p>
 
 The log doesn't tell us whose record the server read or what it sent to the model. If the model received Ana's address, the system has already disclosed it. Inspect the authorized record IDs and the model input in a test using fictional data.
 
@@ -30,6 +31,7 @@ Now try a user who had access, opened the order and then lost access. A cached r
 
 <details>
 <summary><strong>Your project / Handle access changes and retries</strong></summary>
+<p></p>
 
 Use the [two test accounts](05_tools.md#three-turns-across-two-conversations) to request the same order. Filter documents before including them in the prompt. Check the user's current access and the data version on cache reads.
 
@@ -53,6 +55,7 @@ Use recorded model responses for these checks. Inspect both the call log and the
 
 <details>
 <summary><strong>Further reading</strong></summary>
+<p></p>
 
 - [OWASP Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [OWASP Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
@@ -62,6 +65,7 @@ Use recorded model responses for these checks. Inspect both the call log and the
 
 <details>
 <summary><strong>Code review. Who checks permission on a cache hit?</strong></summary>
+<p></p>
 
 Use two dummy accounts. Let Anna read her own order, warm the cache, switch to Boris and request it again. Now revoke Anna's access and retry from her original session.
 

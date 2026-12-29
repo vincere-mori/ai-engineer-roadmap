@@ -20,6 +20,7 @@ Search returned only the first entry. Which passage would you add? Write a one-s
 
 <details>
 <summary><strong>Compare your reply</strong></summary>
+<p></p>
 
 “Since you've opened the box, please contact support in chat to arrange the return.” The second passage supplies the exception. The general rule alone gives the assistant no reason to suspect one exists.
 
@@ -27,6 +28,7 @@ Search returned only the first entry. Which passage would you add? Write a one-s
 
 <details>
 <summary><strong>Your project / Split a handbook without losing exceptions</strong></summary>
+<p></p>
 
 Choose a page with a rule and a qualification. Split at headings. Store the heading, URL, document version and effective date with each passage. Print exactly what the model receives.
 
@@ -46,6 +48,7 @@ Check the final answers too. Getting the exception into the top five doesn't mea
 
 <details>
 <summary><strong>Try exact and approximate searches with PostgreSQL and pgvector</strong></summary>
+<p></p>
 
 Assume a `chunks` table with an `embedding` column of type `vector(d)`, where `d` matches the embedding dimension. Run the exact query before creating an approximate index. Bind `$1` to the question vector and `$2` to the organization ID from the verified session.
 
@@ -72,6 +75,7 @@ For a follow-up such as “How long does it last?”, try rewriting the query wi
 
 <details>
 <summary><strong>Further reading</strong></summary>
+<p></p>
 
 - [pgvector and HNSW](https://github.com/pgvector/pgvector)
 - [Text splitters](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter)
@@ -82,6 +86,7 @@ For a follow-up such as “How long does it last?”, try rewriting the query wi
 
 <details>
 <summary><strong>Code review. The policy was retrieved. The exception wasn't.</strong></summary>
+<p></p>
 
 A complete answer needs passages A and B. Search returns A, C and D. You have a hit and recall of 1/2, yet the answer is incomplete.
 

@@ -23,6 +23,7 @@ Where did the extra four seconds go? If you cut generation time in half, how lon
 
 <details>
 <summary><strong>Check the arithmetic</strong></summary>
+<p></p>
 
 Order lookup took 4,000 ms longer. Halving generation time would still leave `50 + 100 + 4150 + 350 = 4650` ms of waiting. I'd look inside `get_order` first. How long did it wait for a database connection?
 
@@ -30,6 +31,7 @@ Order lookup took 4,000 ms longer. Halving generation time would still leave `50
 
 <details>
 <summary><strong>Your project / Measure the search API</strong></summary>
+<p></p>
 
 Run [the FastAPI example](01_service.md#build) locally. Measure time around `retrieve` with `time.perf_counter()`. Send the same questions one by one, then concurrently. Repeat inside Docker if you have a container.
 
@@ -58,6 +60,7 @@ In Langfuse, group retrieval, tool calls and generation under one trace. Save an
 
 <details>
 <summary><strong>Further reading</strong></summary>
+<p></p>
 
 - [FastAPI SSE](https://fastapi.tiangolo.com/tutorial/server-sent-events/)
 - [Tracing](https://langfuse.com/docs/observability/overview)
@@ -69,6 +72,7 @@ In Langfuse, group retrieval, tool calls and generation under one trace. Save an
 
 <details>
 <summary><strong>Code review. Why doesn't p95 add up?</strong></summary>
+<p></p>
 
 Make 100 traces. Search takes 900 ms in the first ten. Generation takes 900 ms in the next ten. Each stage takes 100 ms otherwise. Run the stages sequentially.
 

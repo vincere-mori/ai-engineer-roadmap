@@ -43,6 +43,7 @@ Lowering the threshold to one word fixes that question. What will the same rule 
 
 <details>
 <summary><strong>Check your prediction</strong></summary>
+<p></p>
 
 The shared word *locker* is enough to retrieve the article about the code. It says nothing about rentals.
 
@@ -52,6 +53,7 @@ In [desk.py](../../lab/desk.py), `retrieve` keeps the two-word threshold and tre
 
 <details>
 <summary><strong>Run all ten questions from a terminal</strong></summary>
+<p></p>
 
 Use Git and Python 3.10 or newer. If you have the repository already, run the last two commands from its root.
 
@@ -72,6 +74,7 @@ If you can explain why the rental question went wrong, you're ready for chapter 
 
 <details>
 <summary><strong>Your project / Serve the search function with FastAPI</strong></summary>
+<p></p>
 
 Use the clone instructions above. Create `service.py` in the project root, next to the `lab` directory. The endpoint accepts a JSON question and returns a source and an answer.
 
@@ -122,6 +125,7 @@ For the fourth case, move article text into SQLite and simulate an unavailable d
 
 <details>
 <summary><strong>Further reading</strong></summary>
+<p></p>
 
 - [Python tutorial](https://docs.python.org/3/tutorial/)
 - [asyncio tasks](https://docs.python.org/3/library/asyncio-task.html)
@@ -130,6 +134,7 @@ For the fourth case, move article text into SQLite and simulate an unavailable d
 
 <details>
 <summary><strong>Code review. Can you change search without breaking API clients?</strong></summary>
+<p></p>
 
 A client sends `{"question": "locker PIN"}`. Agree on three separate responses. For example, return 422 for blank input, 200 with an empty result for a valid query without matches and 503 when the store is unavailable.
 

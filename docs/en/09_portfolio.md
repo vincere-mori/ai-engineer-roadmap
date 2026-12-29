@@ -14,6 +14,7 @@ Choose a change you had second thoughts about. In [chapter 1](01_service.md), ra
 
 <details>
 <summary><strong>Example using just the short exercises</strong></summary>
+<p></p>
 
 “I compared two search thresholds on ten support questions. Raising the minimum from one word to two improved the score from 7/10 to 9/10. Search stopped returning a code policy for a question about renting a locker, but missed a valid question that used the word PIN.”
 
@@ -23,6 +24,7 @@ Include [the ten questions](../../lab/cases.jsonl) and the command `python lab/e
 
 <details>
 <summary><strong>Your project / Prepare a demo</strong></summary>
+<p></p>
 
 Trace one request from the API to the response. Mark where access is checked, what leaves the server and who authorizes ticket submission. Stop the local model server during the demo and show what the client sees.
 
@@ -36,6 +38,7 @@ Answer aloud, then open the notes. Hit@3 measures how often a relevant document 
 
 <details>
 <summary><strong>Hit@3 improved. Why are more customers asking for a person?</strong></summary>
+<p></p>
 
 Check what actually reaches the model after truncation. Look for conflicting policy versions. Supply the right passage manually and compare answer and handoff rates by question type.
 
@@ -43,6 +46,7 @@ Check what actually reaches the model after truncation. Look for conflicting pol
 
 <details>
 <summary><strong>How would you avoid a second ticket after a timeout?</strong></summary>
+<p></p>
 
 Retry with the same operation key. Check the owner and request details, then return the stored result or the operation's current state. If another system creates the ticket, use its deduplication mechanism or check its status before retrying.
 
@@ -50,6 +54,7 @@ Retry with the same operation key. Check the owner and request details, then ret
 
 <details>
 <summary><strong>Token prices dropped by half. Why did the bill go up?</strong></summary>
+<p></p>
 
 Compare prompt length, number of steps, retries, traffic and resolution rate. Divide the cost of every attempt by the number of solved cases.
 
@@ -59,6 +64,7 @@ Ask someone to run the demo from your README. If you had to send them a missing 
 
 <details>
 <summary><strong>Code review. What would you show in an interview?</strong></summary>
+<p></p>
 
 Give a teammate a clean checkout and one question that regressed. Can they find both replies and identify the first stage where the runs diverged?
 

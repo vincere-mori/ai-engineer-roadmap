@@ -23,6 +23,7 @@ Choose a function and its arguments for each message. You can also ask a follow-
 
 <details>
 <summary><strong>Compare the calls</strong></summary>
+<p></p>
 
 First call `get_order(123)`. In the same conversation you have enough information to call `draft_ticket(123, "Courier never arrived")`. Show the draft to the customer.
 
@@ -32,6 +33,7 @@ In the new conversation, ask for an order number. Carrying over 123 would expose
 
 <details>
 <summary><strong>Your project / Keep the order number between turns</strong></summary>
+<p></p>
 
 Make two fictional orders in a dictionary or SQLite. Implement the two tools above. Store the current order separately for each conversation. Get the user's identity from the server session and check ownership on every call.
 
@@ -47,6 +49,7 @@ Run both versions on the same conversations. Count the calls needed to produce a
 
 <details>
 <summary><strong>Repeat the conversation with LangGraph</strong></summary>
+<p></p>
 
 Keep the order number, complaint reason and draft ID in graph state. Use a checkpointer between turns. Check who owns `thread_id` when opening a conversation, and supply the verified session through `ToolRuntime`.
 
@@ -62,6 +65,7 @@ The Model Context Protocol (MCP) lets a client discover tool descriptions and ar
 
 <details>
 <summary><strong>Further reading</strong></summary>
+<p></p>
 
 - [Function calling](https://developers.openai.com/api/docs/guides/function-calling)
 - [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
@@ -70,6 +74,7 @@ The Model Context Protocol (MCP) lets a client discover tool descriptions and ar
 
 <details>
 <summary><strong>Code review. Two clicks. How many drafts?</strong></summary>
+<p></p>
 
 The `draft_ticket` call saves a ticket but the client times out and retries. Add an operation key. On the server, associate it with the user, parameters and result. In SQLite make the user and key pair unique and store it in the same transaction as the draft.
 

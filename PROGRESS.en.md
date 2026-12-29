@@ -16,6 +16,7 @@ Copy the list into your project. A short explanation or a link to a result is en
 
 <details>
 <summary><strong>Your project. Track the service build</strong></summary>
+<p></p>
 
 - [ ] [Foundations and a first API](docs/en/01_service.md) - Tested search API without a model
 - [ ] [Language models](docs/en/02_llm.md) - Validated replies and refusals

@@ -6,6 +6,7 @@
 
 <details>
 <summary><strong>Should I study ML first?</strong></summary>
+<p></p>
 
 > For [chapter 1](01_service.md), you need Python functions, sets and dictionaries. Chapter 2 introduces JSON replies. If you want a refresher, try the [duplicate orders exercise](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/docs/en/01_foundations.md#duplicate-orders).
 
@@ -13,6 +14,7 @@
 
 <details>
 <summary><strong>What do I build myself?</strong></summary>
+<p></p>
 
 > The repository includes [search](../../lab/desk.py), the [Ollama client](../../lab/ask.py) and [saved answers](../../lab/ollama.en.ipynb). That's enough for every short exercise.
 >
@@ -22,6 +24,7 @@
 
 <details>
 <summary><strong>Can I skip the GPU and API keys?</strong></summary>
+<p></p>
 
 > Yes. The first search runs on plain Python. The [evaluation notebook](../../lab/ollama.en.ipynb) reads saved replies. Install [Ollama](../../lab/README.en.md#reproduce) when you want to ask new questions locally.
 
@@ -31,6 +34,7 @@
 
 <details>
 <summary><strong>Search worked. Why the handoff?</strong></summary>
+<p></p>
 
 > Finding a relevant article doesn't guarantee it answers the question. The [locker policy](02_llm.md#two-questions-about-one-code) gives a duration, but no usage limit.
 >
@@ -40,6 +44,7 @@
 
 <details>
 <summary><strong>Why 96.9% in the report but 21/24 here?</strong></summary>
+<p></p>
 
 > The [full report](../../lab/README.en.md#ollama-results) covers 96 questions after tuning. The notebook opens on **First pass**, the last 24 questions before those errors informed the next fix. Both versions scored 21/24.
 >
@@ -51,6 +56,7 @@
 
 <details>
 <summary><strong>How do I change the error cost?</strong></summary>
+<p></p>
 
 > [Open Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb) and choose **Runtime**, then **Run all**. In **What does a mistake cost?**, change `penalty` from 3 to 1 and rerun that cell. On **First pass** the two versions should now tie.
 
@@ -58,6 +64,7 @@
 
 <details>
 <summary><strong>How do I run marimo locally?</strong></summary>
+<p></p>
 
 > You'll need Git and Python 3.11 or later. If you already cloned the repository, run just the last two commands from its root.
 >
@@ -74,6 +81,7 @@
 
 <details>
 <summary><strong>Why can't Colab reach my Ollama server?</strong></summary>
+<p></p>
 
 > In a hosted notebook, `127.0.0.1` points to the remote machine running the notebook. To ask your own questions, follow the [local instructions](02_llm.md#two-questions-about-one-code) on the machine running Ollama.
 

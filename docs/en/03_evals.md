@@ -21,6 +21,7 @@ Which version would you keep? Try it on paper or open **First pass** in the [not
 
 <details>
 <summary><strong>Compare costs and inspect the changed replies</strong></summary>
+<p></p>
 
 The original loses 3 points. The revision loses `1 + 2 * 3 = 7`. I'd keep the original at those prices. Set `penalty` to 1 in [Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb) and rerun the cell. The two versions tie again.
 
@@ -36,6 +37,7 @@ Across [all 96 questions](../../lab/README.en.md#ollama-results), the system imp
 
 <details>
 <summary><strong>Your project / Build a small evaluation set</strong></summary>
+<p></p>
 
 Before changing the code, collect questions and record an acceptable source, a fact the answer must include and whether a handoff is appropriate. Keep paraphrases of the same question together when you split the data. Leave one group untouched.
 
@@ -45,6 +47,7 @@ For a failure, supply the right article manually. If that fixes it, work on retr
 
 <details>
 <summary><strong>Try routing 4,500 real questions</strong></summary>
+<p></p>
 
 In the [CLINC150 lab](../../lab/README.en.md#1-intent-routing), the correct topic ranks first 92.47% of the time and appears in the top three 97.42% of the time. Use the first number if the software routes tickets automatically. The second tells you how often a human would find the right option on a three-item shortlist.
 
@@ -52,6 +55,7 @@ In the [CLINC150 lab](../../lab/README.en.md#1-intent-routing), the correct topi
 
 <details>
 <summary><strong>Further reading</strong></summary>
+<p></p>
 
 - [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices)
 
@@ -59,6 +63,7 @@ In the [CLINC150 lab](../../lab/README.en.md#1-intent-routing), the correct topi
 
 <details>
 <summary><strong>Code review. Both versions scored 11 out of 13. What moved?</strong></summary>
+<p></p>
 
 The locker category has an identical score in both runs. Join by ID and find the questions that changed. Read the old reply to `u04`. Would you give it credit?
 

@@ -21,6 +21,7 @@ Which model costs less per request? Would you pick the same one if you paid atte
 
 <details>
 <summary><strong>Check the two rates</strong></summary>
+<p></p>
 
 A costs 0.60 RUB per request and B costs 0.90. Per resolution, A costs `600 / 300 = 2` RUB and B costs `900 / 750 = 1.20` RUB.
 
@@ -30,6 +31,7 @@ Decide what counts as a resolution before the experiment. If the customer asks t
 
 <details>
 <summary><strong>Your project / Compare two prompts</strong></summary>
+<p></p>
 
 Take the [questions you set aside](03_evals.md) and compare a short instruction with a version that includes borderline examples. Draw the examples from a different set. Keep the model and handbook fixed. Record resolution rate, p95 latency and total cost.
 
@@ -48,6 +50,7 @@ For an API, price input and output tokens separately at the rates on the test da
 
 <details>
 <summary><strong>When would I try LoRA?</strong></summary>
+<p></p>
 
 Once the labels are stable and you have enough examples of a recurring mistake, freeze the base weights and train a small adapter. Keep the training settings. Compare it with the best prompt on the same held-out examples, including easy cases the original already got right.
 
@@ -55,6 +58,7 @@ Once the labels are stable and you have enough examples of a recurring mistake, 
 
 <details>
 <summary><strong>Further reading</strong></summary>
+<p></p>
 
 - [PEFT LoRA](https://huggingface.co/docs/peft/en/package_reference/lora)
 - [vLLM](https://docs.vllm.ai/en/latest/)
@@ -64,6 +68,7 @@ Once the labels are stable and you have enough examples of a recurring mistake, 
 
 <details>
 <summary><strong>Code review. What do retries do to your budget?</strong></summary>
+<p></p>
 
 You received 100 tickets and resolved 80. Each model call costs two units. The log contains 100 initial attempts and 20 retries. What did one resolution cost?
 
