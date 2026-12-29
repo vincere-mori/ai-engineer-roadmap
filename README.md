@@ -50,4 +50,6 @@
 
 [Бесплатные книги](docs/ru/resources.md#бесплатные-книги) / [Журнал экспериментов](PROGRESS.md) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap)
 
+[![Звёзды на GitHub](https://img.shields.io/github/stars/vincere-mori/ai-engineer-roadmap?style=social)](https://github.com/vincere-mori/ai-engineer-roadmap/stargazers) Если роудмап пригодился, поставь звезду на GitHub.
+
 [Лицензия CC BY-SA 4.0](LICENSE)
