@@ -111,6 +111,8 @@ Ollama 0.17.7, `qwen3:1.7b`, Q4_K_M, AMD Ryzen 5 1600 CPU, 4096-token context. S
 
 Timings cover `ask()` after one warm-up, for model-backed calls only (19 before, 20 after). We used nearest-rank p95. The model now generates just a status, which changes the workload. Repeats count as the same questions.
 
+[Compute p95 from the saved questions](../docs/en/07_serving.md#read-a-trace)
+
 ### Reproduce
 
 Compare recorded runs offline.

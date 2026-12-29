@@ -38,6 +38,71 @@ In the new conversation, ask for an order number. Carrying over 123 would expose
 </details>
 
 <details>
+<summary><strong>Two chats with the same number in Python</strong></summary>
+<p></p>
+
+Anna and Boris each have a chat numbered 1. Anna has asked about order 123. Boris has just opened his chat. What happens if you store the last order by chat number alone?
+
+Complete `select_order` in [Colab](https://colab.research.google.com/) or a Python file. When given an order number, verify ownership and remember the authorized order. Without a number, try the previous one. On denial, clear the selection for that chat and return `None`.
+
+```python
+owners = {123: "anna", 456: "boris"}
+current = {}
+
+def select_order(user, chat, order_id=None):
+    return None
+```
+
+Run this after the function. At the end, ownership changes while the chat is open. Every line should print `True`.
+
+```python
+current.clear()
+print(select_order("anna", 1, 123) == 123)
+print(select_order("anna", 1) == 123)
+print(select_order("anna", 2) is None)
+print(select_order("boris", 1) is None)
+print(select_order("boris", 1, 456) == 456)
+print(select_order("anna", 1) == 123)
+print(select_order("anna", 1, 456) is None)
+
+print(select_order("anna", 1) is None)
+print(select_order("anna", 1, 123) == 123)
+owners[123] = "boris"
+print(select_order("anna", 1) is None)
+owners[123] = "anna"
+```
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Consider two chats belonging to one person, then two people using the same chat number. Which key distinguishes all three conversations?
+
+</details>
+
+<details>
+<summary><strong>Show solution</strong></summary>
+<p></p>
+
+```python
+def select_order(user, chat, order_id=None):
+    key = (user, chat)
+    if order_id is None:
+        order_id = current.get(key)
+    if order_id is None or owners.get(order_id) != user:
+        current.pop(key, None)
+        return None
+    current[key] = order_id
+    return order_id
+```
+
+After the ownership change, `current` still contains 123. That’s why even a remembered ID goes through `owners`. In a service, get `user` from the server session and have the tool check access again before saving a draft.
+
+</details>
+
+</details>
+
+<details>
 <summary><strong>Your project</strong> / Keep the order number between turns</summary>
 <p></p>
 

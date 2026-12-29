@@ -38,6 +38,71 @@
 </details>
 
 <details>
+<summary><strong>Два чата с одним номером на Python</strong></summary>
+<p></p>
+
+У Ани и Бориса есть диалог №1. Аня уже спросила про заказ 123, а Борис только открыл чат. Что произойдёт, если хранить последний заказ по номеру диалога?
+
+Допиши `select_order` в [Colab](https://colab.research.google.com/) или в файле Python. При явном номере проверь владельца и запомни доступный заказ. Если номер не указан, попробуй взять предыдущий. При отказе верни `None` и забудь выбор в этом чате.
+
+```python
+owners = {123: "anna", 456: "boris"}
+current = {}
+
+def select_order(user, chat, order_id=None):
+    return None
+```
+
+Выполни этот блок после функции. В конце владелец заказа меняется прямо во время диалога. Все строки должны вывести `True`.
+
+```python
+current.clear()
+print(select_order("anna", 1, 123) == 123)
+print(select_order("anna", 1) == 123)
+print(select_order("anna", 2) is None)
+print(select_order("boris", 1) is None)
+print(select_order("boris", 1, 456) == 456)
+print(select_order("anna", 1) == 123)
+print(select_order("anna", 1, 456) is None)
+
+print(select_order("anna", 1) is None)
+print(select_order("anna", 1, 123) == 123)
+owners[123] = "boris"
+print(select_order("anna", 1) is None)
+owners[123] = "anna"
+```
+
+<details>
+<summary><strong>Подсказка</strong></summary>
+<p></p>
+
+Проверь два случая. Один человек открыл два чата. Два человека открыли по одному чату с одинаковым номером. Какой ключ различит все три диалога?
+
+</details>
+
+<details>
+<summary><strong>Посмотреть решение</strong></summary>
+<p></p>
+
+```python
+def select_order(user, chat, order_id=None):
+    key = (user, chat)
+    if order_id is None:
+        order_id = current.get(key)
+    if order_id is None or owners.get(order_id) != user:
+        current.pop(key, None)
+        return None
+    current[key] = order_id
+    return order_id
+```
+
+После смены владельца в `current` всё ещё лежит 123. Поэтому проверка по `owners` нужна и для номера из памяти. В сервисе `user` берётся из сессии на сервере. Перед сохранением черновика инструмент снова проверяет доступ.
+
+</details>
+
+</details>
+
+<details>
 <summary><strong>Для своего проекта</strong> / Сохранить номер заказа между репликами</summary>
 <p></p>
 

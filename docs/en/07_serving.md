@@ -36,6 +36,65 @@ Order lookup took 4,000 ms longer. Halving generation time would still leave `50
 </details>
 
 <details>
+<summary><strong>Measure p95 on saved Qwen3 replies</strong></summary>
+<p></p>
+
+A few requests in the [original Qwen3 run](../../lab/qwen3-1.7b.json) took less than a millisecond. How? Compute p95 once for all questions and once for requests that reached the model. Which figure would you use to discuss customer wait time?
+
+Create `latency.py` next to the `lab` folder in the [chapter 1 project](01_service.md#run-a-search). For a nonempty list return `(request count, question ID at p95, time in ms)`. Use the nearest-rank convention. For 100 requests take the 95th fastest. Round a fractional rank up.
+
+```python
+import json
+from math import ceil
+from pathlib import Path
+
+def slow_case(rows):
+    return None
+
+rows = json.loads(Path("lab/qwen3-1.7b.json").read_text(encoding="utf-8"))["results"]
+calls = [row for row in rows if row["retrieved"] is not None]
+print(slow_case(rows))
+print(slow_case(calls))
+```
+
+Run `python latency.py`. No Ollama setup required. As a quick test, pass 20 rows with times from 1 to 20 ms. You should get 19 ms.
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Sort whole rows to keep their IDs. Ranks start at one, Python indices at zero.
+
+</details>
+
+<details>
+<summary><strong>Check the code and find the slow question</strong></summary>
+<p></p>
+
+```python
+def slow_case(rows):
+    ordered = sorted(rows, key=lambda row: row["ms"])
+    rank = ceil(0.95 * len(ordered))
+    row = ordered[rank - 1]
+    return len(ordered), row["id"], row["ms"]
+```
+
+| Requests | Rank | Question | p95 in ms |
+| --- | ---: | --- | ---: |
+| All 24 | 23 | q04 | 3977.42 |
+| 19 with a model call | 19 | q18 | 5313.37 |
+
+Search found no matching article for five questions, so the assistant handed them off immediately. With only 19 model calls, p95 is the maximum. A single slow locker reply sets the result.
+
+The [script](../../lab/evaluate_ollama.py) timed `ask()` after warm-up. The first row is closer to customer wait time, but omits the service queue and client network. The second includes search and reply handling. Time generation separately to compare models.
+
+To verify the second row, run `python lab/evaluate_ollama.py --replay lab/qwen3-1.7b.json` and look for `Warm calls`.
+
+</details>
+
+</details>
+
+<details>
 <summary><strong>Your project</strong> / Measure the search API</summary>
 <p></p>
 

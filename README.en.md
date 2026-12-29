@@ -8,7 +8,7 @@
 
 Build a Python assistant that checks orders and answers delivery questions from a handbook. You can do all nine exercises without a paid API.
 
-**[Chapter 1. Search for a locker PIN](docs/en/01_service.md)**
+**[Chapter 1. Search for a locker PIN](docs/en/01_service.md)** / [Track progress](PROGRESS.en.md)
 
 ## Map
 
@@ -52,7 +52,7 @@ Already have a service? Try [comparing two versions tied on accuracy](docs/en/03
 
 The handbook says a locker code expires in 48 hours. Can you open the locker twice with the same code?
 
-[Chapter 2](docs/en/02_llm.md#two-questions-about-one-code) shows how the assistant can find the right article and still invent a rule. Compare both versions in the [notebook](lab/ollama.en.ipynb) without installing a model.
+Make a guess, then [open Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb). Set `dataset = "Original"` and `position = 18`, then click **Run all**. Compare the two replies to `q18`. [Read the example without running code](docs/en/02_llm.md#two-questions-about-one-code).
 
 <details>
 <summary><strong>What else can I try?</strong></summary>
