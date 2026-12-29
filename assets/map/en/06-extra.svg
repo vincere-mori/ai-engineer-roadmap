@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 772 290 128" font-family="Arial,Helvetica,sans-serif">
+  <title>Access tests</title>
+  <rect width="1160" height="900" rx="8" fill="#e7eef4"/>
+  <g transform="translate(0 65)">
+    <path d="M170 626q12 13 28 13h59q22 0 22 22v52q0 24 -24 24h-13" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="242" cy="737" r="7" fill="#1d4595"/>
+    <text x="223" y="745" font-size="23" font-weight="bold" fill="#1d4595" text-anchor="end">Access tests</text>
+  </g>
+</svg>

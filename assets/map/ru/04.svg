@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 400 580 130" font-family="Arial,Helvetica,sans-serif">
+  <title>04. Поиск и RAG</title>
+  <rect width="1160" height="900" rx="8" fill="#e7eef4"/>
+  <g transform="translate(0 65)">
+    <rect x="0" y="215" width="1160" height="327" rx="0" fill="#d7e3ed"/>
+    <path d="M0 215h1160M0 542h1160" fill="none" stroke="#adc0d0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M300 383V348Q300 318 330 318H830Q860 318 860 348V383" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M300 383H71Q39 383 39 415V552Q39 602 89 602H190" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M860 383h235Q1125 383 1125 413V465Q1125 521 1069 521H81Q39 521 39 563" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M31 454.0l8 8l8 -8" fill="none" stroke="#4b5a6f" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="300" cy="383" r="30" fill="#d7e3ed" stroke="#1d4595" stroke-width="2.85"/>
+    <text x="300" y="392" font-size="26" font-weight="bold" fill="#1d4595" text-anchor="middle">04</text>
+    <text x="300" y="453" font-size="29" font-weight="bold" fill="#172337" text-anchor="middle">Поиск и RAG</text>
+    <path d="M322 403q10 11 25 11h139q20 0 20 20v18q0 28 -26 28h-100" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <text x="355" y="488" font-size="24" font-weight="normal" fill="#1d4595" text-anchor="end">pgvector</text>
+  </g>
+</svg>

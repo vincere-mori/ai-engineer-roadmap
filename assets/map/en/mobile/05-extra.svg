@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="240 381 240 76" font-family="Arial,Helvetica,sans-serif">
+  <title>MCP</title>
+  <rect width="480" height="690" rx="8" fill="#e7eef4"/>
+  <rect x="0" y="193" width="480" height="264" rx="0" fill="#d7e3ed"/>
+  <path d="M0 193h480M0 457h480" fill="none" stroke="#adc0d0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M360 307H449q18 0 18 18V419q0 20 -20 20H33q-20 0 -20 20" fill="none" stroke="#4b5a6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M377 322q8 7 20 7h41q17 0 17 17v44q0 15 -15 15h-28" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+  <circle cx="412" cy="405" r="5" fill="#1d4595"/>
+  <text x="398" y="412" font-size="20" font-weight="bold" fill="#1d4595" text-anchor="end">MCP</text>
+</svg>

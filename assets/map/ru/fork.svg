@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 280 1160 120" font-family="Arial,Helvetica,sans-serif">
+  <title>Собери обе части сервиса</title>
+  <rect width="1160" height="900" rx="8" fill="#e7eef4"/>
+  <g transform="translate(0 65)">
+    <rect x="0" y="215" width="1160" height="327" rx="0" fill="#d7e3ed"/>
+    <path d="M0 215h1160M0 542h1160" fill="none" stroke="#adc0d0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M967 72H1080Q1125 72 1125 109V211Q1125 262 1070 262H580" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M300 383V348Q300 318 330 318H830Q860 318 860 348V383" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M580 291V318" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="361" y="233" width="438" height="58" rx="0" fill="#d7e3ed"/>
+    <text x="580" y="271" font-size="26" font-weight="bold" fill="#1d4595" text-anchor="middle">Собери обе части сервиса</text>
+    <path d="M961 254l-8 8l8 8" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

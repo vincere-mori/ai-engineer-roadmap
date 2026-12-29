@@ -6,13 +6,10 @@
     <g transform="translate(0 65)">
     <rect x="0" y="215" width="1160" height="327" rx="0" fill="#d7e3ed"/>
     <path d="M0 215h1160M0 542h1160" fill="none" stroke="#adc0d0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M25 -5h39" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="64" cy="-5" r="7" fill="#1d4595"/>
-    <text x="81" y="3" font-size="22" font-weight="normal" fill="#1d4595" text-anchor="start">По желанию</text>
     <path d="M967 72H1080Q1125 72 1125 109V211Q1125 262 1070 262H580" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="M300 383V348Q300 318 330 318H830Q860 318 860 348V383" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="M580 291V318" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <rect x="348" y="233" width="464" height="58" rx="0" fill="#d7e3ed"/>
+    <rect x="361" y="233" width="438" height="58" rx="0" fill="#d7e3ed"/>
     <text x="580" y="271" font-size="26" font-weight="bold" fill="#1d4595" text-anchor="middle">Собери обе части сервиса</text>
     <path d="M300 383H71Q39 383 39 415V552Q39 602 89 602H190" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="M860 383h235Q1125 383 1125 413V465Q1125 521 1069 521H81Q39 521 39 563" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -33,45 +30,54 @@
     <circle cx="940" cy="480" r="7" fill="#1d4595"/>
     <text x="915" y="488" font-size="24" font-weight="normal" fill="#1d4595" text-anchor="end">MCP</text>
     <path d="M183 72H966" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M183 40v-38" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="183" cy="2" r="6" fill="#1d4595"/>
+    <text x="183" y="-16" font-size="24" font-weight="bold" fill="#1d4595" text-anchor="middle">Первый API</text>
     <circle cx="183" cy="72" r="32" fill="#1d4595" stroke="#1d4595" stroke-width="3.04"/>
     <text x="183" y="82" font-size="28" font-weight="bold" fill="#e7eef4" text-anchor="middle">01</text>
     <text x="183" y="153" font-size="26" font-weight="bold" fill="#172337" text-anchor="middle">Python и FastAPI</text>
     <text x="183" y="188" font-size="23" font-weight="normal" fill="#43546a" text-anchor="middle">Поиск по справочнику</text>
     <path d="M377.5 64l8 8l-8 8" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M580 40v-23q0 -23 -23 -23h-16" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="541" cy="-6" r="7" fill="#1d4595"/>
-    <text x="522" y="2" font-size="23" font-weight="bold" fill="#1d4595" text-anchor="end">Ollama</text>
+    <path d="M580 40v-38" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="580" cy="2" r="6" fill="#1d4595"/>
+    <text x="580" y="-16" font-size="24" font-weight="bold" fill="#1d4595" text-anchor="middle">Ollama</text>
     <circle cx="580" cy="72" r="32" fill="#e7eef4" stroke="#1d4595" stroke-width="3.04"/>
     <text x="580" y="82" font-size="28" font-weight="bold" fill="#1d4595" text-anchor="middle">02</text>
     <text x="580" y="153" font-size="26" font-weight="bold" fill="#172337" text-anchor="middle">Языковые модели</text>
     <text x="580" y="188" font-size="23" font-weight="normal" fill="#43546a" text-anchor="middle">Контекст, ответ или отказ</text>
     <path d="M769.0 64l8 8l-8 8" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M966 40v-23q0 -23 -23 -23h-16" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="927" cy="-6" r="7" fill="#1d4595"/>
-    <text x="908" y="2" font-size="23" font-weight="bold" fill="#1d4595" text-anchor="end">96 вопросов</text>
+    <path d="M966 40v-38" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="966" cy="2" r="6" fill="#1d4595"/>
+    <text x="966" y="-16" font-size="24" font-weight="bold" fill="#1d4595" text-anchor="middle">96 вопросов</text>
     <circle cx="966" cy="72" r="32" fill="#e7eef4" stroke="#1d4595" stroke-width="3.04"/>
     <text x="966" y="82" font-size="28" font-weight="bold" fill="#1d4595" text-anchor="middle">03</text>
     <text x="966" y="153" font-size="26" font-weight="bold" fill="#172337" text-anchor="middle">Оценка качества</text>
     <text x="966" y="188" font-size="23" font-weight="normal" fill="#43546a" text-anchor="middle">Цена ошибки</text>
     <path d="M149 602H988" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M170 626q12 13 28 13h59q22 0 22 22v52q0 24 -24 24h-13" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="242" cy="737" r="7" fill="#1d4595"/>
+    <text x="223" y="745" font-size="23" font-weight="bold" fill="#1d4595" text-anchor="end">Тесты доступа</text>
     <circle cx="149" cy="602" r="32" fill="#e7eef4" stroke="#1d4595" stroke-width="3.04"/>
     <text x="149" y="612" font-size="28" font-weight="bold" fill="#1d4595" text-anchor="middle">06</text>
     <text x="149" y="683" font-size="26" font-weight="bold" fill="#172337" text-anchor="middle">Права доступа</text>
     <path d="M285.5 594l8 8l-8 8" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M451 626q12 13 28 13h58q22 0 22 22v52q0 24 -24 24h-13" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="522" cy="737" r="7" fill="#1d4595"/>
-    <text x="503" y="745" font-size="23" font-weight="bold" fill="#1d4595" text-anchor="end">Langfuse</text>
+    <path d="M451 626q12 13 28 13h59q22 0 22 22v52q0 24 -24 24h-13" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="523" cy="737" r="7" fill="#1d4595"/>
+    <text x="504" y="745" font-size="23" font-weight="bold" fill="#1d4595" text-anchor="end">Langfuse</text>
     <circle cx="430" cy="602" r="32" fill="#e7eef4" stroke="#1d4595" stroke-width="3.04"/>
     <text x="430" y="612" font-size="28" font-weight="bold" fill="#1d4595" text-anchor="middle">07</text>
     <text x="430" y="683" font-size="26" font-weight="bold" fill="#172337" text-anchor="middle">Мониторинг</text>
     <path d="M566.5 594l8 8l-8 8" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M732 626q12 13 28 13h58q22 0 22 22v52q0 24 -24 24h-13" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="803" cy="737" r="7" fill="#1d4595"/>
-    <text x="784" y="745" font-size="23" font-weight="bold" fill="#1d4595" text-anchor="end">LoRA</text>
+    <path d="M732 626q12 13 28 13h59q22 0 22 22v52q0 24 -24 24h-13" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="804" cy="737" r="7" fill="#1d4595"/>
+    <text x="785" y="745" font-size="23" font-weight="bold" fill="#1d4595" text-anchor="end">LoRA</text>
     <circle cx="711" cy="602" r="32" fill="#e7eef4" stroke="#1d4595" stroke-width="3.04"/>
     <text x="711" y="612" font-size="28" font-weight="bold" fill="#1d4595" text-anchor="middle">08</text>
     <text x="711" y="683" font-size="26" font-weight="bold" fill="#172337" text-anchor="middle">Выбор модели</text>
     <path d="M845.5 594l8 8l-8 8" fill="none" stroke="#4b5a6f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M1009 626q12 13 28 13h59q22 0 22 22v52q0 24 -24 24h-13" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="1081" cy="737" r="7" fill="#1d4595"/>
+    <text x="1062" y="745" font-size="23" font-weight="bold" fill="#1d4595" text-anchor="end">Интервью</text>
     <circle cx="988" cy="602" r="32" fill="#1d4595" stroke="#1d4595" stroke-width="3.04"/>
     <text x="988" y="612" font-size="28" font-weight="bold" fill="#e7eef4" text-anchor="middle">09</text>
     <text x="988" y="683" font-size="26" font-weight="bold" fill="#172337" text-anchor="middle">Портфолио</text>

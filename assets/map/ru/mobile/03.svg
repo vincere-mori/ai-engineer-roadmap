@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="320 77 160 116" font-family="Arial,Helvetica,sans-serif">
+  <title>03. Оценка качества</title>
+  <rect width="480" height="690" rx="8" fill="#e7eef4"/>
+  <rect x="0" y="193" width="480" height="264" rx="0" fill="#d7e3ed"/>
+  <path d="M0 193h480M0 457h480" fill="none" stroke="#adc0d0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M400 108H449q18 0 18 18v85q0 17 -17 17H399" fill="none" stroke="#4b5a6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M461 177.0l6 6l6 -6" fill="none" stroke="#4b5a6f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M80 108H400" fill="none" stroke="#4b5a6f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M316 102l6 6l-6 6" fill="none" stroke="#4b5a6f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M400 87V55" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+  <circle cx="400" cy="108" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
+  <text x="400" y="115" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">03</text>
+  <text x="400" y="169" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Оценка</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 277 240 104" font-family="Arial,Helvetica,sans-serif">
+  <title>04. Retrieval and RAG</title>
+  <rect width="480" height="690" rx="8" fill="#e7eef4"/>
+  <rect x="0" y="193" width="480" height="264" rx="0" fill="#d7e3ed"/>
+  <path d="M0 193h480M0 457h480" fill="none" stroke="#adc0d0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M240 250v18 M120 307v-21q0 -18 18 -18H342q18 0 18 18v21" fill="none" stroke="#4b5a6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M360 307H449q18 0 18 18V419q0 20 -20 20H33q-20 0 -20 20" fill="none" stroke="#4b5a6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 307H31q-18 0 -18 18V494q0 22 22 22H60" fill="none" stroke="#4b5a6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M137 322q8 7 20 7h41q17 0 17 17v44q0 15 -15 15h-28" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+  <circle cx="120" cy="307" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
+  <text x="120" y="314" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">04</text>
+  <text x="120" y="367" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Search and RAG</text>
+</svg>

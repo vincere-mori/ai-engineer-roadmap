@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="386.66667 0 386.66667 93" font-family="Arial,Helvetica,sans-serif">
+  <title>Run Ollama</title>
+  <rect width="1160" height="900" rx="8" fill="#e7eef4"/>
+  <g transform="translate(0 65)">
+    <path d="M580 40v-38" fill="none" stroke="#1d4595" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+    <circle cx="580" cy="2" r="6" fill="#1d4595"/>
+    <text x="580" y="-16" font-size="24" font-weight="bold" fill="#1d4595" text-anchor="middle">Ollama</text>
+  </g>
+</svg>

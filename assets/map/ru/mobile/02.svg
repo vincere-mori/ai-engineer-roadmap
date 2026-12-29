@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 77 160 116" font-family="Arial,Helvetica,sans-serif">
+  <title>02. Языковые модели</title>
+  <rect width="480" height="690" rx="8" fill="#e7eef4"/>
+  <rect x="0" y="193" width="480" height="264" rx="0" fill="#d7e3ed"/>
+  <path d="M0 193h480M0 457h480" fill="none" stroke="#adc0d0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M80 108H400" fill="none" stroke="#4b5a6f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M156 102l6 6l-6 6" fill="none" stroke="#4b5a6f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M240 87V55" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+  <circle cx="240" cy="108" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
+  <text x="240" y="115" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">02</text>
+  <text x="240" y="169" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">LLM</text>
+  <path d="M316 102l6 6l-6 6" fill="none" stroke="#4b5a6f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

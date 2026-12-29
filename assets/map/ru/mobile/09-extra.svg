@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="360 592 120 98" font-family="Arial,Helvetica,sans-serif">
+  <title>Интервью</title>
+  <rect width="480" height="690" rx="8" fill="#e7eef4"/>
+  <path d="M433 533q7 8 23 8h0q16 0 16 16v35q0 16 -16 16H420" fill="none" stroke="#1d4595" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
+  <circle cx="420" cy="608" r="5" fill="#1d4595"/>
+  <text x="420" y="642" font-size="20" font-weight="bold" fill="#1d4595" text-anchor="middle">Интервью</text>
+</svg>
