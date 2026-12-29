@@ -18,6 +18,19 @@ How many times can a locker code be used?
 Write a reply for each customer or a question you would pass to support.
 
 <details>
+<summary><strong>Compare Qwen3 replies in the notebook</strong></summary>
+<p></p>
+
+Compare the two replies to the second question (`q18`). Both runs are recorded, so you can leave Ollama off.
+
+- **[Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb)**. Set `dataset = "Original"` and `position = 18`, then click **Run all**.
+- In [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm), choose **Original**, then select `q18` under **Question**.
+
+[How to save your work](notebooks.md#saving-your-work)
+
+</details>
+
+<details>
 <summary><strong>Hint</strong></summary>
 <p></p>
 

@@ -32,6 +32,19 @@ How many times can a locker code be used?
 Для каждого вопроса напиши ответ клиенту или укажи, что уточнишь у оператора.
 
 <details>
+<summary><strong>Сравнить ответы Qwen3 в блокноте</strong></summary>
+<p></p>
+
+Сравни два ответа на второй вопрос (`q18`). Оба прогона уже записаны, Ollama не нужна.
+
+- **[Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb)**. Выбери `dataset = "Исходные"` и `position = 18`. Нажми «Выполнить все».
+- В [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) выбери «Исходные», затем `q18` в поле «Вопрос».
+
+[Как сохранить решения](notebooks.md#как-сохранить-решения)
+
+</details>
+
+<details>
 <summary><strong>Подсказка</strong></summary>
 <p></p>
 
@@ -46,7 +59,7 @@ How many times can a locker code be used?
 1. Код действует **48 часов**. Это прямо сказано в статье.
 2. Сколько раз им можно воспользоваться, мы не знаем. Тут нужен оператор.
 
-Загляни в [отчёт по Qwen3](../../lab/README.md#замеры-ollama) и найди `q18`. Старая версия сама придумала ограничение.
+В [записи q18](../../lab/README.md#четыре-исходные-ошибки) первая версия придумала, что код одноразовый. Вторая передала вопрос оператору.
 
 </details>
 

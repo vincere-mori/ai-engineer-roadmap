@@ -39,6 +39,69 @@ The follow-ups cost another `200 * 0.90 = 180` RUB. B now costs `1080 / 750 = 1.
 
 </details>
 
+## Can we start a pilot?
+
+Support will accept a pilot only if total loss drops and no topic gets worse. The service team also sets a p95 limit. Does the revision qualify at 2,500 ms? What about 2,400?
+
+<details>
+<summary><strong>Implement <code>release</code> and run the tests</strong></summary>
+<p></p>
+
+Implement `release(before, after, limit_ms)` in [lab/practice.py](../../lab/practice.py) using the [96 saved questions](review.md). Use `from review import load_runs` and `before, after = load_runs()` to get both runs. Score decisions in loss points.
+
+1. Call `review(before, after)` from [review.py](../../lab/review.py). It checks that questions and labels match by ID, then returns transition counts and regression IDs. Incomplete or inconsistent pairs must raise `ValueError`.
+2. Use `outcome(row)` to price each decision. A `correct` decision costs 0, a `miss` costs 1 and a `wrong` answer costs 3. Group by `expected`, keeping `None` as its own group.
+3. Compute [p95 for the revision](07_serving.md#latency-after-retries). Each row already contains the total `ms`, so count it as one attempt. A time equal to the limit passes.
+
+Return `(old_loss, new_loss, p95, regression_ids, allow_pilot)`. Sort the list of regression IDs in ascending order. The last field is `True` only if all conditions hold.
+
+Run this from the project root. [Test instructions](notebooks.md#coding-exercises)
+
+```bash
+python lab/check_practice.py Release
+```
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Suppose ten address questions improved but the assistant did worse on locker codes. What would you see in the total and in the breakdown by topic?
+
+</details>
+
+<details>
+<summary><strong>Check the code and interpret the result</strong></summary>
+<p></p>
+
+```python
+def release(before, after, limit_ms):
+    _, regressions = review(before, after)
+    costs = {"correct": 0, "miss": 1, "wrong": 3}
+
+    def losses(rows):
+        totals = {}
+        for row in rows:
+            topic = row["expected"]
+            totals[topic] = totals.get(topic, 0) + costs[outcome(row)]
+        return totals
+
+    old, new = losses(before), losses(after)
+    previous, current = sum(old.values()), sum(new.values())
+    p95 = request_p95((row["id"], 1, row["ms"]) for row in after)
+    ok = (
+        current < previous
+        and p95 <= limit_ms
+        and all(new[topic] <= cost for topic, cost in old.items())
+    )
+    return previous, current, p95, sorted(regressions), ok
+```
+
+Loss fell from 19 to 3 and p95 was 2,487.56 ms. The first limit passes and the second fails. Show support `c02`, `c08` and `u04`. Why didn't those regressions block the pilot? [Read the old answer to u04](review.md#read-three-conversations) before trusting the metric. These questions were also used for tuning.
+
+</details>
+
+</details>
+
 <details>
 <summary><strong>Your project</strong> / Compare two prompts</summary>
 <p></p>
@@ -82,9 +145,17 @@ Once the labels are stable and you have enough examples of a recurring mistake, 
 <summary><strong>Code review</strong> / What do retries do to your budget?</summary>
 <p></p>
 
-You received 100 tickets and resolved 80. Each model call costs two units. The log contains 100 initial attempts and 20 retries. What did one resolution cost?
+Of 100 tickets, A resolved 80 with 100 initial calls and 20 retries, at 2 RUB per call. B resolved 90 with 100 calls at 2.90 RUB each and no retries. Agents handled the rest.
 
-Total spend is 240, or 3 per resolution. Group attempts by ticket ID. Counting a retry as another resolved ticket makes the less reliable service look cheaper. Add human support time as a separate cost.
+Which version costs less per automated resolution? At what price per human conversation do the total costs tie? Which version would you pick at 6 RUB per conversation?
+
+<details>
+<summary><strong>Check the numbers</strong></summary>
+<p></p>
+
+A costs `120 * 2 / 80 = 3` RUB per resolution. B costs about 3.22 RUB. At a human cost of `x`, compare `240 + 20 * x` with `290 + 10 * x`. They tie at 5 RUB, with 340 RUB in total. At 6 RUB, B costs 350 RUB against 360 for A. Count every retry in spend and only distinct resolved ticket IDs in the denominator.
+
+</details>
 
 </details>
 

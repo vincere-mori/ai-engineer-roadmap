@@ -30,6 +30,14 @@
 
 </details>
 
+## Задачи с тестами
+
+- [ ] [Хватит ли места для исключения](https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/04_retrieval.md#хватит-ли-места-для-исключения)
+- [ ] [Сколько ждал клиент с учётом повторов](https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/07_serving.md#сколько-ждал-клиент-с-учётом-повторов)
+- [ ] [Можно ли начать пробный запуск](https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/08_optimization.md#можно-ли-начать-пробный-запуск)
+
+К каждой задаче приложи свой тест, на котором первая версия кода ошибалась.
+
 ## Журнал экспериментов
 
 Первые две строки можно воспроизвести командой `python lab/evaluate.py`. Для своей версии запиши ещё и вопрос, на котором стало хуже.

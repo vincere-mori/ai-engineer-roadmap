@@ -94,6 +94,63 @@ To verify the second row, run `python lab/evaluate_ollama.py --replay lab/qwen3-
 
 </details>
 
+## Latency after retries
+
+The first attempt took 50 ms, the retry another 80. The log contains the first row twice. What would your dashboard show if it treated each row as a separate customer?
+
+<details>
+<summary><strong>Implement <code>request_p95</code> and run the tests</strong></summary>
+<p></p>
+
+Implement `request_p95(attempts)` in [lab/practice.py](../../lab/practice.py). Accept a list or generator. Each record is `(request_id, attempt_number, ms)`. Records may arrive out of order. Attempts run sequentially and each retry includes its preceding wait.
+
+Count exact duplicates once. Raise `ValueError` for conflicting times on the same attempt, missing numbers in the sequence starting at 1, or an empty log. Sum times per request, then return the nearest-rank p95. For `n` requests take position `ceil(0.95 * n)` counting from one.
+
+Run this from the project root. [Test instructions](notebooks.md#coding-exercises)
+
+```bash
+python lab/check_practice.py Latency
+```
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Group first by request ID, then by attempt number. Twenty requests and twenty-one log rows can give different p95 ranks.
+
+</details>
+
+<details>
+<summary><strong>Check the code and interpret the result</strong></summary>
+<p></p>
+
+```python
+def request_p95(attempts):
+    requests = {}
+    for key, number, ms in attempts:
+        parts = requests.setdefault(key, {})
+        if number in parts and parts[number] != ms:
+            raise ValueError((key, number))
+        parts[number] = ms
+
+    if not requests:
+        raise ValueError("No requests")
+
+    times = []
+    for key, parts in requests.items():
+        if min(parts) != 1 or max(parts) != len(parts):
+            raise ValueError(key)
+        times.append(sum(parts.values()))
+    times.sort()
+    return times[ceil(0.95 * len(times)) - 1]
+```
+
+The customer waited 130 ms. Add a slow retry to one of twenty requests. How could the maximum rise by a second while p95 goes up by only a millisecond?
+
+</details>
+
+</details>
+
 <details>
 <summary><strong>Your project</strong> / Measure the search API</summary>
 <p></p>
@@ -139,9 +196,17 @@ In Langfuse, group retrieval, tool calls and generation under one trace. Save an
 <summary><strong>Code review</strong> / Why doesn't p95 add up?</summary>
 <p></p>
 
-Make 100 traces. Search takes 900 ms in the first ten. Generation takes 900 ms in the next ten. Each stage takes 100 ms otherwise. Run the stages sequentially.
+Build 100 traces with two sequential stages. Search and generation normally take 100 ms each. Slow search to 900 ms in the first ten traces and generation to 900 ms in the next ten.
 
-Sort the values and use the 95th observation, counting from one. Each stage has a p95 of 900 ms, yet the whole request has a p95 of 1,000 ms. The slow stages hit different requests. Move both slowdowns to the first ten traces and check that p95 becomes 1,800 ms.
+Compute p95 for each stage and for the full request. Move both slowdowns into the first ten traces. Which numbers change? Check with `request_p95`, using the two stages as consecutive parts of one request.
+
+<details>
+<summary><strong>Check the numbers</strong></summary>
+<p></p>
+
+Both stages have p95 of 900 ms in both runs. Initially, 80 requests take 200 ms and 20 take 1,000 ms. The 95th value is 1,000 ms. With both slowdowns together, 90 take 200 ms and the other ten take 1,800 ms. The stage percentiles miss that change.
+
+</details>
 
 </details>
 

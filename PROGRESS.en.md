@@ -30,6 +30,14 @@ Copy this file into your project. A short explanation or a link to a result is e
 
 </details>
 
+## Coding exercises
+
+- [ ] [Will the exception fit](https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/04_retrieval.md#will-the-exception-fit)
+- [ ] [Latency after retries](https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/07_serving.md#latency-after-retries)
+- [ ] [Can we start a pilot](https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/08_optimization.md#can-we-start-a-pilot)
+
+For each exercise, keep one test that caught a bug in your first attempt.
+
 ## Experiment log
 
 Run `python lab/evaluate.py` in the repository root to reproduce the first two rows. Use the next row for a change of your own.

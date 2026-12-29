@@ -34,6 +34,66 @@
 
 </details>
 
+## Хватит ли места для исключения?
+
+Модель может получить ещё 80 токенов. Правило возврата занимает 60, исключение про наушники ещё 30. Ниже в выдаче есть самостоятельный фрагмент на 20 токенов. Что отправить модели?
+
+<details>
+<summary><strong>Написать <code>pack_context</code> и пройти тесты</strong></summary>
+<p></p>
+
+В [lab/practice.py](../../lab/practice.py) допиши `pack_context(ranked, chunks, budget)`. Поиск уже упорядочил ID в `ranked`. Словарь `chunks` хранит для каждого ID пару `(число токенов, ID обязательного продолжения)`. Значение `None` завершает цепочку.
+
+Обходи выдачу по порядку. Бери фрагмент только со всей цепочкой. Если чего-то нет в словаре или места мало, пропусти эту цепочку и попробуй следующий результат. Возвращай список ID в порядке добавления. Уже добавленный фрагмент повторно места не занимает. Если ссылки замкнулись в цикл, остановись перед повтором. Каждый ID нужен один раз.
+
+[Как запустить тесты](notebooks.md#задания-с-тестами) из корня проекта
+
+```bash
+python lab/check_practice.py Context
+```
+
+<details>
+<summary><strong>Подсказка</strong></summary>
+<p></p>
+
+Собери цепочку во временный список. Когда можно списать токены с общего бюджета? Что произойдёт, если два правила ссылаются на одно исключение?
+
+</details>
+
+<details>
+<summary><strong>Сверить код и разобрать результат</strong></summary>
+<p></p>
+
+```python
+def pack_context(ranked, chunks, budget):
+    result = []
+    used = set()
+    for start in ranked:
+        group = []
+        visited = set()
+        cost = 0
+        key = start
+        while key is not None and key not in used and key not in visited:
+            if key not in chunks:
+                break
+            visited.add(key)
+            group.append(key)
+            size, key = chunks[key]
+            cost += size
+        else:
+            if cost <= budget:
+                result.extend(group)
+                used.update(group)
+                budget -= cost
+    return result
+```
+
+При 80 токенах поместится только третий фрагмент. При 90 войдут правило и исключение. Но если третий фрагмент сообщает лишь часы работы, можно ли отвечать про возврат? Проверь отдельно, что помощник сделает с таким контекстом.
+
+</details>
+
+</details>
+
 <details>
 <summary><strong>Для своего проекта</strong> / Разбить справочник на фрагменты</summary>
 <p></p>

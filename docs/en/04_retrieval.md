@@ -32,6 +32,66 @@ Imagine the customer never opened the box. Which passage explains why that detai
 
 </details>
 
+## Will the exception fit?
+
+You have 80 tokens left. The return policy costs 60, the headphones exception another 30. A standalone passage farther down the list costs 20. What reaches the model?
+
+<details>
+<summary><strong>Implement <code>pack_context</code> and run the tests</strong></summary>
+<p></p>
+
+Implement `pack_context(ranked, chunks, budget)` in [lab/practice.py](../../lab/practice.py). Search has already ordered the IDs in `ranked`. Each entry in `chunks` maps an ID to `(token_count, required_next_id)`. A value of `None` ends the chain.
+
+Visit candidates in rank order. Take a passage only with its entire chain. If an ID is missing or the chain won't fit, skip that candidate and try the next one. Return the IDs in insertion order. Never charge twice for a shared passage. On a cycle, stop before the repeated ID and include each passage once.
+
+Run this from the project root. [Test instructions](notebooks.md#coding-exercises)
+
+```bash
+python lab/check_practice.py Context
+```
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Build a temporary list for one chain. When is it safe to spend the tokens? What if two policies rely on the same exception?
+
+</details>
+
+<details>
+<summary><strong>Check the code and interpret the result</strong></summary>
+<p></p>
+
+```python
+def pack_context(ranked, chunks, budget):
+    result = []
+    used = set()
+    for start in ranked:
+        group = []
+        visited = set()
+        cost = 0
+        key = start
+        while key is not None and key not in used and key not in visited:
+            if key not in chunks:
+                break
+            visited.add(key)
+            group.append(key)
+            size, key = chunks[key]
+            cost += size
+        else:
+            if cost <= budget:
+                result.extend(group)
+                used.update(group)
+                budget -= cost
+    return result
+```
+
+With 80 tokens only the third passage fits. With 90 the policy and its exception fit. If that third passage only lists opening hours, should the assistant answer a return question? Test that decision separately.
+
+</details>
+
+</details>
+
 <details>
 <summary><strong>Your project</strong> / Split a handbook without losing exceptions</summary>
 <p></p>

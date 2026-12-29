@@ -2,7 +2,32 @@
 
 [Маршрут](../README.md) / [English](README.en.md) / [Кому помощник стал отвечать хуже](../docs/ru/review.md)
 
-Здесь собраны код и полные результаты экспериментов. Если идёшь по порядку, [начни с поиска в главе 1](../docs/ru/01_service.md#запусти-поиск). Все команды выполняются из корня проекта.
+Начни с [поиска в главе 1](../docs/ru/01_service.md#запусти-поиск). Для [разбора ответов Qwen3](#замеры-ollama) скачивать модель не нужно.
+
+**[Открыть блокнот в Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) / [Как сохранить копию](../docs/ru/notebooks.md#как-сохранить-решения)
+
+## Задачи с тестами
+
+1. [Хватит ли места для исключения](../docs/ru/04_retrieval.md#хватит-ли-места-для-исключения) в главе 4
+2. [Сколько ждал клиент с учётом повторов](../docs/ru/07_serving.md#сколько-ждал-клиент-с-учётом-повторов) в главе 7
+3. [Можно ли начать пробный запуск](../docs/ru/08_optimization.md#можно-ли-начать-пробный-запуск) в главе 8
+
+Пиши код в [practice.py](practice.py). Подсказки и решения есть в главах. [Как запустить тесты](../docs/ru/notebooks.md#задания-с-тестами)
+
+<details>
+<summary><strong>Как скачать проект</strong></summary>
+<p></p>
+
+Эти три задания работают на Python 3.11 или новее без дополнительных пакетов.
+
+Скачай репозиторий один раз. Дальше выполняй команды из папки `ai-engineer-roadmap`.
+
+```bash
+git clone https://github.com/vincere-mori/ai-engineer-roadmap.git
+cd ai-engineer-roadmap
+```
+
+</details>
 
 ## 1. Маршрутизация обращений
 
@@ -55,7 +80,7 @@ python lab/ask.py "How much is express delivery?"
 
 На первых 24 вопросах удалось исправить все четыре ошибки. На полном наборе доля верных решений выросла с **83/96 (86,5%) до 93/96 (96,9%)**. Это результат после настройки на учебных примерах. Последнюю выборку тоже использовали для исправлений.
 
-**[Решать в Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) ([как сохранить копию](../docs/ru/notebooks.md#запуск-кода)) / [Посмотреть на GitHub](ollama.ipynb) / [FAQ](../docs/ru/notebooks.md) / [Код оценки](evaluate_ollama.py)
+[Посмотреть блокнот на GitHub](ollama.ipynb) / [Код оценки](evaluate_ollama.py)
 
 В блокноте три задания на сохранённых ответах Qwen3. Посчитай цену решения, найди вопросы, где стало хуже, и собери статьи для проверки. У каждого задания есть подсказка и решение.
 

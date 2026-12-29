@@ -2,6 +2,8 @@
 
 [All chapters](../../README.en.md#curriculum) / [Русский](../ru/notebooks.md)
 
+[Running the code](#running-the-code) / [Saving your work](#saving-your-work) / [Coding exercises](#coding-exercises) / [Reading the results](#reading-the-results)
+
 ## Getting started
 
 <details>
@@ -30,25 +32,19 @@
 
 </details>
 
-## Reading the results
-
 <details>
-<summary><strong>Search worked. Why the handoff?</strong></summary>
+<summary><strong>I already write Python. Where are the harder exercises?</strong></summary>
 <p></p>
 
-> Finding a relevant article doesn't guarantee it answers the question. The [locker policy](02_llm.md#two-questions-about-one-code) gives a duration, but no usage limit.
->
-> Check `model_status`. If it's missing in the current client, search found no article. If it's `handoff`, the model declined. If it's `answered` but the final status is `handoff`, inspect `missing` for the detail the filter couldn't verify.
+> Start with the [exception to a return policy](04_retrieval.md#will-the-exception-fit). Then [measure latency with retries](07_serving.md#latency-after-retries) and [decide whether to run a pilot](08_optimization.md#can-we-start-a-pilot). For interview practice, [review three conversations](review.md#read-three-conversations).
 
 </details>
 
 <details>
-<summary><strong>Why 96.9% in the report but 21/24 here?</strong></summary>
+<summary><strong>How do I turn this into a 12-week project?</strong></summary>
 <p></p>
 
-> The [full report](../../lab/README.en.md#ollama-results) covers 96 questions after tuning. The notebook opens on **First pass**, the last 24 questions before those errors informed the next fix. Both versions scored 21/24.
->
-> Switch to **After review** to see the same questions after the fix. You'll need fresh questions to estimate performance on unfamiliar requests.
+> Allow about 6-8 hours a week for the [12-week plan](resources.md#weekly-guide). Start with [one FastAPI request](01_service.md#build). Follow **Your project** in each chapter, adding to the same service. Keep a test or a sample request in your [log](../../PROGRESS.en.md).
 
 </details>
 
@@ -63,20 +59,6 @@
 > In [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm), wait for Python to load. Replace `return None` and press `Ctrl+Enter` in the function cell. The check updates automatically. You can open the hint and the solution separately.
 >
 > The same shortcut works in a local `marimo edit` session. If the cells are still dimmed, click the yellow run button at the bottom right.
-
-</details>
-
-<details>
-<summary><strong>How do I keep a copy of my solutions in molab?</strong></summary>
-<p></p>
-
-> Reloading the **WebAssembly** preview clears your edits. If you've already written code, keep that tab open and open [the notebook](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm) in a new tab.
->
-> 1. Click **Sign In**, then **Fork** in the top right.
-> 2. Work in your copy. If you started in the preview, paste each function into its matching cell and press `Ctrl+Enter` to check it.
-> 3. Bookmark your copy. The roadmap link always opens the original notebook.
->
-> No account? Follow **How do I run marimo locally?** below to open `lab/explore_ollama_en.py` on your computer. Paste your functions into the matching cells and press `Ctrl+S`.
 
 </details>
 
@@ -109,7 +91,94 @@
 <summary><strong>Why can't Colab reach my Ollama server?</strong></summary>
 <p></p>
 
-> In a hosted notebook, `127.0.0.1` points to the remote machine running the notebook. To ask your own questions, follow the [local instructions](02_llm.md#two-questions-about-one-code) on the machine running Ollama.
+> In a hosted notebook, `127.0.0.1` points to the remote machine running the notebook. To ask your own questions, follow the [local instructions](02_llm.md#ollama) on the machine running Ollama.
+
+</details>
+
+## Saving your work
+
+<details>
+<summary><strong>How do I pick up where I left off in Colab?</strong></summary>
+<p></p>
+
+> Sign in to [Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb) and choose **File** >> **Save a copy in Drive**. Edit the copy and reopen it from Drive next time. The chapter link always opens the original exercise.
+>
+> After a runtime reset, your saved code is still there. Use **Runtime** >> **Run all** to recreate the variables.
+
+</details>
+
+<details>
+<summary><strong>How do I keep a copy of my solutions in molab?</strong></summary>
+<p></p>
+
+> Reloading the **WebAssembly** preview clears your edits. Keep your work open and use a new tab for [the original notebook](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm).
+>
+> 1. If you have a molab account, click **Sign In**, then **Fork** in the top right.
+> 2. Work in your copy. If you started in the preview, paste each function into its matching cell and press `Ctrl+Enter` to check it.
+> 3. Bookmark your copy. The roadmap link always opens the original notebook.
+>
+> No account? Follow the [local marimo instructions](#running-the-code) to open `lab/explore_ollama_en.py` on your computer. Paste your functions into the matching cells and press `Ctrl+S`.
+
+</details>
+
+## Coding exercises
+
+<details>
+<summary><strong>Where do I write the code and run the tests?</strong></summary>
+<p></p>
+
+> Start with Git and Python 3.11 or newer. Clone the project once.
+>
+> ```bash
+> git clone https://github.com/vincere-mori/ai-engineer-roadmap.git
+> cd ai-engineer-roadmap
+> ```
+>
+> Open [lab/practice.py](../../lab/practice.py) and replace `raise NotImplementedError` in the function for the [first exercise](04_retrieval.md#will-the-exception-fit). Save the file and run its checks.
+>
+> ```bash
+> python lab/check_practice.py Context
+> ```
+>
+> Run tests from the `ai-engineer-roadmap` directory. For the other exercises replace `Context` with `Latency` or `Release`. Omit the name to check all three groups.
+
+</details>
+
+<details>
+<summary><strong>Why are the tests green before I’ve written anything?</strong></summary>
+<p></p>
+
+> `python -m unittest discover -s lab` checks the finished examples. Run `python lab/check_practice.py Context` for your code. A `NotImplementedError` names a function you still need to fill in. For an `AssertionError`, find the failing method in [the tests](../../lab/check_practice.py) and compare its inputs and expected output with yours.
+
+</details>
+
+<details>
+<summary><strong>When am I ready for the next chapter?</strong></summary>
+<p></p>
+
+> Change one input and predict the result before you run it. What happens to p95 when the same attempt gets logged twice? Add a test and link it in your [log](../../PROGRESS.en.md). If you needed the solution, try writing the function again tomorrow.
+
+</details>
+
+## Reading the results
+
+<details>
+<summary><strong>Search worked. Why the handoff?</strong></summary>
+<p></p>
+
+> Finding a relevant article doesn't guarantee it answers the question. The [locker policy](02_llm.md#two-questions-about-one-code) gives a duration, but no usage limit.
+>
+> Check `model_status`. If it's missing in the current client, search found no article. If it's `handoff`, the model declined. If it's `answered` but the final status is `handoff`, inspect `missing` for the detail the filter couldn't verify.
+
+</details>
+
+<details>
+<summary><strong>Why 96.9% in the report but 21/24 here?</strong></summary>
+<p></p>
+
+> The [full report](../../lab/README.en.md#ollama-results) covers 96 questions after tuning. The notebook opens on **First pass**, the last 24 questions before those errors informed the next fix. Both versions scored 21/24.
+>
+> Switch to **After review** to see the same questions after the fix. You'll need fresh questions to estimate performance on unfamiliar requests.
 
 </details>
 
