@@ -17,6 +17,14 @@ A customer asks, “I opened the box my headphones came in. Can I take them back
 Search returned only the first entry. Which passage would you add? Write a one-sentence reply before reading the answer.
 
 <details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Imagine the customer never opened the box. Which passage explains why that detail might change your reply?
+
+</details>
+
+<details>
 <summary><strong>Compare your reply</strong></summary>
 <p></p>
 

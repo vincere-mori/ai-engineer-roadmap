@@ -20,6 +20,14 @@ These example timings are in milliseconds. Each step starts when the previous on
 Where did the extra four seconds go? If you cut generation time in half, how long would the customer still wait?
 
 <details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Subtract the earlier time from the new time for each stage. For the second question, change just one row and add up the stages again.
+
+</details>
+
+<details>
 <summary><strong>Check the arithmetic</strong></summary>
 <p></p>
 

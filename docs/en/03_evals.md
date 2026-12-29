@@ -17,6 +17,16 @@ An extra handoff sends a customer to support when the handbook had an answer. A 
 
 Which version would you keep? Try it on paper or open **First pass** in the [notebook](../../lab/ollama.en.ipynb).
 
+At what price for a wrong answer would the two versions tie? Keep the price of an unnecessary handoff at one point.
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Price each kind of mistake separately. How many times does support have to answer a question, and how often does it also have to correct a bad promise?
+
+</details>
+
 <details>
 <summary><strong>Compare costs and inspect the changed replies</strong></summary>
 <p></p>

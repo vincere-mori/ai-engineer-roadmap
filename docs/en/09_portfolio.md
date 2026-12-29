@@ -8,7 +8,15 @@ I'd put one request, the actual reply and the command to reproduce it near the t
 
 ## Show a tradeoff
 
-Choose a change you had second thoughts about. In [chapter 1](01_service.md), raising the threshold fixed three questions and broke one. Show the question, the two outcomes and the check you would keep for future changes.
+Use the search experiment from [chapter 1](01_service.md). Show one question that benefited from the new threshold and one that got worse. Include the before and after replies and a test that would catch a repeat of the mistake.
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Put the two runs side by side. Find a single question where the decisions differ. Hide the overall score. What would you tell a teammate about this case?
+
+</details>
 
 <details>
 <summary><strong>Example using just the short exercises</strong></summary>

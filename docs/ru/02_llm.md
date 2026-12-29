@@ -29,6 +29,16 @@ How long is my locker code valid?
 How many times can a locker code be used?
 ```
 
+Для каждого вопроса напиши ответ клиенту или укажи, что уточнишь у оператора.
+
+<details>
+<summary><strong>Подсказка</strong></summary>
+<p></p>
+
+Для каждого вопроса попробуй подчеркнуть в статье ровно те слова, которые вставишь в ответ. Получается обойтись без догадок?
+
+</details>
+
 <details>
 <summary><strong>Сверить два решения</strong></summary>
 <p></p>

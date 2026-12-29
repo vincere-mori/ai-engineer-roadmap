@@ -18,6 +18,14 @@ Order 123 belongs to Ana. Here's the log from a test system.
 Ben sees “Order not found.” Is that enough to pass the test?
 
 <details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Trace the order data from the cache to the final message. Which parts of that journey are missing from the log?
+
+</details>
+
+<details>
 <summary><strong>What to check behind the screen</strong></summary>
 <p></p>
 
@@ -41,6 +49,12 @@ A connection can fail after the server saves a ticket but before the client rece
 
 ## Checks worth keeping
 
+Write one test each for switching accounts, resubmitting a request and logging. Say what you’ll inspect after each request.
+
+<details>
+<summary><strong>Compare with the test cases</strong></summary>
+<p></p>
+
 | Scenario | What to verify |
 | --- | --- |
 | Ben requests Ana's cached order | No data from Ana reaches the response or model context |
@@ -48,6 +62,8 @@ A connection can fail after the server saves a ticket but before the client rece
 | An operator edits a draft | The revised text needs fresh confirmation |
 | A retry follows a successful write | One ticket with the original ID |
 | A message includes a phone number | The log contains a masked value or reference ID |
+
+</details>
 
 Use recorded model responses for these checks. Inspect both the call log and the final database state. A friendly error message can hide a second ticket.
 

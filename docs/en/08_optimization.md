@@ -8,7 +8,7 @@ A cheap model can make support more expensive if most customers still need an ag
 
 ## The cost of a resolution
 
-Two models each received 1,000 requests. The costs below are illustrative.
+Each model handled 1,000 cases, with exactly one request per case in this example. The costs are illustrative.
 
 | Model | Total spend | Resolved without an operator |
 | --- | ---: | ---: |
@@ -17,6 +17,16 @@ Two models each received 1,000 requests. The costs below are illustrative.
 
 Which model costs less per request? Would you pick the same one if you paid attention to cost per resolution?
 
+Now 200 customers ask B one follow-up each, at 0.90 RUB per extra request. B still resolves the same number of cases. What does each resolution cost now?
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+A customer sends one request and ends up calling support. Which count goes up, total requests or cases resolved by the assistant?
+
+</details>
+
 <details>
 <summary><strong>Check the two rates</strong></summary>
 <p></p>
@@ -24,6 +34,8 @@ Which model costs less per request? Would you pick the same one if you paid atte
 A costs 0.60 RUB per request and B costs 0.90. Per resolution, A costs `600 / 300 = 2` RUB and B costs `900 / 750 = 1.20` RUB.
 
 Decide what counts as a resolution before the experiment. If the customer asks twice and still needs an agent, I'd count both attempts as costs and give the system no credit for resolving the issue.
+
+The follow-ups cost another `200 * 0.90 = 180` RUB. B now costs `1080 / 750 = 1.44` RUB per resolution.
 
 </details>
 

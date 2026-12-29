@@ -8,21 +8,70 @@ The delivery company's [handbook](../../lab/desk.py) has four one-sentence artic
 
 ## Run a search
 
-Open [Colab](https://colab.research.google.com/), create a blank notebook and run this cell with Shift+Enter. On your computer, you can save it as `search_demo.py` and run `python search_demo.py`.
+A customer types `locker PIN`. The handbook calls it a `locker code`. Will search find the article if it needs two distinct words in common?
 
-The question has two keywords. A Python `set` keeps each word once, and `&` finds the words that appear in both texts.
+Write `matched_words(question, article)`. Return the set of words the two strings share, in lowercase. Words are separated by spaces. Ignore synonyms for now.
 
 ```python
-question = "locker pin"
-article = "the locker code expires in 48 hours"
-
-words = set(question.split())
-matches = words & set(article.split())
-print(sorted(matches))
-print(len(matches) >= 2)
+question = "locker PIN"
+article = (
+    "the locker code "
+    "expires in 48 hours"
+)
 ```
 
-Only `locker` matches, so the second line prints `False`. Change `pin` to `code` and run the cell again. You should see `['code', 'locker']` and `True`.
+Use [Colab](https://colab.research.google.com/) or a file called `search_demo.py`. Add these lines after your function and the sample data. Predict the output, then try replacing `PIN` with `code`.
+
+```python
+hits = matched_words(question, article)
+print(sorted(hits))
+print(len(hits) >= 2)
+```
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+What would a loop count for `locker locker`? Try splitting each string with `split()` and keeping the words in a `set`.
+
+</details>
+
+<details>
+<summary><strong>Test your function on different questions</strong></summary>
+<p></p>
+
+Run this after defining your function. You should see `True` next to each query.
+
+```python
+sample = "print your return label"
+cases = {
+    "RETURN label": {"return", "label"},
+    "label label": {"label"},
+    "delivery date": set(),
+}
+
+for query, expected in cases.items():
+    found = matched_words(query, sample)
+    print(query, found == expected)
+```
+
+</details>
+
+<details>
+<summary><strong>Check the output and see one solution</strong></summary>
+<p></p>
+
+The first query prints `['locker']` and `False`. With `code` it prints `['code', 'locker']` and `True`. Lowercasing fixes capitalization. It can’t turn `pin` into `code`.
+
+```python
+def matched_words(question, article):
+    words = set(question.lower().split())
+    return words & set(article.lower().split())
+```
+
+The `&` operator keeps only the words that occur in both sets.
+
+</details>
 
 ## A threshold that loses a good match
 
@@ -35,15 +84,13 @@ Of the [ten test questions](../../lab/cases.jsonl), six have an answer in the ha
 | One word | 6/6 | 1/4 | 7/10 |
 | Two words | 5/6 | 4/4 | 9/10 |
 
-The missed question, `q06`, asks “When does my PIN expire for the locker?” The article says “The locker code expires in 48 hours.” Even *expire* and *expires* count as different words here.
-
-Lowering the threshold to one word fixes that question. What will the same rule do with “How do I rent a locker?”
+The missed question, `q06`, asks “When does my PIN expire for the locker?” Try to retrieve the article while still handing off “How do I rent a locker?” What happens if you simply lower the threshold to one word?
 
 <details>
 <summary><strong>Check your prediction</strong></summary>
 <p></p>
 
-The shared word *locker* is enough to retrieve the article about the code. It says nothing about rentals.
+Even *expire* and *expires* count as different words here. At a threshold of one, the shared word *locker* is enough to retrieve the article about the code. It says nothing about rentals.
 
 In [desk.py](../../lab/desk.py), `retrieve` keeps the two-word threshold and treats *PIN* as *code* when the question also mentions a locker. Try a bank PIN as a counterexample.
 

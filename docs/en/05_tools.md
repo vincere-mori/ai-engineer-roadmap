@@ -20,6 +20,14 @@ Choose a function and its arguments for each message. You can also ask a follow-
 3. In a new conversation, another customer asks, “Can I file a complaint about it?”
 
 <details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+Beside each message, write the order number and where it came from. Does the previous message belong to the same conversation?
+
+</details>
+
+<details>
 <summary><strong>Compare the calls</strong></summary>
 <p></p>
 

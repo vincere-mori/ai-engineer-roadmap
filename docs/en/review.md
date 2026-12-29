@@ -8,14 +8,7 @@ Use the [saved Qwen3 runs from Ollama](../../lab/README.en.md#ollama-results). W
 
 ## Match the runs
 
-Run these commands from the repository root with Python 3.11 or later. You don't need a model server.
-
-```bash
-python lab/review.py
-python -m unittest discover -s lab
-```
-
-[review](../../lab/review.py) matches rows by ID. Shuffle one run and the result should stay the same. Change an expected source and the comparison should stop.
+Support charges one point for an unnecessary handoff and three for an unsupported answer. Use the table to calculate the number of correct decisions and the total loss for each run.
 
 | Change | Questions |
 | --- | ---: |
@@ -25,14 +18,37 @@ python -m unittest discover -s lab
 | Previously credited answer became an unnecessary handoff | 3 |
 
 <details>
-<summary><strong>Which of the 96 answers changed?</strong></summary>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+For each row, write down how many correct decisions and how much loss it contributes to each version. Remember the cases both versions got right.
+
+</details>
+
+<details>
+<summary><strong>Check the numbers on all 96 questions</strong></summary>
 <p></p>
 
 ![80 correct decisions in both runs, 13 fixes and 3 new errors.](../../assets/review.en.svg)
 
+The score went from 83 to 93. Charge one point for an unnecessary handoff and three for an unsupported answer. Loss drops from 19 to 3. These are example weights. Ask your support team how long each kind of mistake takes to fix.
+
 </details>
 
-The score went from 83 to 93. Charge one point for an unnecessary handoff and three for an unsupported answer. Loss drops from 19 to 3. These are example weights. Ask your support team how long each kind of mistake takes to fix.
+<details>
+<summary><strong>Run the check on the saved answers</strong></summary>
+<p></p>
+
+Run these commands from the repository root with Python 3.11 or later. You don't need a model server.
+
+```bash
+python lab/review.py
+python -m unittest discover -s lab
+```
+
+[review](../../lab/review.py) matches rows by ID. Shuffle one run and the result should stay the same. Change an expected source and the comparison should stop.
+
+</details>
 
 ## Read three conversations
 
@@ -58,7 +74,15 @@ Add a separate judgment for meaning. Accept “No, it expires in 48 hours.” Re
 
 ## Make the release call
 
+Decide who should see the new version tomorrow. Which example would you take to the support meeting to defend that decision?
+
+<details>
+<summary><strong>One release decision</strong></summary>
+<p></p>
+
 I'd run the candidate alongside the old version without showing its answers to customers. Both versions scored 11 out of 13 on locker questions, but they missed different ones. The topic average hides that change.
+
+</details>
 
 **Your part of the review**
 

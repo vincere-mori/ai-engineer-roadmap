@@ -15,6 +15,16 @@ How long is my locker code valid?
 How many times can a locker code be used?
 ```
 
+Write a reply for each customer or a question you would pass to support.
+
+<details>
+<summary><strong>Hint</strong></summary>
+<p></p>
+
+For each question, underline the exact words you could quote in your reply. Would you need to add anything the article never says?
+
+</details>
+
 <details>
 <summary><strong>Compare your answers with the first run</strong></summary>
 <p></p>
