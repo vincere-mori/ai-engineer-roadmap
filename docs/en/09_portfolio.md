@@ -57,6 +57,15 @@ Compare prompt length, number of steps, retries, traffic and resolution rate. Di
 
 Ask someone to run the demo from your README. If you had to send them a missing command, put it next to the example.
 
+<details>
+<summary><strong>Code review. What would you show in an interview?</strong></summary>
+
+Give a teammate a clean checkout and one question that regressed. Can they find both replies and identify the first stage where the runs diverged?
+
+Include a run command, handbook version, sanitized request and a reproducing test. Use the [release review](review.md) to explain how fixing 13 mistakes can yield just 10 extra points. Finish the demo by rolling back one change.
+
+</details>
+
 ---
 
 > [!TIP]

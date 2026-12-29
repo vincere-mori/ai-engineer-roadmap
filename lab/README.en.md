@@ -1,6 +1,6 @@
 # AI engineering lab
 
-[Curriculum](../README.en.md) / [Русский](README.md)
+[Curriculum](../README.en.md) / [Русский](README.md) / [Who got a worse answer?](../docs/en/review.md)
 
 Follow [chapter 1](../docs/en/01_service.md#run-a-search) for the short exercise. To reproduce the numbers below, use [the setup commands](../docs/en/01_service.md#a-threshold-that-loses-a-good-match) and run each script from the repository root.
 

@@ -1,27 +1,31 @@
-# ![AI Engineer Roadmap 2027](assets/roadmap.svg)
+# ![AI Engineer Roadmap 2027](assets/cover.svg)
 
 <div align="center">
 
 [Русский](README.md) / **English**
 
-[Chapters](#curriculum) / [Free books](docs/en/resources.md#free-books) / [FAQ](docs/en/notebooks.md)
+[Map](#map) / [Chapters](#curriculum) / [Free books](docs/en/resources.md#free-books) / [FAQ](docs/en/notebooks.md)
 
 </div>
 
-A guide to building applications with language models for people who know a little Python. The example is a delivery company's support assistant. Its entire handbook fits on one screen, so you can check every answer yourself.
+Build a delivery support assistant in Python. Start with a handbook search, then teach the assistant to look up orders and hand a question to a human when the policy doesn't cover it. All nine exercises work without a paid API.
 
 ## Where to start
 
 > [!TIP]
-> **[Start with chapter 1. Search and a first API](docs/en/01_service.md)**
+> **[Chapter 1. Why did search miss the locker code?](docs/en/01_service.md)**
 >
-> Run a few lines of Python in your browser to find out why a search for *locker PIN* misses an article about a *locker code*.
+> You can run the first example in your browser with basic Python. To build the full service, follow **Your project** after each exercise.
 
-Each chapter has a short exercise with an answer you can check. You can do all nine without a server or a paid API. Already working on an assistant? Try [choosing between two versions with the same accuracy](docs/en/03_evals.md#what-does-a-mistake-cost).
+Preparing for a mid-level interview? Try [finding three regressions in the assistant's replies](docs/en/review.md). Each chapter ends with a **Code review** exercise, from API tests to rolling back a change.
+
+## Map
+
+![AI roadmap. Search, language models, evaluation, order tools, access checks, monitoring, model selection and portfolio work.](assets/map.en.svg)
 
 ## Curriculum
 
-To build the service as you go, open **Your project** after each exercise. The repository includes the [search code](lab/desk.py), an [Ollama client](lab/ask.py) and saved runs. You'll write the API and add order lookups. The schedule allows about 6-8 hours a week for that route.
+Allow about 6-8 hours a week for the full project. Start with the [search code](lab/desk.py) and the [Ollama client](lab/ask.py). Already have a working service? Try [choosing between versions with the same accuracy](docs/en/03_evals.md#what-does-a-mistake-cost).
 
 | Week | Chapter | Exercise |
 | :---: | --- | --- |
@@ -37,21 +41,23 @@ To build the service as you go, open **Your project** after each exercise. The r
 
 ## First experiment
 
-The handbook says a locker code expires in 48 hours. Can a customer use it twice? Both questions retrieve the same article. Only one has an answer in it.
+The handbook says a locker code expires in 48 hours. Can you open the locker twice with the same code?
 
-[Chapter 2](docs/en/02_llm.md#two-questions-about-one-code) walks through the decision. The [notebook](lab/ollama.en.ipynb) lets you compare actual replies without installing a model.
+[Chapter 2](docs/en/02_llm.md#two-questions-about-one-code) shows how the assistant can find the right article and still invent a rule. Compare both versions in the [notebook](lab/ollama.en.ipynb) without installing a model.
 
 <details>
-<summary><strong>More experiments you can run</strong></summary>
+<summary><strong>What else can I try?</strong></summary>
 
-- [Route 4,500 questions across 150 topics](lab/README.en.md#1-intent-routing). Compare automatic routing with showing an operator three possible topics.
-- [Repeat the local Qwen3 experiment](lab/README.en.md#ollama-results). The system went from 83 to 93 correct decisions on 96 questions after tuning on those examples. The report includes the earlier runs.
-- [Try your own handbook](docs/en/04_retrieval.md). Pick one you know well enough to spot a missing exception, such as a course registration policy.
+| Experiment | What to check |
+| --- | --- |
+| [Route 4,500 questions](lab/README.en.md#1-intent-routing) | When should the system pick one of 150 topics? When should it suggest three to an operator? |
+| [Run Qwen3 with Ollama](lab/README.en.md#ollama-results) | The assistant got 93 out of 96 right, up from 83. It was tuned on those same questions. [Inspect the mistakes](docs/en/review.md) |
+| [Use your own handbook](docs/en/04_retrieval.md) | Pick a policy you know well, like course registration. Can the search find an exception that changes the answer? |
 
 </details>
 
-[Experiment log](PROGRESS.en.md) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md)
+[Free books](docs/en/resources.md#free-books) / [Experiment log](PROGRESS.en.md) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/vincere-mori/ai-engineer-roadmap?style=social)](https://github.com/vincere-mori/ai-engineer-roadmap/stargazers) If this roadmap helped you, give it a star on GitHub.
+[![Stars](https://img.shields.io/github/stars/vincere-mori/ai-engineer-roadmap?style=social)](https://github.com/vincere-mori/ai-engineer-roadmap/stargazers) If this helped, leave a star
 
 [CC BY-SA 4.0](LICENSE)

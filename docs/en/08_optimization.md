@@ -62,6 +62,15 @@ Once the labels are stable and you have enough examples of a recurring mistake, 
 
 </details>
 
+<details>
+<summary><strong>Code review. What do retries do to your budget?</strong></summary>
+
+You received 100 tickets and resolved 80. Each model call costs two units. The log contains 100 initial attempts and 20 retries. What did one resolution cost?
+
+Total spend is 240, or 3 per resolution. Group attempts by ticket ID. Counting a retry as another resolved ticket makes the less reliable service look cheaper. Add human support time as a separate cost.
+
+</details>
+
 ---
 
 > [!TIP]

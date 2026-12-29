@@ -80,6 +80,15 @@ For a follow-up such as “How long does it last?”, try rewriting the query wi
 
 </details>
 
+<details>
+<summary><strong>Code review. The policy was retrieved. The exception wasn't.</strong></summary>
+
+A complete answer needs passages A and B. Search returns A, C and D. You have a hit and recall of 1/2, yet the answer is incomplete.
+
+Measure the share of queries whose top three results contain **all** required passages. Compare BM25 with vector search on the same queries. Save the ranks of A and B, retrieval time and context length. Would you fetch more passages or store the exception with its rule?
+
+</details>
+
 ---
 
 > [!TIP]

@@ -42,3 +42,14 @@ Run `python lab/evaluate.py` in the repository root to reproduce the first two r
 Keep the question text alongside each changed reply. For a live service, include p95 latency, cost per resolution and when you would roll back.
 
 [Prepare a demo](docs/en/09_portfolio.md#show-a-tradeoff)
+
+## Before release
+
+[Inspect the three new handoffs](docs/en/review.md)
+
+| Question | Your decision |
+| --- | --- |
+| Which data guided the change? What did you hold back? | |
+| Who got a worse result? Give one example | |
+| How can a teammate reproduce it from a clean checkout? | |
+| What would stop the rollout? How would you revert? | |

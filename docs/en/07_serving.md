@@ -67,6 +67,15 @@ In Langfuse, group retrieval, tool calls and generation under one trace. Save an
 
 </details>
 
+<details>
+<summary><strong>Code review. Why doesn't p95 add up?</strong></summary>
+
+Make 100 traces. Search takes 900 ms in the first ten. Generation takes 900 ms in the next ten. Each stage takes 100 ms otherwise. Run the stages sequentially.
+
+Sort the values and use the 95th observation, counting from one. Each stage has a p95 of 900 ms, yet the whole request has a p95 of 1,000 ms. The slow stages hit different requests. Move both slowdowns to the first ten traces and check that p95 becomes 1,800 ms.
+
+</details>
+
 ---
 
 > [!TIP]

@@ -57,6 +57,15 @@ In the [CLINC150 lab](../../lab/README.en.md#1-intent-routing), the correct topi
 
 </details>
 
+<details>
+<summary><strong>Code review. Both versions scored 11 out of 13. What moved?</strong></summary>
+
+The locker category has an identical score in both runs. Join by ID and find the questions that changed. Read the old reply to `u04`. Would you give it credit?
+
+[Open the release review](review.md). Change a question to test the comparison, then shuffle a run and check that row order doesn't matter.
+
+</details>
+
 ---
 
 > [!TIP]

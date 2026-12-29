@@ -128,6 +128,15 @@ For the fourth case, move article text into SQLite and simulate an unavailable d
 
 </details>
 
+<details>
+<summary><strong>Code review. Can you change search without breaking API clients?</strong></summary>
+
+A client sends `{"question": "locker PIN"}`. Agree on three separate responses. For example, return 422 for blank input, 200 with an empty result for a valid query without matches and 503 when the store is unavailable.
+
+Cover all three with TestClient. In a fourth test, pad the query with spaces. Count model calls and verify that a search with no results makes none.
+
+</details>
+
 ---
 
 > [!TIP]

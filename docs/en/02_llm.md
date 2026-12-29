@@ -82,6 +82,15 @@ To try LangChain, run the same questions through `prompt | model | parser`. Keep
 
 </details>
 
+<details>
+<summary><strong>Code review. The JSON parses. Is it safe to answer?</strong></summary>
+
+Stub Ollama in a test. Return `{"status": "answered"}` for the question about allowed attempts. Then try an unknown status and truncated JSON.
+
+Exercise the [client](../../lab/ask.py) with all three. Record the model decision and the final application action separately. A valid payload doesn't tell you whether the article supports an answer. Define how to handle malformed or unknown output without inventing a policy.
+
+</details>
+
 ---
 
 > [!TIP]

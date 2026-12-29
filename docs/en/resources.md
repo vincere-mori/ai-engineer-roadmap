@@ -22,11 +22,12 @@ Pick the row for the chapter you're working on. The [first exercise](01_service.
 
 ## Free books
 
+New to Python? Read [Think Python](https://allendowney.github.io/ThinkPython/) for free. Once you can write a function that loops over a list of dictionaries, try [the first exercise](01_service.md).
+
 For retrieval, start with the RAG chapter. To test the assistant without a model, try Architecture Patterns with Python, chapter 3. These editions are free to read on author or publisher sites.
 
 | Task | Book | Try this |
 | --- | --- | --- |
-| Python | [Yandex Python Handbook](https://education.yandex.ru/handbook/python), RU | Read section 4 on functions. Extract query normalization and test the empty string. |
 | Retrieval | [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/), EN | Read Information Retrieval and RAG. Replace overlap with TF-IDF and list questions where the top match changed. |
 | Classification | [Natural Language Processing with Python](https://www.nltk.org/book/ch06.html), EN | Start with error analysis in chapter 6. Compare the features of two phrases routed to different queues. |
 | Neural networks | [Dive into Deep Learning](https://d2l.ai/), EN | Find the attention chapter. Write down the query and key shapes for one head. |

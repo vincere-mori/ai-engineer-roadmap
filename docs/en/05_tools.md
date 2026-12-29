@@ -68,6 +68,15 @@ The Model Context Protocol (MCP) lets a client discover tool descriptions and ar
 
 </details>
 
+<details>
+<summary><strong>Code review. Two clicks. How many drafts?</strong></summary>
+
+The `draft_ticket` call saves a ticket but the client times out and retries. Add an operation key. On the server, associate it with the user, parameters and result. In SQLite make the user and key pair unique and store it in the same transaction as the draft.
+
+Identical retries must return the same ID. Reusing the key for another reason should raise a conflict. Different keys can create two tickets. Count the actual rows as well as reading the replies.
+
+</details>
+
 ---
 
 > [!TIP]

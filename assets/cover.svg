@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">AI Engineer Roadmap 2027</title>
+  <desc id="desc">Three layers of a support conversation</desc>
+  <defs>
+    <clipPath id="cover"><rect width="1200" height="320" rx="22"/></clipPath>
+    <radialGradient id="wash" cx=".8" cy=".45" r=".55">
+      <stop stop-color="#7546d2" stop-opacity=".67"/><stop offset="1" stop-color="#110f25" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".95" y2="1">
+      <stop stop-color="#c4a2ff" stop-opacity=".3"/><stop offset=".42" stop-color="#2b2053" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#7546d2" stop-opacity=".39"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2=".6" y1=".2" y2="1">
+      <stop stop-color="#fbf1ff"/><stop offset=".46" stop-color="#a687fd" stop-opacity=".65"/><stop offset="1" stop-color="#c4a2ff"/>
+    </linearGradient>
+    <linearGradient id="type" x1="0" x2=".4" y1="0" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#fbf1ff"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.1" fill="#c4a2ff" opacity=".19"/>
+    </pattern>
+    <filter id="bloom" x="-.5" y="-.5" width="2" height="2">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <rect id="plate" x="-115" y="-115" width="230" height="230" rx="32"/>
+  </defs>
+  <g clip-path="url(#cover)">
+    <rect width="1200" height="320" fill="#110f25"/>
+    <rect width="1200" height="320" fill="url(#wash)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+    <g fill="none" stroke="#a687fd" stroke-width="1.4">
+      <path d="M426 344C826 347 622 -136 1226 52" opacity="0.11"/>
+      <path d="M435 344C835 332 631 -117 1226 61" opacity="0.13"/>
+      <path d="M444 344C844 317 640 -98 1226 70" opacity="0.15"/>
+      <path d="M453 344C853 302 649 -79 1226 79" opacity="0.16"/>
+      <path d="M462 344C862 287 658 -60 1226 88" opacity="0.18"/>
+      <path d="M471 344C871 272 667 -41 1226 97" opacity="0.20"/>
+      <path d="M480 344C880 257 676 -22 1226 106" opacity="0.22"/>
+      <path d="M489 344C889 242 685 -3 1226 115" opacity="0.24"/>
+      <path d="M498 344C898 227 694 16 1226 124" opacity="0.25"/>
+      <path d="M507 344C907 212 703 35 1226 133" opacity="0.27"/>
+      <path d="M516 344C916 197 712 54 1226 142" opacity="0.29"/>
+      <path d="M525 344C925 182 721 73 1226 151" opacity="0.31"/>
+      <path d="M534 344C934 167 730 92 1226 160" opacity="0.33"/>
+      <path d="M543 344C943 152 739 111 1226 169" opacity="0.34"/>
+      <path d="M552 344C952 137 748 130 1226 178" opacity="0.36"/>
+      <path d="M561 344C961 122 757 149 1226 187" opacity="0.38"/>
+      <path d="M570 344C970 107 766 168 1226 196" opacity="0.40"/>
+      <path d="M579 344C979 92 775 187 1226 205" opacity="0.42"/>
+      <path d="M588 344C988 77 784 206 1226 214" opacity="0.43"/>
+      <path d="M597 344C997 62 793 225 1226 223" opacity="0.45"/>
+      <path d="M606 344C1006 47 802 244 1226 232" opacity="0.47"/>
+      <path d="M615 344C1015 32 811 263 1226 241" opacity="0.49"/>
+      <path d="M624 344C1024 17 820 282 1226 250" opacity="0.51"/>
+    </g>
+    <g font-family="Arial,Helvetica,sans-serif" font-weight="bold">
+      <g fill="#c4a2ff" transform="translate(74 76) skewX(-22)">
+        <rect width="10" height="27"/><rect x="16" width="10" height="27" opacity=".72"/><rect x="32" width="10" height="27" opacity=".4"/>
+      </g>
+      <text x="138" y="101" font-family="Consolas,Menlo,monospace" font-size="34" letter-spacing="4" fill="#c4a2ff">ROADMAP / 2027</text>
+      <text x="57" y="226" font-size="108" letter-spacing="-6" fill="url(#type)">AI Engineer</text>
+    </g>
+    <g transform="translate(862 175) matrix(.91 -.17 .17 .91 0 0)">
+      <use href="#plate" fill="#110f25" opacity="0.44"/>
+      <use href="#plate" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.0" opacity="0.56"/>
+      <rect x="-101" y="-101" width="202" height="202" rx="21" fill="url(#grid)"/>
+      <circle cx="-86" cy="-71" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 -71h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="-42" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 -42h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="-13" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 -13h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="16" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 16h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="45" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 45h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="74" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 74h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+    </g>
+    <g transform="translate(927 164) matrix(.91 -.17 .17 .91 0 0)">
+      <use href="#plate" fill="#110f25" opacity="0.72"/>
+      <use href="#plate" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.5" opacity="0.78"/>
+      <rect x="-101" y="-101" width="202" height="202" rx="21" fill="url(#grid)"/>
+      <circle cx="-86" cy="-71" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 -71h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="-42" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 -42h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="-13" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 -13h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="16" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 16h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="45" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 45h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+      <circle cx="-86" cy="74" r="4" fill="#c4a2ff" opacity=".73"/>
+      <path d="M-74 74h105" stroke="#a687fd" stroke-width="2" opacity=".5"/>
+    </g>
+    <g transform="translate(992 153) matrix(.91 -.17 .17 .91 0 0)">
+      <use href="#plate" fill="#110f25" opacity="1.00"/>
+      <use href="#plate" fill="url(#glass)" stroke="url(#rim)" stroke-width="3.0" opacity="1.00"/>
+      <rect x="-106" y="-106" width="212" height="212" rx="25" fill="none" stroke="#fbf1ff" opacity=".28"/>
+      <g id="reply">
+        <path d="M-51-56H50Q72-56 72-34V24Q72 47 49 47H-4L-45 76V47H-51Q-74 47-74 24V-34Q-74-56-51-56Z" fill="#7546d2" stroke="#fbf1ff" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M-46-22H28M-46 4H3M-46 26H-20" stroke="#fbf1ff" stroke-width="9" stroke-linecap="round"/>
+        <path d="M51-92Q55-59 86-56Q55-53 51-20Q48-52 15-56Q48-59 51-92Z" stroke="#2b2053" stroke-width="4" fill="#ffd093"/>
+      </g>
+      <use href="#reply" filter="url(#bloom)" opacity=".48"/>
+    </g>
+    <g fill="#fbf1ff">
+      <path d="M785 39v21m-10-10h20M1144 251v22m-11-11h22" stroke="#c4a2ff" stroke-width="2.2"/>
+      <circle cx="716" cy="172" r="5"/><circle cx="1135" cy="91" r="4"/>
+      <circle cx="787" cy="259" r="5" fill="#ffd093"/>
+    </g>
+  </g>
+</svg>

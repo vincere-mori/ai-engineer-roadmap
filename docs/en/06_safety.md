@@ -60,6 +60,15 @@ Use recorded model responses for these checks. Inspect both the call log and the
 
 </details>
 
+<details>
+<summary><strong>Code review. Who checks permission on a cache hit?</strong></summary>
+
+Use two dummy accounts. Let Anna read her own order, warm the cache, switch to Boris and request it again. Now revoke Anna's access and retry from her original session.
+
+Instrument the order read and the context sent to the model. For both denials, private fields must stay out of model requests and logs. Adding the user to the cache key alone won't handle revoked access. Check the current permission on the server first.
+
+</details>
+
 ---
 
 > [!TIP]

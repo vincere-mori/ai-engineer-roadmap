@@ -22,11 +22,12 @@
 
 ## Бесплатные книги
 
+Если с Python пока тяжело, начни с [учебника Яндекса](https://education.yandex.ru/handbook/python) или [Think Python](https://allendowney.github.io/ThinkPython/) на английском. Когда сможешь написать функцию, которая проходит по списку словарей, возвращайся к [первому заданию](01_service.md).
+
 Если застрял на поиске, начни с главы про RAG. Если ассистента сложно тестировать без модели, открой главу 3 Architecture Patterns with Python. Все книги ниже можно читать бесплатно на сайтах авторов или издателей.
 
 | Задача | Книга | Что попробовать |
 | --- | --- | --- |
-| Python | [Основы Python](https://education.yandex.ru/handbook/python), RU | В разделе 4 разбери функции. Вынеси нормализацию запроса в отдельную функцию и напиши тест для пустой строки. |
 | Поиск | [Speech and Language Processing](https://web.stanford.edu/~jurafsky/slp3/), EN | Открой главу Information Retrieval and RAG. Замени число совпадений на TF-IDF и проверь, на каких вопросах сменился первый результат. |
 | Классификация | [Natural Language Processing with Python](https://www.nltk.org/book/ch06.html), EN | В главе 6 начни с анализа ошибок. Сравни признаки двух фраз, которые классификатор отправил в разные очереди. |
 | Нейросети | [Dive into Deep Learning](https://d2l.ai/), EN | Найди главу про attention. Выпиши размеры матриц запроса и ключей для одной головы. |

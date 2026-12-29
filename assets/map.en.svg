@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1100" viewBox="0 0 1200 1100" role="img" aria-labelledby="title desc">
+  <title id="title">AI Engineer / Chapter map</title>
+  <desc id="desc">01 Python and APIs. 02 Language model. 03 Evaluation. 04 Retrieval and RAG. 05 Tools and agents. 06 Access control. 07 Observability. 08 Model selection. 09 Portfolio.</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#c6aeff" opacity=".12"/>
+    </pattern>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#c6aeff"/>
+    </marker>
+    <marker id="back" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 9 5 0 10Z" fill="#ffcb89"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="1100" rx="20" fill="#151329"/>
+  <rect width="1200" height="1100" rx="20" fill="url(#dots)"/>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <g transform="translate(64 34) skewX(-20)" fill="#c6aeff"><rect width="8" height="24"/><rect x="14" width="8" height="24" opacity=".72"/><rect x="28" width="8" height="24" opacity=".44"/></g>
+    <text x="114" y="56" font-size="30" text-anchor="start" fill="#f7faff" font-weight="bold">AI Engineer</text>
+    <path d="M557 46h54" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="626" y="53" font-size="20" text-anchor="start" fill="#d7d1ea">Workflow</text>
+    <path d="M862 46h54" fill="none" stroke="#ffcb89" stroke-dasharray="8 8" stroke-linejoin="round" stroke-width="3" marker-end="url(#back)"/>
+    <text x="931" y="53" font-size="20" text-anchor="start" fill="#d7d1ea">Revisit</text>
+    <path d="M392 161h36" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M768 161h36" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M976 226v74" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M976 264H242q-18 0-18 18v18" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <circle cx="976" cy="264" r="5.5" fill="#151329" stroke="#c6aeff" stroke-width="3"/>
+    <path d="M224 434v17q0 18 18 18h716q18 0 18-18v-17" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M600 469v35" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <circle cx="600" cy="469" r="5.5" fill="#151329" stroke="#c6aeff" stroke-width="3"/>
+    <path d="M600 638v19q0 18-18 18H242q-18 0-18 18v15" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M432 573h-40" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M768 573h40" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M392 777h36" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M768 777h36" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M600 712v-36h550q24 0 24-24V185q0-24-24-24h-2" fill="none" stroke="#ffcb89" stroke-dasharray="8 8" stroke-linejoin="round" stroke-width="3" marker-end="url(#back)"/>
+    <text x="925" y="664" font-size="20" text-anchor="middle" fill="#ffcb89" font-weight="bold">Run evals again</text>
+    <path d="M56 777h-10q-20 0-20-20V389q0-20 20-20h6" fill="none" stroke="#ffcb89" stroke-dasharray="8 8" stroke-linejoin="round" stroke-width="3" marker-end="url(#back)"/>
+    <text x="178" y="672" font-size="20" text-anchor="middle" fill="#ffcb89" font-weight="bold">Slow retrieval</text>
+    <path d="M26 665h49" fill="none" stroke="#ffcb89" stroke-dasharray="8 8" stroke-linejoin="round" stroke-width="3"/>
+    <g transform="translate(56 96)">
+    <rect x="0" y="0" width="336" height="130" rx="14" fill="#231f3d" stroke="#514772" stroke-width="2"/>
+    <rect x="18" y="17" width="43" height="34" rx="8" fill="#151329" stroke="#514772" stroke-width="2"/>
+    <text x="39" y="42" font-size="22" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">01</text>
+    <text x="74" y="43" font-size="25" text-anchor="start" fill="#f7faff" font-weight="bold">Python and APIs</text>
+    <text x="19" y="82" font-size="22" text-anchor="start" fill="#d7d1ea">FastAPI, request validation</text>
+    <text x="19" y="111" font-size="22" text-anchor="start" fill="#d7d1ea">Keyword search</text>
+    </g>
+    <g transform="translate(432 96)">
+    <rect x="0" y="0" width="336" height="130" rx="14" fill="#231f3d" stroke="#514772" stroke-width="2"/>
+    <rect x="18" y="17" width="43" height="34" rx="8" fill="#151329" stroke="#514772" stroke-width="2"/>
+    <text x="39" y="42" font-size="22" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">02</text>
+    <text x="74" y="43" font-size="25" text-anchor="start" fill="#f7faff" font-weight="bold">Language model</text>
+    <text x="19" y="82" font-size="22" text-anchor="start" fill="#d7d1ea">Ollama, JSON, citations</text>
+    <text x="19" y="111" font-size="22" text-anchor="start" fill="#d7d1ea">Human handoff</text>
+    </g>
+    <g transform="translate(808 96)">
+    <rect x="0" y="0" width="336" height="130" rx="14" fill="#342c52" stroke="#c6aeff" stroke-width="2"/>
+    <rect x="18" y="17" width="43" height="34" rx="8" fill="#c6aeff" stroke="#c6aeff" stroke-width="2"/>
+    <text x="39" y="42" font-size="22" text-anchor="middle" fill="#151329" font-weight="bold" font-family="Consolas,Menlo,monospace">03</text>
+    <text x="74" y="43" font-size="25" text-anchor="start" fill="#f7faff" font-weight="bold">Evaluation</text>
+    <text x="19" y="82" font-size="22" text-anchor="start" fill="#d7d1ea">Labeled questions</text>
+    <text x="19" y="111" font-size="22" text-anchor="start" fill="#d7d1ea">Cost of errors and handoffs</text>
+    </g>
+    <g transform="translate(56 304)">
+    <rect x="0" y="0" width="336" height="130" rx="14" fill="#231f3d" stroke="#514772" stroke-width="2"/>
+    <rect x="18" y="17" width="43" height="34" rx="8" fill="#151329" stroke="#514772" stroke-width="2"/>
+    <text x="39" y="42" font-size="22" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">04</text>
+    <text x="74" y="43" font-size="25" text-anchor="start" fill="#f7faff" font-weight="bold">Retrieval and RAG</text>
+    <text x="19" y="82" font-size="22" text-anchor="start" fill="#d7d1ea">BM25, vectors, pgvector</text>
+    <text x="19" y="111" font-size="22" text-anchor="start" fill="#d7d1ea">Rules and exceptions</text>
+    </g>
+    <text x="600" y="337" font-size="20" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">Customer request</text>
+    <text x="600" y="376" font-size="22" text-anchor="middle" fill="#f7faff">Look up a policy or</text>
+    <text x="600" y="406" font-size="22" text-anchor="middle" fill="#d7d1ea">check an order?</text>
+    <g transform="translate(808 304)">
+    <rect x="0" y="0" width="336" height="130" rx="14" fill="#231f3d" stroke="#514772" stroke-width="2"/>
+    <rect x="18" y="17" width="43" height="34" rx="8" fill="#151329" stroke="#514772" stroke-width="2"/>
+    <text x="39" y="42" font-size="22" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">05</text>
+    <text x="74" y="43" font-size="25" text-anchor="start" fill="#f7faff" font-weight="bold">Tools and agents</text>
+    <text x="19" y="82" font-size="22" text-anchor="start" fill="#d7d1ea">Functions, arguments, MCP</text>
+    <text x="19" y="111" font-size="22" text-anchor="start" fill="#d7d1ea">Conversation state</text>
+    </g>
+    <text x="224" y="541" font-size="20" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">Test</text>
+    <text x="224" y="580" font-size="22" text-anchor="middle" fill="#f7faff">Switch accounts</text>
+    <text x="224" y="610" font-size="22" text-anchor="middle" fill="#d7d1ea">What is still cached?</text>
+    <g transform="translate(432 508)">
+    <rect x="0" y="0" width="336" height="130" rx="14" fill="#342c52" stroke="#c6aeff" stroke-width="2"/>
+    <rect x="18" y="17" width="43" height="34" rx="8" fill="#c6aeff" stroke="#c6aeff" stroke-width="2"/>
+    <text x="39" y="42" font-size="22" text-anchor="middle" fill="#151329" font-weight="bold" font-family="Consolas,Menlo,monospace">06</text>
+    <text x="74" y="43" font-size="25" text-anchor="start" fill="#f7faff" font-weight="bold">Access control</text>
+    <text x="19" y="82" font-size="22" text-anchor="start" fill="#d7d1ea">Session, cache, ownership</text>
+    <text x="19" y="111" font-size="22" text-anchor="start" fill="#d7d1ea">Check before the LLM call</text>
+    </g>
+    <text x="976" y="541" font-size="20" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">Test</text>
+    <text x="976" y="580" font-size="22" text-anchor="middle" fill="#f7faff">Retry a request</text>
+    <text x="976" y="610" font-size="22" text-anchor="middle" fill="#d7d1ea">Apply the change once</text>
+    <g transform="translate(56 712)">
+    <rect x="0" y="0" width="336" height="130" rx="14" fill="#231f3d" stroke="#514772" stroke-width="2"/>
+    <rect x="18" y="17" width="43" height="34" rx="8" fill="#151329" stroke="#514772" stroke-width="2"/>
+    <text x="39" y="42" font-size="22" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">07</text>
+    <text x="74" y="43" font-size="25" text-anchor="start" fill="#f7faff" font-weight="bold">Observability</text>
+    <text x="19" y="82" font-size="22" text-anchor="start" fill="#d7d1ea">Tracing, p95 and TTFT</text>
+    <text x="19" y="111" font-size="22" text-anchor="start" fill="#d7d1ea">Queue delays</text>
+    </g>
+    <g transform="translate(432 712)">
+    <rect x="0" y="0" width="336" height="130" rx="14" fill="#231f3d" stroke="#514772" stroke-width="2"/>
+    <rect x="18" y="17" width="43" height="34" rx="8" fill="#151329" stroke="#514772" stroke-width="2"/>
+    <text x="39" y="42" font-size="22" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">08</text>
+    <text x="74" y="43" font-size="25" text-anchor="start" fill="#f7faff" font-weight="bold">Model selection</text>
+    <text x="19" y="82" font-size="22" text-anchor="start" fill="#d7d1ea">Cost per resolved ticket</text>
+    <text x="19" y="111" font-size="22" text-anchor="start" fill="#d7d1ea">Prompts and fine-tuning</text>
+    </g>
+    <g transform="translate(808 712)">
+    <rect x="0" y="0" width="336" height="130" rx="14" fill="#231f3d" stroke="#514772" stroke-width="2"/>
+    <rect x="18" y="17" width="43" height="34" rx="8" fill="#151329" stroke="#514772" stroke-width="2"/>
+    <text x="39" y="42" font-size="22" text-anchor="middle" fill="#c6aeff" font-weight="bold" font-family="Consolas,Menlo,monospace">09</text>
+    <text x="74" y="43" font-size="25" text-anchor="start" fill="#f7faff" font-weight="bold">Portfolio</text>
+    <text x="19" y="82" font-size="22" text-anchor="start" fill="#d7d1ea">Demo and failure analysis</text>
+    <text x="19" y="111" font-size="22" text-anchor="start" fill="#d7d1ea">Release decision</text>
+    </g>
+    <rect x="56" y="889" width="1088" height="169" rx="15" fill="#151329" stroke="#514772" stroke-width="2"/>
+    <path d="M85 912v23" stroke="#ffcb89" stroke-width="5"/>
+    <text x="100" y="932" font-size="24" text-anchor="start" fill="#ffcb89" font-weight="bold">Release review / 96 support questions</text>
+    <text x="224" y="990" font-size="35" text-anchor="middle" fill="#f7faff" font-weight="bold" font-family="Consolas,Menlo,monospace">83 / 96</text>
+    <text x="224" y="1026" font-size="22" text-anchor="middle" fill="#d7d1ea">before changes</text>
+    <path d="M367 991h90" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="600" y="990" font-size="35" text-anchor="middle" fill="#f7faff" font-weight="bold" font-family="Consolas,Menlo,monospace">93 / 96</text>
+    <text x="600" y="1026" font-size="22" text-anchor="middle" fill="#d7d1ea">after tuning</text>
+    <path d="M743 991h90" fill="none" stroke="#c6aeff" stroke-linejoin="round" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="976" y="990" font-size="35" text-anchor="middle" fill="#f7faff" font-weight="bold" font-family="Consolas,Menlo,monospace">3</text>
+    <text x="976" y="1026" font-size="22" text-anchor="middle" fill="#d7d1ea">new handoffs</text>
+    <path d="M976 843v46" stroke="#c6aeff" stroke-width="3"/>
+    <circle cx="976" cy="889" r="5.5" fill="#151329" stroke="#c6aeff" stroke-width="3"/>
+  </g>
+</svg>
