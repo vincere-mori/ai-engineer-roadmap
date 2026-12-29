@@ -55,7 +55,7 @@ The handbook says a locker code expires in 48 hours. Can you open the locker twi
 What would you tell the customer? Compare your answer with both replies to `q18`.
 
 - **[Open in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb)**. Set `dataset = "Original"` and `position = 18`, then click **Run all**.
-- In [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm), choose **Original**, then select `q18` under **Question**. Edits in this tab aren't saved.
+- In [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm), choose **Original**, then select `q18` under **Question**. [How to save your work](docs/en/notebooks.md#running-the-code)
 
 [Read the example without running code](docs/en/02_llm.md#two-questions-about-one-code)
 

@@ -55,7 +55,7 @@ python lab/ask.py "How much is express delivery?"
 
 На первых 24 вопросах удалось исправить все четыре ошибки. На полном наборе доля верных решений выросла с **83/96 (86,5%) до 93/96 (96,9%)**. Это результат после настройки на учебных примерах. Последнюю выборку тоже использовали для исправлений.
 
-**[Решать в Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) (без сохранения) / [Посмотреть на GitHub](ollama.ipynb) / [FAQ](../docs/ru/notebooks.md) / [Код оценки](evaluate_ollama.py)
+**[Решать в Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) ([как сохранить копию](../docs/ru/notebooks.md#запуск-кода)) / [Посмотреть на GitHub](ollama.ipynb) / [FAQ](../docs/ru/notebooks.md) / [Код оценки](evaluate_ollama.py)
 
 В блокноте три задания на сохранённых ответах Qwen3. Посчитай цену решения, найди вопросы, где стало хуже, и собери статьи для проверки. У каждого задания есть подсказка и решение.
 

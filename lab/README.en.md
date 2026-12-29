@@ -59,7 +59,7 @@ The revised assistant got all four previously missed questions right on the orig
 
 In the notebook, **First pass** shows the last set before fixes. Use **After review** for the final row in the table below.
 
-**[Run in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm) (edits won't be saved) / [View on GitHub](ollama.en.ipynb) / [FAQ](../docs/en/notebooks.md) / [Evaluation code](evaluate_ollama.py)
+**[Run in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb)** / [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm) ([how to save a copy](../docs/en/notebooks.md#running-the-code)) / [View on GitHub](ollama.en.ipynb) / [FAQ](../docs/en/notebooks.md) / [Evaluation code](evaluate_ollama.py)
 
 Try three exercises with saved Qwen3 replies. Price a decision, find the questions that got worse and group errors by article. Each exercise has its own check, hint and solution.
 

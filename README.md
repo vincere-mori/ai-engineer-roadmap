@@ -55,7 +55,7 @@
 Сравни свой вариант с двумя ответами помощника на `q18`.
 
 - **[Открыть в Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb)**. Выбери `dataset = "Исходные"` и `position = 18`, затем нажми «Выполнить все».
-- В [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) выбери «Исходные», затем `q18` в поле «Вопрос». Правки в этой вкладке не сохраняются.
+- В [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) выбери «Исходные», затем `q18` в поле «Вопрос». [Как сохранить решения](docs/ru/notebooks.md#запуск-кода)
 
 [Разбор без запуска](docs/ru/02_llm.md#практика)
 
