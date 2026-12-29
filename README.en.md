@@ -51,3 +51,5 @@ The handbook says a locker code expires in 48 hours. Can a customer use it twice
 </details>
 
 [Experiment log](PROGRESS.en.md) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md)
+
+[CC BY-SA 4.0](LICENSE)

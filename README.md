@@ -49,3 +49,5 @@
 </details>
 
 [Бесплатные книги](docs/ru/resources.md#бесплатные-книги) / [Журнал экспериментов](PROGRESS.md) / [ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap)
+
+[Лицензия CC BY-SA 4.0](LICENSE)
