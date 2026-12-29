@@ -59,7 +59,9 @@ The revised assistant got all four previously missed questions right on the orig
 
 In the notebook, **First pass** shows the last set before fixes. Use **After review** for the final row in the table below.
 
-**[View results](ollama.en.ipynb)** / [Run in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb) / [FAQ and local marimo setup](../docs/en/notebooks.md) / [Evaluation code](evaluate_ollama.py)
+**[Open notebook](ollama.en.ipynb)** / [Run in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb) / [FAQ and local marimo setup](../docs/en/notebooks.md) / [Evaluation code](evaluate_ollama.py)
+
+Try three exercises with saved Qwen3 replies. Price a decision, find the questions that got worse and group errors by article. Each exercise has its own check, hint and solution.
 
 | Set | Before | After | Remaining errors |
 | --- | ---: | ---: | --- |

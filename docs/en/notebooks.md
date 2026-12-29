@@ -55,6 +55,16 @@
 ## Running the code
 
 <details>
+<summary><strong>How do I check my code?</strong></summary>
+<p></p>
+
+> In Colab, choose **Run all** once. Replace `return None` in an exercise and press `Shift+Enter` twice. After each edit, rerun both the function and its check.
+>
+> In `marimo edit`, wait for the kernel to start. If the cells are still dimmed, click the yellow run button at the bottom right. After that, rerun just the function cell. The check updates automatically. You can open the hint and solution separately.
+
+</details>
+
+<details>
 <summary><strong>How do I change the error cost?</strong></summary>
 <p></p>
 
@@ -75,7 +85,7 @@
 > python -m marimo edit lab/explore_ollama_en.py
 > ```
 >
-> Keep the whole lab directory, including `runs`. The slider reads saved results, so you can leave Ollama off. To hide the editor, replace `edit` with `run`. [View the Python source](../../lab/explore_ollama_en.py).
+> Keep the whole lab directory, including `runs`. The slider reads saved results, so you can leave Ollama off. Use `run` for a read-only view. [View the Python source](../../lab/explore_ollama_en.py).
 
 </details>
 

@@ -9,7 +9,7 @@ __generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import json
     from pathlib import Path
@@ -18,17 +18,19 @@ def _():
     return (Path, json, mo)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     # Comparing two versions of a support assistant
 
-    Start with First pass. Both versions scored 21/24 on the same questions. Move the slider to see which version you would keep. The notebook reads saved Qwen3 replies and makes no calls to Ollama.
+    Compare two versions of a support assistant using saved Qwen3 replies. Start with First pass. What does each mistake cost, and which questions got worse? For the locker example, choose Original and look up q18. You won’t need Ollama.
+
+    In `marimo edit`, replace `return None` in each of the three exercises. Run the function cell to update the check below it. You can open a hint without revealing the solution.
     """)
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     datasets = {
         "Original": ("qwen3-1.7b.json", "runs/original-after.json"),
@@ -42,7 +44,7 @@ def _(mo):
     return (dataset, datasets)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(Path, dataset, datasets, json):
     def read_run(name):
         path = Path(__file__).parent / name
@@ -52,7 +54,7 @@ def _(Path, dataset, datasets, json):
     return (after, before)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## What does a mistake cost?
@@ -73,7 +75,7 @@ def _():
     return (correct,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(correct):
     def summarize(rows, penalty):
         answered = [row for row in rows if row["status"] == "answered"]
@@ -90,14 +92,14 @@ def _(correct):
     return (summarize,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     penalty = mo.ui.slider(1, 10, value=3, label="Cost of a wrong answer", show_value=True)
     penalty
     return (penalty,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(after, before, mo, penalty, summarize):
     summary = [
         {"Version": "Before", **summarize(before, penalty.value)},
@@ -107,7 +109,81 @@ def _(after, before, mo, penalty, summarize):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Exercise 1. Price one decision
+
+    Use the provided `correct(row)` to check the status and source. A correct decision costs 0, including a necessary `handoff`. Charge 1 for an unnecessary handoff and `penalty` for a wrong reply with status `answered`.
+    """)
+    return
+
+
 @app.cell
+def _():
+    def decision_cost(row, penalty):
+        return None
+    return (decision_cost,)
+
+
+@app.cell(hide_code=True)
+def _(after, before, decision_cost, mo, penalty, summarize):
+    def check_decision_cost():
+        price = penalty.value
+        cases = [
+            (None, "handoff", None, 0),
+            ("locker", "handoff", None, 1),
+            ("locker", "answered", "locker", 0),
+            ("locker", "answered", "returns", 5),
+            (None, "answered", "locker", 5),
+        ]
+        for expected, status, source, cost in cases:
+            row = {"expected": expected, "status": status, "source": source}
+            value = decision_cost(row, 5)
+            if value is None:
+                return 'Replace `return None` and run the function cell.'
+            if value != cost:
+                return f"At penalty 5, {row} should cost {cost}. Got {value}."
+        totals = []
+        for rows in (before, after):
+            total = sum(decision_cost(row, price) for row in rows)
+            if total != summarize(rows, price)["Cost"]:
+                return "The total differs from the table. Does your penalty follow the slider?"
+            totals.append(total)
+        return f"Correct. At a penalty of {price}, the cost was {totals[0]} before and {totals[1]} after."
+
+    try:
+        feedback_decision_cost = check_decision_cost()
+    except (TypeError, ValueError, IndexError, KeyError, AttributeError) as _err:
+        feedback_decision_cost = f"Check your inputs and return type. {type(_err).__name__}: {_err}"
+
+    mo.md(feedback_decision_cost)
+    return (feedback_decision_cost,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.accordion({
+        "Hint": mo.md(r"""
+        Suppose the help center has no answer. If the assistant hands the question to support, what would you charge?
+        """),
+        "Show solution": mo.md(r"""
+        ```python
+        def decision_cost(row, penalty):
+            if correct(row):
+                return 0
+            if row["status"] == "handoff":
+                return 1
+            return penalty
+        ```
+
+        Two handoffs can have different costs. Checking correctness first distinguishes the necessary one from the extra one.
+        """),
+    })
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## Inspect a single question
@@ -117,7 +193,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(correct):
     def compare(before, after):
         pairs = []
@@ -146,7 +222,7 @@ def _(correct):
     return (compare,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(after, before, compare, mo):
     pairs = compare(before, after)
     _ids = [row["ID"] for row in pairs]
@@ -156,7 +232,7 @@ def _(after, before, compare, mo):
     return (case, pairs)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(case, mo, pairs):
     _row = next(row for row in pairs if row["ID"] == case.value)
     mo.md(f"""
@@ -174,14 +250,14 @@ def _(case, mo, pairs):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     show_all = mo.ui.checkbox(label="Include questions both versions got right")
     show_all
     return (show_all,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo, pairs, show_all):
     _rows = [
         {key: row[key] for key in ("ID", "Outcome", "Question", "Expected")}
@@ -191,7 +267,152 @@ def _(mo, pairs, show_all):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Exercise 2. Which answers got worse?
+
+    The two exports can arrive in different orders. They contain the same unique `id` values. Use `correct(row)` to return a list of IDs that went from correct to wrong, in the order they appeared in the first export.
+    """)
+    return
+
+
 @app.cell
+def _():
+    def regression_ids(old, new):
+        return None
+    return (regression_ids,)
+
+
+@app.cell(hide_code=True)
+def _(after, before, compare, mo, regression_ids):
+    def check_regression_ids():
+        good = {"expected": "locker", "status": "answered", "source": "locker"}
+        bad = {"expected": "locker", "status": "handoff", "source": None}
+        old = [dict(good, id="z"), dict(bad, id="b"), dict(good, id="a"), dict(bad, id="c")]
+        new = [dict(bad, id="a"), dict(bad, id="z"), dict(bad, id="c"), dict(good, id="b")]
+        result = regression_ids(old, new)
+        if result is None:
+            return 'Replace `return None` and run the function cell.'
+        if result != ["z", "a"]:
+            return "Expected z, a. Question b improved and both versions missed c. Check IDs and order."
+        if regression_ids(old, old) != []:
+            return "A run compared with itself should return an empty list."
+        found = regression_ids(before, after[::-1])
+        expected = [p["ID"] for p in compare(before, after) if p["Outcome"] == "Regression"]
+        if found != expected:
+            return "The shuffled export gave a different result from the table. Check how you match IDs."
+        if not found:
+            return "Correct. No regressions here. Try First pass."
+        return "Correct. Look up these questions in the table: " + ", ".join(found)
+
+    try:
+        feedback_regression_ids = check_regression_ids()
+    except (TypeError, ValueError, IndexError, KeyError, AttributeError) as _err:
+        feedback_regression_ids = f"Check your inputs and return type. {type(_err).__name__}: {_err}"
+
+    mo.md(feedback_regression_ids)
+    return (feedback_regression_ids,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.accordion({
+        "Hint": mo.md(r"""
+        Imagine the second list in reverse. How would you find the same question quickly? Try a dictionary keyed by `id`.
+        """),
+        "Show solution": mo.md(r"""
+        ```python
+        def regression_ids(old, new):
+            by_id = {row["id"]: row for row in new}
+            return [
+                row["id"] for row in old
+                if correct(row) and not correct(by_id[row["id"]])
+            ]
+        ```
+
+        The dictionary handles lookups. Iterating over the first export preserves its order. Two wrong decisions don’t count as a regression.
+        """),
+    })
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Exercise 3. Which articles need a closer look?
+
+    Build a dictionary mapping each retrieved article to its number of wrong replies in the new run. Count only incorrect `answered` rows. Group by `retrieved`, skip missing articles and ignore handoffs. Use `correct(row)`.
+    """)
+    return
+
+
+@app.cell
+def _():
+    def review_queue(rows):
+        return None
+    return (review_queue,)
+
+
+@app.cell(hide_code=True)
+def _(after, mo, review_queue, summarize):
+    def check_review_queue():
+        miss = {"retrieved": "locker", "source": "returns", "expected": None, "status": "answered"}
+        rows = [
+            miss, miss.copy(), dict(miss, retrieved="address"),
+            dict(miss, retrieved=None), dict(miss, expected="returns"),
+            dict(miss, status="handoff", source=None, expected="locker"),
+        ]
+        result = review_queue(rows)
+        if result is None:
+            return 'Replace `return None` and run the function cell.'
+        if result != {"locker": 2, "address": 1}:
+            return "Expected two errors for locker and one for address. Check retrieved, repeated errors and extra handoffs."
+        if review_queue([]) != {}:
+            return "An empty run should give an empty dictionary."
+        queue = review_queue(after)
+        for article in {row["retrieved"] for row in after} | set(queue):
+            group = [row for row in after if row["retrieved"] == article]
+            errors = summarize(group, 1)["Wrong answers"] if article and group else 0
+            if queue.get(article) != (errors or None):
+                return f"Check the error count for article {article}."
+        if not queue:
+            return "Correct. The queue is empty. Try First pass to inspect some errors."
+        return f"Correct. Review these articles in the new run: {queue}."
+
+    try:
+        feedback_review_queue = check_review_queue()
+    except (TypeError, ValueError, IndexError, KeyError, AttributeError) as _err:
+        feedback_review_queue = f"Check your inputs and return type. {type(_err).__name__}: {_err}"
+
+    mo.md(feedback_review_queue)
+    return (feedback_review_queue,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.accordion({
+        "Hint": mo.md(r"""
+        The model cites `source`, which can differ from `retrieved`. Try `dict.get(key, 0)` when counting the first error for an article.
+        """),
+        "Show solution": mo.md(r"""
+        ```python
+        def review_queue(rows):
+            counts = {}
+            for row in rows:
+                article = row["retrieved"]
+                if article and row["status"] == "answered" and not correct(row):
+                    counts[article] = counts.get(article, 0) + 1
+            return counts
+        ```
+
+        Use this count to pick replies to review. An article may be accurate even if the assistant misunderstood the question.
+        """),
+    })
+    return
+
+
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Compare First pass with After review on the same 24 questions. The revised filter checks for details about printing and delivery that the first version missed. The improved score measures progress on familiar questions. Set aside new ones before you make another change.
