@@ -52,7 +52,12 @@
 
 В справочнике написано, что код от постамата действует 48 часов. А открыть ячейку дважды можно?
 
-Сначала ответь сам. Потом [открой Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb), выбери `dataset = "Исходные"` и `position = 18`. Нажми «Выполнить все» и сравни два ответа на вопрос `q18`. [Разбор без запуска](docs/ru/02_llm.md#практика).
+Сравни свой вариант с двумя ответами помощника на `q18`.
+
+- **[Открыть в Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb)**. Выбери `dataset = "Исходные"` и `position = 18`, затем нажми «Выполнить все».
+- В [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm) выбери «Исходные», затем `q18` в поле «Вопрос». Правки в этой вкладке не сохраняются.
+
+[Разбор без запуска](docs/ru/02_llm.md#практика)
 
 <details>
 <summary><strong>Что ещё попробовать?</strong></summary>

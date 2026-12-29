@@ -19,6 +19,8 @@ Which version would you keep? Try it on paper or open **First pass** in the [not
 
 At what price for a wrong answer would the two versions tie? Keep the price of an unnecessary handoff at one point.
 
+In **[Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb)**, change `penalty` and rerun the cell. In [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm) or [local marimo](notebooks.md#running-the-code), move the slider instead.
+
 <details>
 <summary><strong>Hint</strong></summary>
 <p></p>
@@ -31,7 +33,7 @@ Price each kind of mistake separately. How many times does support have to answe
 <summary><strong>Compare costs and inspect the changed replies</strong></summary>
 <p></p>
 
-The original loses 3 points. The revision loses `1 + 2 * 3 = 7`. I'd keep the original at those prices. Set `penalty` to 1 in [Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb) and rerun the cell. The two versions tie again.
+The original loses 3 points. The revision loses `1 + 2 * 3 = 7`. I'd keep the original at those prices. At one point per wrong answer, the two versions tie again.
 
 Inspect `u12` and `u18`. The revision answered questions about delivery and printing details missing from the handbook. The next filter change brought the score to [23/24](../../lab/runs/unseen-after.json). Switch to **After review** to see it. These questions have now influenced the design.
 

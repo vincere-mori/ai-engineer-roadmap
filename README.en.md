@@ -52,7 +52,12 @@ Already have a service? Try [comparing two versions tied on accuracy](docs/en/03
 
 The handbook says a locker code expires in 48 hours. Can you open the locker twice with the same code?
 
-Make a guess, then [open Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb). Set `dataset = "Original"` and `position = 18`, then click **Run all**. Compare the two replies to `q18`. [Read the example without running code](docs/en/02_llm.md#two-questions-about-one-code).
+What would you tell the customer? Compare your answer with both replies to `q18`.
+
+- **[Open in Colab](https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb)**. Set `dataset = "Original"` and `position = 18`, then click **Run all**.
+- In [molab](https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm), choose **Original**, then select `q18` under **Question**. Edits in this tab aren't saved.
+
+[Read the example without running code](docs/en/02_llm.md#two-questions-about-one-code)
 
 <details>
 <summary><strong>What else can I try?</strong></summary>
