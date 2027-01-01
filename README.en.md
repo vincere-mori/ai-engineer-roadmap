@@ -58,7 +58,7 @@ Qwen3 notebook / **[Colab](https://colab.research.google.com/github/vincere-mori
 
 ---
 
-[ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md) / [AI for Beginners](https://vincere-mori.github.io/ai-for-everyone/en/) / [Contribute](https://github.com/vincere-mori/ai-engineer-roadmap/issues/new) / [CC BY-SA 4.0](LICENSE) / [Buy me a coffee](https://pay.cloudtips.ru/p/6c077990)
+[ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md) / [AI for Beginners](https://vincere-mori.github.io/ai-for-everyone/en/) / [Contribute](https://github.com/vincere-mori/ai-engineer-roadmap/issues/new) / [CC BY-SA 4.0](LICENSE) / [Buy&nbsp;me&nbsp;a&nbsp;coffee](https://pay.cloudtips.ru/p/6c077990)
 
 <p align="center">
   <a href="https://github.com/vincere-mori/ai-engineer-roadmap#top"><img src="assets/star-location.png" width="562" alt="Where to find Star on ai-engineer-roadmap"></a>
