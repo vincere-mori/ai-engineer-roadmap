@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск и RAG | AI Engineer Roadmap</title>
+<meta name="description" content="Найди в справочнике правило возврата и исключение к нему. Проверь контекст для RAG и попробуй поиск с pgvector.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/04-retrieval/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/04-retrieval/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/04-retrieval/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Поиск и RAG | AI Engineer Roadmap">
+<meta property="og:description" content="Найди в справочнике правило возврата и исключение к нему. Проверь контекст для RAG и попробуй поиск с pgvector.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/ru/04-retrieval/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/ru/01-foundations/">ML <span>Engineer</span></a><a href="../../ru/04-retrieval/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Карта</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/04_retrieval.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../en/04-retrieval/" hreflang="en">EN</a><button id="all" aria-label="Все главы">Главы<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>Все главы</summary><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/" aria-current="page"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../../">Глава 4 из 9<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="Все главы"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Поиск и первый API" aria-label="1. Поиск и первый API" style="left:4.113924050632911%;top:50%" href="../../ru/01-service/"></a><a title="2. Языковые модели" aria-label="2. Языковые модели" style="left:16.772151898734176%;top:50%" href="../../ru/02-llm/"></a><a title="3. Оценка качества" aria-label="3. Оценка качества" style="left:29.430379746835442%;top:50%" href="../../ru/03-evals/"></a><a title="4. Поиск и RAG" aria-label="4. Поиск и RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../ru/04-retrieval/" aria-current="page"></a><a title="5. Инструменты и агенты" aria-label="5. Инструменты и агенты" style="left:43.67088607594937%;top:76.78571428571429%" href="../../ru/05-tools/"></a><a title="6. Доступ и безопасность" aria-label="6. Доступ и безопасность" style="left:57.91139240506329%;top:50%" href="../../ru/06-safety/"></a><a title="7. Запуск и мониторинг" aria-label="7. Запуск и мониторинг" style="left:70.56962025316456%;top:50%" href="../../ru/07-serving/"></a><a title="8. Выбор модели" aria-label="8. Выбор модели" style="left:83.22784810126582%;top:50%" href="../../ru/08-optimization/"></a><a title="9. Портфолио" aria-label="9. Портфолио" style="left:95.88607594936708%;top:50%" href="../../ru/09-portfolio/"></a></nav></div><h1>Поиск и RAG</h1><a class="jump" href="#практика"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Найти правило возврата вместе с исключением</a></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>До сих пор статья помещалась в одну строку. А если правила возврата занимают десять страниц? Поищем нужные абзацы и передадим их модели вместе с вопросом. Так работает RAG.</p>
+<h2 id="практика">Практика</h2>
+<p>Вот три фрагмента вымышленного справочника. Клиент спрашивает «Я открыл коробку с наушниками. Можно вернуть их в пункт выдачи?»</p>
+<ol type="1">
+<li>Покупки принимают обратно в любом пункте выдачи в течение 14 дней.</li>
+<li>Для наушников действует исключение. Если упаковка вскрыта, возврат оформляет оператор в чате.</li>
+<li>Часы работы каждого пункта указаны в приложении.</li>
+</ol>
+<p>Поиск вернул только первый фрагмент. Какого текста не хватает? Что ты ответишь клиенту, если получишь оба фрагмента?</p>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>Мысленно замени открытые наушники на товар в запечатанной коробке. Какой фрагмент объясняет, почему ответ может измениться?</p>
+</details>
+
+<details>
+<summary><strong>Сверить ответ</strong></summary>
+
+
+<p>«Раз вы уже открыли коробку, напишите в чат поддержки. Оператор оформит возврат».</p>
+<p>Здесь решает <strong>второй фрагмент</strong>. Клиент уже вскрыл упаковку наушников, так что возврат оформляет оператор в чате. Если передать модели только общее правило, она вполне может отправить клиента в пункт выдачи.</p>
+</details>
+
+<h2 id="хватит-ли-места-для-исключения">Хватит ли места для исключения?</h2>
+<p>Модель может получить ещё 80 токенов. Правило возврата занимает 60, исключение про наушники ещё 30. Ниже в выдаче есть самостоятельный фрагмент на 20 токенов. Что отправить модели?</p>
+<p><strong><a href="https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb#scrollTo=pack_context-task" target="_blank" rel="noopener">Решить в Colab</a></strong> / <a href="https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm" target="_blank" rel="noopener">molab</a> / задание 4 <code>pack_context</code></p>
+<details>
+<summary><strong>Написать <code>pack_context</code> и пройти тесты</strong></summary>
+
+
+<p>Допиши <code>pack_context(ranked, chunks, budget)</code>. Поиск уже упорядочил ID в <code>ranked</code>. Словарь <code>chunks</code> хранит для каждого ID пару <code>(число токенов, ID обязательного продолжения)</code>. Значение <code>None</code> завершает цепочку.</p>
+<p>Обходи выдачу по порядку. Бери фрагмент только со всей цепочкой. Если чего-то нет в словаре или места мало, пропусти эту цепочку и попробуй следующий результат. Возвращай список ID в порядке добавления. Уже добавленный фрагмент повторно места не занимает. Если ссылки замкнулись в цикл, остановись перед повтором. Каждый ID нужен один раз.</p>
+<p>Для <a href="../../ru/notebooks/#задания-с-тестами">локального запуска</a> пиши код в <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/practice.py" target="_blank" rel="noopener">lab/practice.py</a>. Проверка из корня проекта</p>
+<div class="codebox"><div class="codehead">Терминал<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="bash"><code>python lab/check_practice.py Context</code></pre></div>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>Собери цепочку во временный список. Когда можно списать токены с общего бюджета? Что произойдёт, если два правила ссылаются на одно исключение?</p>
+</details>
+
+<details>
+<summary><strong>Сверить код и разобрать результат</strong></summary>
+
+
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>def pack_context(ranked, chunks, budget):
+    result = []
+    used = set()
+    for start in ranked:
+        group = []
+        visited = set()
+        cost = 0
+        key = start
+        while key is not None and key not in used and key not in visited:
+            if key not in chunks:
+                break
+            visited.add(key)
+            group.append(key)
+            size, key = chunks[key]
+            cost += size
+        else:
+            if cost &lt;= budget:
+                result.extend(group)
+                used.update(group)
+                budget -= cost
+    return result</code></pre></div>
+<p><img loading="lazy" decoding="async" src="../../media/context.svg" alt="Правило и исключение занимают 90 токенов. При лимите 80 проходит только фрагмент на 20." /></p>
+<p>При 80 токенах поместится только третий фрагмент. При 90 войдут правило и исключение. Но если третий фрагмент сообщает лишь часы работы, можно ли отвечать про возврат? Проверь отдельно, что помощник сделает с таким контекстом.</p>
+</details>
+
+</details>
+
+<details>
+<summary><strong>Для своего проекта</strong> / Разбить справочник на фрагменты</summary>
+
+
+<p>Возьми страницу с правилами и исключениями. Разбей её по заголовкам. Вместе с текстом сохраняй заголовок, ссылку на страницу, версию и дату действия правила. Выведи ровно те фрагменты, которые увидит модель.</p>
+<p>Если исключение потерялось, добавь соседний абзац и повтори запрос. Сравни длину контекста и проверь, появилось ли в ответе нужное условие.</p>
+</details>
+
+<h2 id="когда-нужны-эмбеддинги">Когда нужны эмбеддинги</h2>
+<p>Эмбеддинг представляет текст в виде набора чисел. Сравнивая такие наборы, можно найти близкие по смыслу фразы, даже когда слова в них разные.</p>
+<p>Артикул или код ошибки удобно искать по точному совпадению. С парами вроде «не пришла посылка» и «нарушение сроков доставки» сложнее. Собери вопросы обоих типов и разметь нужные фрагменты.</p>
+<ol type="1">
+<li>Возьми за основу поиск по словам с BM25. Этот алгоритм учитывает и частоту слова в документе, и то, насколько редко оно встречается во всей коллекции. Посчитай, для скольких вопросов нужный фрагмент вошёл в первые пять результатов.</li>
+<li>Повтори замер с эмбеддингами. Выпиши отдельно вопросы, на которых выиграл каждый метод.</li>
+<li>Если методы дополняют друг друга, объедини списки по местам результатов (RRF). Затем попробуй заново упорядочить кандидатов моделью, которая видит и запрос, и текст фрагмента (reranker).</li>
+</ol>
+<p>После каждого изменения проверь, как часто в ответе появилась нужная оговорка про открытую коробку. Даже идеальное попадание в первые пять мест не гарантирует, что модель её учтёт.</p>
+<h2 id="postgresql-и-pgvector">PostgreSQL и pgvector</h2>
+<p>Сделай два варианта нарезки, например по 300 токенов без перекрытия и с перекрытием в 50 токенов. Кодируй фрагменты и запросы одной совместимой моделью. При смене модели пересобери индекс. Для локального запуска подойдёт Sentence Transformers, для внешнего API есть <a href="https://ai.google.dev/gemini-api/docs/embeddings" target="_blank" rel="noopener">руководство по эмбеддингам</a>.</p>
+<details>
+<summary><strong>Как повторить поиск в PostgreSQL с pgvector</strong></summary>
+
+
+<p>В таблице <code>chunks</code> поле <code>embedding</code> имеет тип <code>vector(d)</code>, где <code>d</code> - размерность выбранной модели. Сначала выполни точный поиск. В запросе ниже <code>$1</code> - вектор вопроса, <code>$2</code> - идентификатор организации из проверенной сессии.</p>
+<div class="codebox"><div class="codehead">SQL<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="sql"><code>SELECT chunk_id, body, embedding &lt;=&gt; $1 AS distance
+FROM chunks
+WHERE tenant_id = $2 AND is_current
+ORDER BY embedding &lt;=&gt; $1
+LIMIT 5;</code></pre></div>
+<p>Затем добавь приближённый индекс и повтори замеры на той же базе.</p>
+<div class="codebox"><div class="codehead">SQL<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="sql"><code>CREATE INDEX chunks_cosine_idx ON chunks
+USING hnsw (embedding vector_cosine_ops);</code></pre></div>
+<p>Меньшая косинусная дистанция означает более близкий результат. Подбери порог на валидации. Сравни p95, долю совпадений с точным top-5 и долю вопросов с нужным документом. При фильтрации проверь, не стало ли результатов меньше пяти. Посмотри план через <code>EXPLAIN ANALYZE</code>.</p>
+<p>Для запроса "А сколько он действует?" после вопроса о коде постамата попробуй переписать вопрос с учётом предыдущей реплики. Сохрани исходную версию, чтобы увидеть, где переписывание изменило смысл.</p>
+<p><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector и HNSW</a> / <a href="https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter" target="_blank" rel="noopener">Разбиение текста</a></p>
+</details>
+
+<details>
+<summary><strong>Почитать по теме</strong></summary>
+
+
+<ul>
+<li><a href="https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html" target="_blank" rel="noopener">Retrieve and re-rank</a></li>
+<li><a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion" target="_blank" rel="noopener">Reciprocal rank fusion</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>На ревью</strong> / Статья нашлась, исключение потерялось</summary>
+
+
+<p>Пусть для полного ответа нужны фрагменты A и B. На первых трёх местах поиск вернул A, C, D. Доля найденных нужных фрагментов равна 1/2, попадание хотя бы в один есть, а ответ всё ещё неполный.</p>
+<p>Добавь в отчёт долю запросов, где в первые три позиции вошли <strong>все</strong> нужные фрагменты. Сравни BM25 и поиск по векторам на одних вопросах. Сохрани ранги A и B, время поиска и длину контекста. Что дешевле в твоём случае, расширять выдачу или хранить правило с исключением вместе?</p>
+</details>
+
+</div>
+<div class="navEnd"><a class="prevLink" href="../../ru/03-evals/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-back"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Назад</a><a class="nextLink" href="../../ru/05-tools/">Глава 5. Инструменты и агенты<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/04_retrieval.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Открыть на GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>В этой главе</h3><a href="#практика"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Практика</a>
+<a href="#хватит-ли-места-для-исключения"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Хватит ли места для исключения?</a>
+<a href="#когда-нужны-эмбеддинги"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Когда нужны эмбеддинги</a>
+<a href="#postgresql-и-pgvector"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>PostgreSQL и pgvector</a></section></div>
+</main>
+<dialog aria-label="Все главы"><div class="popHeading">Все главы<button class="reset" aria-label="Закрыть"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/" aria-current="page"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav><a class="mapLink" href="../../">Карта курса<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

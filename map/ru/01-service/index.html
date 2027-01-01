@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru" data-c="ai" data-layout="press" data-first="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Основы и первый API | AI Engineer Roadmap</title>
+<meta name="description" content="Исправь поиск по запросу locker PIN, сравни пороги совпадений и собери первый обработчик на FastAPI.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/01-service/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/01-service/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/01-service/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Основы и первый API | AI Engineer Roadmap">
+<meta property="og:description" content="Исправь поиск по запросу locker PIN, сравни пороги совпадений и собери первый обработчик на FastAPI.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/ru/01-service/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+<script src="../../exercise.js" defer></script>
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/ru/01-foundations/">ML <span>Engineer</span></a><a href="../../ru/01-service/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Карта</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/01_service.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../en/01-service/" hreflang="en">EN</a><button id="all" aria-label="Все главы">Главы<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><h1>Основы и первый API</h1><p>Исправь поиск по запросу locker PIN, сравни пороги совпадений и собери первый обработчик на FastAPI.</p><details><summary>Все главы</summary><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/" aria-current="page"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav></details></noscript>
+<section class="scene" id="exercise"><div class="details"><div class="words"><div class="byline"><a href="../../">Глава 1</a><i></i>Основы и первый API</div><h1>Код ещё <br>работает?</h1><p>Сколько действует код от постамата? Исправь запрос так, чтобы хотя бы два разных слова совпали с текстом на посылке.</p></div><div class="answer"><form class="submit"><div class="field"><input name="query" aria-label="Запрос клиента" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button type="submit" class="try">Найти <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div></form><div class="feedback"><span role="status" class="report"></span><button type="button" class="moreQ" hidden></button></div></div></div><div class="thing"><div class="package" role="group" aria-label="Статья"><canvas class="parcel" aria-hidden="true"></canvas><canvas class="waybill" aria-hidden="true"></canvas><span class="sr">the locker code expires in 48 hours</span></div></div></section><section class="board" id="python"><div class="explain"><h2>Почему PIN не нашёлся</h2><nav class="micro" aria-label="Все главы"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Поиск и первый API" aria-label="1. Поиск и первый API" style="left:4.113924050632911%;top:50%" href="../../ru/01-service/" aria-current="page"></a><a title="2. Языковые модели" aria-label="2. Языковые модели" style="left:16.772151898734176%;top:50%" href="../../ru/02-llm/"></a><a title="3. Оценка качества" aria-label="3. Оценка качества" style="left:29.430379746835442%;top:50%" href="../../ru/03-evals/"></a><a title="4. Поиск и RAG" aria-label="4. Поиск и RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../ru/04-retrieval/"></a><a title="5. Инструменты и агенты" aria-label="5. Инструменты и агенты" style="left:43.67088607594937%;top:76.78571428571429%" href="../../ru/05-tools/"></a><a title="6. Доступ и безопасность" aria-label="6. Доступ и безопасность" style="left:57.91139240506329%;top:50%" href="../../ru/06-safety/"></a><a title="7. Запуск и мониторинг" aria-label="7. Запуск и мониторинг" style="left:70.56962025316456%;top:50%" href="../../ru/07-serving/"></a><a title="8. Выбор модели" aria-label="8. Выбор модели" style="left:83.22784810126582%;top:50%" href="../../ru/08-optimization/"></a><a title="9. Портфолио" aria-label="9. Портфолио" style="left:95.88607594936708%;top:50%" href="../../ru/09-portfolio/"></a></nav></div>
+<p class="problem">Поиск сравнивает слова буквально. Для него <code>PIN</code> и <code>code</code> разные. Измени запрос в первой строке и посмотри, какие слова подсветятся.</p>
+<div class="workshop"><div class="workarea"><div class="source languageCode"><div class="stmt"><span class="g">1</span>question = <span class="fieldText"><span>"</span><input name="query" aria-label="Запрос в первой строке" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><span>"</span></span></div><div class="stmt"><span class="g">2</span>article = (</div><div class="stmt indent"><span class="g">3</span><span class="phrase"></span></div><div class="stmt indent"><span class="g">4</span><span class="phrase"></span></div><div class="stmt"><span class="g">5</span>)</div></div><div class="sideNote"><svg class="pencil" aria-hidden="true" viewBox="0 0 122 142" preserveAspectRatio="none"><path class="turn" d="M14 10Q12 118 109 111L85 85M109 111L84 131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"/><path class="brace" d="M6 5C48 4 9 67 53 68C14 70 47 129 5 135M61 68Q93 63 113 66L94 55M113 66L97 79" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="scribble"><div class="marker"></div><span class="sr total"></span></div></div></div>
+<div class="actions"><div class="outcome" role="status"></div><button type="button" class="restart"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-reset"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 2.3 8"/></svg>Сначала</button></div></div></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><h2 id="запусти-поиск">Как найти общие слова</h2><p>Напиши <code>matched_words(question, article)</code>. Функция должна вернуть множество общих слов в нижнем регистре. Слова разделены пробелами. Синонимы пока не учитывай.</p>
+<details><summary>Исходный запрос и текст статьи</summary><div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>question = &quot;locker PIN&quot;
+article = (
+    &quot;the locker code &quot;
+    &quot;expires in 48 hours&quot;
+)</code></pre></div></details>
+<p>В <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Colab</a> или в файле <code>search_demo.py</code> добавь этот код после функции и исходных данных. Сначала прикинь, что они выведут. Потом замени <code>PIN</code> на <code>code</code> и запусти ещё раз.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>hits = matched_words(question, article)
+print(sorted(hits))
+print(len(hits) &gt;= 2)</code></pre></div>
+<p>В <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/desk.py" target="_blank" rel="noopener">справочнике</a> всего четыре статьи. Начни с одной статьи и пары запросов.</p>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>Что произойдёт с запросом <code>locker locker</code>, если просто считать совпадения в цикле? Попробуй <code>set</code>. Для разбиения на слова хватит <code>split()</code>.</p>
+</details>
+
+<details>
+<summary><strong>Проверить функцию на других вопросах</strong></summary>
+
+
+<p>Запусти после своей функции. Рядом с каждым запросом должно появиться <code>True</code>.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>sample = &quot;print your return label&quot;
+cases = {
+    &quot;RETURN label&quot;: {&quot;return&quot;, &quot;label&quot;},
+    &quot;label label&quot;: {&quot;label&quot;},
+    &quot;delivery date&quot;: set(),
+}
+
+for query, expected in cases.items():
+    found = matched_words(query, sample)
+    print(query, found == expected)</code></pre></div>
+</details>
+
+<details>
+<summary><strong>Сверить вывод и посмотреть решение</strong></summary>
+
+
+<p>Первый запрос даёт <code>['locker']</code> и <code>False</code>. После замены получается <code>['code', 'locker']</code> и <code>True</code>. Для человека <code>PIN</code> и <code>code</code> здесь про одно и то же, но буквального совпадения нет.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>def matched_words(question, article):
+    words = set(question.lower().split())
+    return words &amp; set(article.lower().split())</code></pre></div>
+<p>Оператор <code>&amp;</code> оставляет слова, которые встретились в обоих множествах.</p>
+</details>
+
+<h2 id="практика">Практика</h2>
+<p><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/cases.jsonl" target="_blank" rel="noopener">В наборе</a> десять вопросов. У шести есть нужная статья, у четырёх в поле <code>expected</code> стоит <code>null</code>. Это вопросы, которые лучше передать оператору.</p>
+<p>В полной версии поиск пропускает частые слова вроде <code>the</code> и проверяет все четыре статьи. Он возвращает лучшую, если совпадений хватает. При ничьей не выбирает ни одну.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Минимум совпадений</th>
+<th style="text-align: right;">Нашёл нужную статью</th>
+<th style="text-align: right;">Вовремя отказался</th>
+<th style="text-align: right;">Всего верно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 слово</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">7/10</td>
+</tr>
+<tr>
+<td>2 слова</td>
+<td style="text-align: right;">5/6</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">9/10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Вот вопрос <code>q06</code>, который поиск пропустил. <em>When does my PIN expire for the locker?</em> Попробуй вернуть нужную статью, сохранив правильный отказ на <em>How do I rent a locker?</em> Что будет, если просто снизить порог до одного слова?</p>
+<details>
+<summary><strong>Сверить ответ</strong></summary>
+
+
+<p><img loading="lazy" decoding="async" src="../../media/pin.svg" alt="Когда в вопросе есть locker, поиск заменяет PIN на code. Получается два совпадения. В вопросе про аренду совпадает только locker." /></p>
+<p>В обоих вопросах со статьёй совпало только слово <code>locker</code>. Даже <code>expire</code> и <code>expires</code> поиск считает разными словами. Клиент спрашивает про аренду, а мы подсовываем ему статью про код от ячейки.</p>
+<p>В <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/desk.py" target="_blank" rel="noopener">desk.py</a> мы оставили порог в два слова. Если в вопросе есть <code>locker</code>, функция <code>retrieve</code> заменяет <code>pin</code> на <code>code</code>. Теперь поиск находит статью про код и пропускает вопрос про аренду.</p>
+</details>
+
+<details>
+<summary><strong>Повторить все десять проверок из терминала</strong></summary>
+
+
+<p>Нужны Git и Python 3.10 или новее. В Colab этот блок можно пропустить. Если проект уже скачан, открой папку <code>ai-engineer-roadmap</code> в терминале и выполни последние две команды.</p>
+<div class="codebox"><div class="codehead">Терминал<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="bash"><code>git clone https://github.com/vincere-mori/ai-engineer-roadmap.git
+cd ai-engineer-roadmap
+python lab/evaluate.py
+python -m unittest discover -s lab</code></pre></div>
+<p>Скрипт сравнивает пороги без замены синонимов. В выводе найди <code>correct=7/10</code> и <code>correct=9/10</code>. Вторая команда отдельно проверяет и <code>retrieve</code>, в том числе на банковском PIN.</p>
+</details>
+
+<details>
+<summary><strong>Если Python пока даётся тяжело</strong></summary>
+
+
+<p>Из <a href="https://education.yandex.ru/handbook/python" target="_blank" rel="noopener">учебника по Python</a> понадобятся функции, словари и множества. Открой <code>tokens</code> в <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/desk.py" target="_blank" rel="noopener">desk.py</a>. Выведи слова вопроса и статьи отдельно, а потом их пересечение через <code>&amp;</code>. Этого достаточно, чтобы вручную повторить расчёт для одного вопроса.</p>
+</details>
+
+<h2 id="как-превратить-поиск-в-api">Как превратить поиск в API</h2>
+<p>Для перехода к главе 2 достаточно понять, почему поиск ошибся с арендой постамата. Если собираешь сервис, ниже есть рабочий обработчик.</p>
+<details>
+<summary><strong>Для своего проекта</strong> / Первый запрос к FastAPI</summary>
+
+
+<p>Скачай проект по командам выше. В корне <code>ai-engineer-roadmap</code>, рядом с папкой <code>lab</code>, создай файл <code>service.py</code>. Обработчик получит вопрос в формате JSON и вернёт найденную статью.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+from lab.desk import ARTICLES, retrieve
+
+app = FastAPI()
+
+class Question(BaseModel):
+    question: str = Field(pattern=r&quot;\S&quot;)
+
+@app.post(&quot;/ask&quot;)
+def ask(request: Question):
+    source = retrieve(request.question)
+    return {&quot;source&quot;: source, &quot;answer&quot;: ARTICLES.get(source, &quot;Please contact support.&quot;)}</code></pre></div>
+<p>В терминале из той же папки запусти сервер.</p>
+<div class="codebox"><div class="codehead">Терминал<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="bash"><code>python -m pip install fastapi uvicorn
+python -m uvicorn service:app</code></pre></div>
+<p>Открой <code>http://127.0.0.1:8000/docs</code> в браузере. В разделе <code>POST /ask</code> нажми <strong>Try it out</strong>, вставь в поле запроса JSON ниже и нажми <strong>Execute</strong>.</p>
+<div class="codebox"><div class="codehead">JSON<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="json"><code>{&quot;question&quot;: &quot;Where is my return label?&quot;}</code></pre></div>
+<p>Первые три случая в таблице можно проверить сразу. Четвёртый пригодится, когда появится отдельное хранилище.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Что пришло</th>
+<th>Что ожидаем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вопрос про этикетку возврата</td>
+<td>200, текст и источник <code>returns</code></td>
+</tr>
+<tr>
+<td>Вопрос об оплате наличными</td>
+<td>200, <code>source: null</code> и предложение обратиться в поддержку</td>
+</tr>
+<tr>
+<td>Нет поля <code>question</code> или в нём только пробелы</td>
+<td>422, ошибка проверки входных данных</td>
+</tr>
+<tr>
+<td>Хранилище недоступно</td>
+<td>503 и идентификатор запроса</td>
+</tr>
+</tbody>
+</table></div>
+<p>Выражение <code>\S</code> требует хотя бы один непробельный символ. Для последнего теста подмени чтение статьи функцией, которая выбрасывает исключение. Если она тоже вернёт <code>null</code>, сбой базы в отчёте будет выглядеть как тысяча незнакомых вопросов.</p>
+<p>Останови сервер через Ctrl+C. Когда захочешь продолжить, перенеси статьи в SQLite. Храни номер версии и дату публикации. Добавь к одной статье черновик и проверь через тот же API, что клиенту по-прежнему приходит опубликованный текст.</p>
+</details>
+
+<details>
+<summary><strong>Почитать по теме</strong></summary>
+
+
+<ul>
+<li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python tutorial</a></li>
+<li><a href="https://fastapi.tiangolo.com/tutorial/first-steps/" target="_blank" rel="noopener">Первый обработчик FastAPI</a></li>
+<li><a href="https://fastapi.tiangolo.com/tutorial/testing/" target="_blank" rel="noopener">FastAPI testing</a></li>
+<li><a href="https://docs.python.org/3/library/asyncio-task.html" target="_blank" rel="noopener">asyncio tasks</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>На ревью</strong> / Как менять поиск, если у API уже есть клиенты?</summary>
+
+
+<p>Пусть клиент присылает <code>{"question": "locker PIN"}</code>. Договорись, как отличить пустой вопрос, отсутствие статьи и недоступный поиск. Например, возвращай 422 за пустой ввод, 200 с пустой выдачей за корректный запрос без совпадений и 503 при недоступности хранилища.</p>
+<p>Напиши три теста через TestClient. В четвёртом добавь пробелы по краям запроса. Если поиск ничего не нашёл, проверь счётчиком, что дорогой вызов модели не состоялся.</p>
+</details></div>
+<div class="navEnd"><a class="nextLink" href="../../ru/02-llm/">Глава 2. Языковые модели<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/01_service.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Открыть на GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div></div>
+</main>
+<dialog aria-label="Все главы"><div class="popHeading">Все главы<button class="reset" aria-label="Закрыть"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/" aria-current="page"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav><a class="mapLink" href="../../">Карта курса<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

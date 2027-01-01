@@ -2,4 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/</loc></url>
   <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/01-service/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/02-llm/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/03-evals/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/04-retrieval/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/05-tools/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/06-safety/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/07-serving/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/08-optimization/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/09-portfolio/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/notebooks/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/resources/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/ru/review/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/01-service/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/02-llm/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/03-evals/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/04-retrieval/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/05-tools/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/06-safety/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/07-serving/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/08-optimization/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/09-portfolio/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/notebooks/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/resources/</loc></url>
+  <url><loc>https://vincere-mori.github.io/ai-engineer-roadmap/en/review/</loc></url>
 </urlset>

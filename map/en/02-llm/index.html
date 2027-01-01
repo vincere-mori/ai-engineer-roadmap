@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working with a language model | AI Engineer Roadmap</title>
+<meta name="description" content="Decide when a language model can answer from a handbook and when a support agent should take over. Try it in Ollama.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/02-llm/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/02-llm/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/02-llm/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Working with a language model | AI Engineer Roadmap">
+<meta property="og:description" content="Decide when a language model can answer from a handbook and when a support agent should take over. Try it in Ollama.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/en/02-llm/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/en/01-foundations/">ML <span>Engineer</span></a><a href="../../en/02-llm/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Map</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/02_llm.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../ru/02-llm/" hreflang="ru">RU</a><button id="all" aria-label="All chapters">Chapters<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>All chapters</summary><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/" aria-current="page"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../">Chapter 2 of 9<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="All chapters"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Search and APIs" aria-label="1. Search and APIs" style="left:4.113924050632911%;top:50%" href="../../en/01-service/"></a><a title="2. Language models" aria-label="2. Language models" style="left:16.772151898734176%;top:50%" href="../../en/02-llm/" aria-current="page"></a><a title="3. Evaluation" aria-label="3. Evaluation" style="left:29.430379746835442%;top:50%" href="../../en/03-evals/"></a><a title="4. Search and RAG" aria-label="4. Search and RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../en/04-retrieval/"></a><a title="5. Tools and agents" aria-label="5. Tools and agents" style="left:43.67088607594937%;top:76.78571428571429%" href="../../en/05-tools/"></a><a title="6. Access and safety" aria-label="6. Access and safety" style="left:57.91139240506329%;top:50%" href="../../en/06-safety/"></a><a title="7. Deployment" aria-label="7. Deployment" style="left:70.56962025316456%;top:50%" href="../../en/07-serving/"></a><a title="8. Choosing a model" aria-label="8. Choosing a model" style="left:83.22784810126582%;top:50%" href="../../en/08-optimization/"></a><a title="9. Portfolio" aria-label="9. Portfolio" style="left:95.88607594936708%;top:50%" href="../../en/09-portfolio/"></a></nav></div><h1>Working with a language model</h1><a class="jump" href="#two-questions-about-one-code"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Decide when to hand off a question</a></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>When a handbook entry is one sentence long, quoting it is easy. The harder question is whether that sentence answers what the customer asked. That's the decision we'll give a large language model (LLM).</p>
+<h2 id="two-questions-about-one-code">Two questions about one code</h2>
+<p>Read the whole article first. <em>The locker code expires in 48 hours.</em> Which question can you answer from that sentence alone?</p>
+<div class="codebox"><div class="codehead">Example<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="text"><code>How long is my locker code valid?
+How many times can a locker code be used?</code></pre></div>
+<p>Write a reply for each customer or a question you would pass to support.</p>
+<details>
+<summary><strong>Compare Qwen3 replies in the notebook</strong></summary>
+
+
+<p>Compare the two replies to the second question (<code>q18</code>). Both runs are recorded, so you can leave Ollama off.</p>
+<ul>
+<li><strong><a href="https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb" target="_blank" rel="noopener">Colab</a></strong>. Set <code>dataset = "Original"</code> and <code>position = 18</code>, then click <strong>Run all</strong>.</li>
+<li>In <a href="https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm" target="_blank" rel="noopener">molab</a>, choose <strong>Original</strong>, then select <code>q18</code> under <strong>Question</strong>.</li>
+</ul>
+<p><a href="../../en/notebooks/#saving-your-work">How to save your work</a></p>
+</details>
+
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>For each question, underline the exact words you could quote in your reply. Would you need to add anything the article never says?</p>
+</details>
+
+<details>
+<summary><strong>Compare your answers with the first run</strong></summary>
+
+
+<p>The first customer wants a duration. Answer with the 48-hour rule. The second wants a usage limit. The same article comes up, but the handbook never says how many times the code works.</p>
+<p>In <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/README.en.md#four-original-errors" target="_blank" rel="noopener">case q18</a>, the original assistant made up a one-use limit. The revised version hands the question to support.</p>
+</details>
+
+<h2 id="what-the-model-sees">What the model sees</h2>
+<p>The <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/ask.py" target="_blank" rel="noopener">Ollama client</a> sends the question, the selected article and a short description of its scope to the model. The model returns a decision.</p>
+<div class="codebox"><div class="codehead">JSON<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="json"><code>{&quot;status&quot;: &quot;answered&quot;}</code></pre></div>
+<p>The other allowed status is <code>handoff</code>. If search finds nothing, the application skips the model. If the model says <code>answered</code>, the application checks for missing details before quoting the article and attaching its source.</p>
+<details id="ollama">
+<summary><strong>Try both questions with a local model</strong></summary>
+
+
+<p>Install <a href="https://docs.ollama.com/quickstart" target="_blank" rel="noopener">Ollama</a> and start the local server. From the <a href="../../en/01-service/#build">project root</a>, run these commands. The first one downloads the weights.</p>
+<div class="codebox"><div class="codehead">Terminal<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="bash"><code>ollama pull qwen3:1.7b
+python lab/ask.py &quot;How long is my locker code valid?&quot;
+python lab/ask.py &quot;How many times can a locker code be used?&quot;</code></pre></div>
+<p>Compare <code>model_status</code> with the final <code>status</code>. If they disagree, look at <code>missing</code>. If <code>model_status</code> is absent, search didn't find a suitable article.</p>
+</details>
+
+<details>
+<summary><strong>Your project</strong> / Catch a valid JSON response with the wrong answer</summary>
+
+
+<p>For longer articles you might want a short summary. In the <a href="../../en/01-service/#build">API from chapter 1</a>, use Pydantic to describe two response types. An <code>answered</code> reply needs text and a source that search actually returned. A <code>handoff</code> has a null source and a message supplied by your application.</p>
+<div class="codebox"><div class="codehead">JSON<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="json"><code>{&quot;status&quot;: &quot;answered&quot;, &quot;answer&quot;: &quot;The code lasts 24 hours.&quot;, &quot;source&quot;: &quot;locker&quot;}</code></pre></div>
+<p>This object can pass all those checks. Write a test that catches the incorrect duration. Feed the JSON directly into the handler so the test works without a model. Try a timeout and a reply that ends halfway through a string too.</p>
+</details>
+
+<details>
+<summary><strong>What changes with a long conversation?</strong></summary>
+
+
+<p>Measure the tokens used by instructions, chat history, the new question and retrieved text. Leave room for the reply. If the JSON ends abruptly, check the model's stop reason.</p>
+<p>To try LangChain, run the same questions through <code>prompt | model | parser</code>. Keep the model, temperature and examples fixed. Which implementation makes it easiest to locate a failed step?</p>
+</details>
+
+<details>
+<summary><strong>Further reading</strong></summary>
+
+
+<ul>
+<li><a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank" rel="noopener">Hugging Face LLM Course</a></li>
+<li><a href="https://developers.openai.com/api/docs/guides/structured-outputs" target="_blank" rel="noopener">Structured outputs</a></li>
+<li><a href="https://docs.pydantic.dev/latest/concepts/models/" target="_blank" rel="noopener">Pydantic models</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>Code review</strong> / The JSON parses. Is it safe to answer?</summary>
+
+
+<p>Stub Ollama in a test. Return <code>{"status": "answered"}</code> for the question about allowed attempts. Then try an unknown status and truncated JSON.</p>
+<p>Exercise the <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/ask.py" target="_blank" rel="noopener">client</a> with all three. Record the model decision and the final application action separately. A valid payload doesn't tell you whether the article supports an answer. Define how to handle malformed or unknown output without inventing a policy.</p>
+</details>
+
+</div>
+<div class="navEnd"><a class="prevLink" href="../../en/01-service/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-back"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Back</a><a class="nextLink" href="../../en/03-evals/">Chapter 3. Evaluating replies<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/02_llm.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Read on GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>In this chapter</h3><a href="#two-questions-about-one-code"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Two questions about one code</a>
+<a href="#what-the-model-sees"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>What the model sees</a></section></div>
+</main>
+<dialog aria-label="All chapters"><div class="popHeading">All chapters<button class="reset" aria-label="Close"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/" aria-current="page"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav><a class="mapLink" href="../">Course map<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

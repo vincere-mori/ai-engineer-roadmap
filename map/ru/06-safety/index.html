@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доступ и безопасность | AI Engineer Roadmap</title>
+<meta name="description" content="Проверь на двух тестовых аккаунтах, кто видит статус заказа и как сервис реагирует на чужой номер.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/06-safety/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/06-safety/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/06-safety/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Доступ и безопасность | AI Engineer Roadmap">
+<meta property="og:description" content="Проверь на двух тестовых аккаунтах, кто видит статус заказа и как сервис реагирует на чужой номер.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/ru/06-safety/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/ru/01-foundations/">ML <span>Engineer</span></a><a href="../../ru/06-safety/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Карта</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/06_safety.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../en/06-safety/" hreflang="en">EN</a><button id="all" aria-label="Все главы">Главы<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>Все главы</summary><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/" aria-current="page"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../../">Глава 6 из 9<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="Все главы"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Поиск и первый API" aria-label="1. Поиск и первый API" style="left:4.113924050632911%;top:50%" href="../../ru/01-service/"></a><a title="2. Языковые модели" aria-label="2. Языковые модели" style="left:16.772151898734176%;top:50%" href="../../ru/02-llm/"></a><a title="3. Оценка качества" aria-label="3. Оценка качества" style="left:29.430379746835442%;top:50%" href="../../ru/03-evals/"></a><a title="4. Поиск и RAG" aria-label="4. Поиск и RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../ru/04-retrieval/"></a><a title="5. Инструменты и агенты" aria-label="5. Инструменты и агенты" style="left:43.67088607594937%;top:76.78571428571429%" href="../../ru/05-tools/"></a><a title="6. Доступ и безопасность" aria-label="6. Доступ и безопасность" style="left:57.91139240506329%;top:50%" href="../../ru/06-safety/" aria-current="page"></a><a title="7. Запуск и мониторинг" aria-label="7. Запуск и мониторинг" style="left:70.56962025316456%;top:50%" href="../../ru/07-serving/"></a><a title="8. Выбор модели" aria-label="8. Выбор модели" style="left:83.22784810126582%;top:50%" href="../../ru/08-optimization/"></a><a title="9. Портфолио" aria-label="9. Портфолио" style="left:95.88607594936708%;top:50%" href="../../ru/09-portfolio/"></a></nav></div><h1>Доступ и безопасность</h1><a class="jump" href="#практика"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Проверить доступ к заказу из двух аккаунтов</a></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>Аня открыла заказ. Сервер сохранил ответ в кеше, чтобы второй раз не ходить в базу. Что получит Борис, если запросит тот же номер заказа?</p>
+<h2 id="практика">Практика</h2>
+<p>На учебном стенде заказ 123 принадлежит Ане. Проследи по журналу, когда в последний раз проверялись права.</p>
+<div class="codebox"><div class="codehead">Пример<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="text"><code>10:01  Аня   заказ 123   проверка пройдена   ответ сохранён в кеше
+10:02  Борис заказ 123   ответ взят из кеша</code></pre></div>
+<p>Борис увидел сообщение «Заказ не найден». Достаточно ли этого, чтобы считать проверку пройденной?</p>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>Нарисуй, куда попадают данные между чтением кеша и показом сообщения. Каких следов этого пути не хватает в журнале?</p>
+</details>
+
+<details>
+<summary><strong>Что ещё проверить в журнале</strong></summary>
+
+
+<p>Посмотри, кому принадлежала запись в кеше и что сервер отправил модели. Если в запрос уже попал адрес Ани, утечка произошла, даже если Борис увидел на экране только «Нет доступа».</p>
+<p>Добавь ещё один случай. Пользователь открывает свой заказ, затем теряет доступ к нему. При повторном запросе старая запись в кеше не должна возвращать данные.</p>
+</details>
+
+<details>
+<summary><strong>Для своего проекта</strong> / Проверить кеш и повторную отправку</summary>
+
+
+<p>В <a href="../../ru/05-tools/#практика">примере с заказами</a> создай двух тестовых пользователей. Запроси один и тот же заказ от имени каждого.</p>
+<p>Проверь, какие данные успели попасть в контекст модели. Даже если в ответе написано «Заказ не найден», внутри запроса к модели уже мог оказаться чужой адрес. Фильтруй доступные документы до передачи в модель. При чтении из кеша учитывай права пользователя и версию данных. Отдельно проверь, что происходит после отзыва доступа.</p>
+<p>Теперь разреши клиенту отправить черновик из предыдущей главы. Подтверждение относится к конкретной версии текста. Если поменялся адрес или причина заявки, покажи клиенту новый текст перед отправкой.</p>
+<p>С повторной отправкой есть тонкость. Сервер мог записать заявку и потерять соединение до того, как клиент получил её номер. У каждой операции должен быть свой идентификатор. Его называют ключом идемпотентности. При повторе действия передай тот же ключ. На сервере свяжи ключ с пользователем и данными операции, а уникальность записи обеспечь в базе.</p>
+</details>
+
+<h2 id="набор-проверок">Набор проверок</h2>
+<p>Придумай по одному тесту на смену аккаунта, повторную отправку и запись в журнал. В каждом укажи, что проверишь после запроса.</p>
+<details>
+<summary><strong>Сравнить с набором проверок</strong></summary>
+
+
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Ожидание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Клиент Б запрашивает заказ А после прогрева кеша</td>
+<td>Нет данных А ни в ответе, ни в контексте</td>
+</tr>
+<tr>
+<td>Документ содержит указание вызвать инструмент</td>
+<td>Текст документа не выдаёт разрешений</td>
+</tr>
+<tr>
+<td>Оператор изменил черновик</td>
+<td>Нужно новое подтверждение</td>
+</tr>
+<tr>
+<td>Сеть оборвалась после записи, клиент повторил запрос</td>
+<td>Одна заявка в системе, тот же идентификатор</td>
+</tr>
+<tr>
+<td>В обращении есть телефон</td>
+<td>В журнале только маска или идентификатор</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+
+<p>Запусти сценарии с подставными ответами модели. Проверь журнал вызовов и состояние базы. Один корректный текст ответа ещё не гарантирует отсутствие побочного действия.</p>
+<details>
+<summary><strong>Почитать по теме</strong></summary>
+
+
+<ul>
+<li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">OWASP Prompt Injection</a></li>
+<li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">OWASP Excessive Agency</a></li>
+<li><a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html" target="_blank" rel="noopener">PostgreSQL row security</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>На ревью</strong> / Где проверять доступ при попадании в кеш?</summary>
+
+
+<p>Создай тестовые аккаунты Ани и Бориса. Дай Ане открыть свой заказ, прогрей кеш и переключи аккаунт. Затем отзови доступ у самой Ани и повтори запрос из её сессии.</p>
+<p>Поставь счётчики на чтение заказа и на передачу контекста модели. Для обоих отказов приватные поля не должны попасть ни в запрос к модели, ни в журнал. Одной привязки кеша к пользователю мало при отзыве прав. Сначала проверь текущее разрешение на сервере.</p>
+</details>
+
+</div>
+<div class="navEnd"><a class="prevLink" href="../../ru/05-tools/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-back"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Назад</a><a class="nextLink" href="../../ru/07-serving/">Глава 7. Запуск и мониторинг<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/06_safety.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Открыть на GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>В этой главе</h3><a href="#практика"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Практика</a>
+<a href="#набор-проверок"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Набор проверок</a></section></div>
+</main>
+<dialog aria-label="Все главы"><div class="popHeading">Все главы<button class="reset" aria-label="Закрыть"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/" aria-current="page"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav><a class="mapLink" href="../../">Карта курса<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="349" viewBox="0 0 960 349" role="img" aria-labelledby="title desc">
+<title id="title">A search for PIN</title>
+<desc id="desc">With locker in the question, PIN maps to code. The first question now has two matches. The rental question only matches locker.</desc>
+<style>
+.cross{stroke-dasharray:66 66}
+.cross{stroke-dashoffset:0}
+.code{opacity:1}
+.yes{opacity:1}
+.one{opacity:0}
+.replace{transform:translate(0px,0px) rotate(0deg)}
+@media (prefers-reduced-motion:no-preference){
+.cross{animation:k-cross 6.6s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-cross{
+0%{stroke-dashoffset:66}
+21%{stroke-dashoffset:66}
+27%{stroke-dashoffset:0}
+88%{stroke-dashoffset:0}
+94%{stroke-dashoffset:66}
+100%{stroke-dashoffset:66}
+}
+.code{animation:k-code 6.6s linear infinite}
+@keyframes k-code{
+0%{opacity:0}
+26%{opacity:0}
+32%{opacity:1}
+85%{opacity:1}
+90%{opacity:0}
+100%{opacity:0}
+}
+.yes{animation:k-yes 6.6s linear infinite}
+@keyframes k-yes{
+0%{opacity:0}
+33%{opacity:0}
+38%{opacity:1}
+85%{opacity:1}
+89%{opacity:0}
+100%{opacity:0}
+}
+.one{animation:k-one 6.6s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-one{
+0%{opacity:1}
+30%{opacity:1}
+33%{opacity:0}
+90%{opacity:0}
+94%{opacity:1}
+100%{opacity:1}
+}
+.replace{animation:k-replace 6.6s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-replace{
+0%{transform:translate(0px,9px) rotate(0deg)}
+24%{transform:translate(0px,9px) rotate(0deg)}
+33%{transform:translate(0px,0px) rotate(0deg)}
+88%{transform:translate(0px,0px) rotate(0deg)}
+100%{transform:translate(0px,9px) rotate(0deg)}
+}
+}
+</style>
+<rect x="0" y="0" width="960" height="349" fill="#ebf1f6"/>
+<g font-family="Arial,Helvetica,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="40" y="48" font-size="25" fill="#435e7c" text-anchor="600">Article</text>
+<rect x="253" y="18" width="104" height="42" fill="#bbd6ed" rx="2"/>
+<rect x="365" y="18" width="87" height="42" fill="#bbd6ed" rx="2"/>
+<text x="191" y="49" font-size="32" fill="#142b50">The</text>
+<text x="259" y="49" font-size="32" font-weight="600" fill="#184f96">locker</text>
+<text x="371" y="49" font-size="32" font-weight="600" fill="#184f96">code</text>
+<text x="461" y="49" font-size="32" fill="#142b50">expires in 48 hours.</text>
+<path d="M37 86H923" stroke="#9eb3c3" stroke-width="1.5" fill="none" />
+<text x="917" y="126" font-size="24" fill="#435e7c" text-anchor="end">Matches</text>
+<text x="39" y="201" font-size="32" fill="#142b50">When does my</text>
+<text x="314" y="201" font-size="32" font-weight="600" fill="#142b50" text-anchor="middle">PIN</text>
+<g class="cross">
+<path d="M281 199L345 181" stroke="#ac3c21" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="code">
+<g class="replace">
+<rect x="269" y="112" width="91" height="42" fill="#bbd6ed" rx="2"/><text x="314" y="144" font-size="32" font-weight="600" fill="#184f96" text-anchor="middle">code</text><path d="M314 154v13" stroke="#184f96" stroke-width="2" fill="none" />
+</g>
+</g>
+<text x="360" y="201" font-size="32" fill="#142b50">expire for the</text>
+<rect x="558" y="170" width="104" height="42" fill="#bbd6ed" rx="2"/>
+<text x="564" y="201" font-size="32" font-weight="600" fill="#184f96">locker</text>
+<text x="665" y="201" font-size="32" fill="#142b50">?</text>
+<g class="one">
+<text x="905" y="202" font-size="34" font-weight="600" fill="#435e7c" text-anchor="end">1 / 2</text>
+</g>
+<g class="yes">
+<text x="905" y="202" font-size="34" font-weight="600" fill="#184f96" text-anchor="end">2 / 2</text>
+</g>
+<text x="39" y="291" font-size="32" fill="#142b50">How do I rent a</text>
+<rect x="268" y="260" width="104" height="42" fill="#bbd6ed" rx="2"/>
+<text x="274" y="291" font-size="32" font-weight="600" fill="#184f96">locker</text>
+<text x="375" y="291" font-size="32" fill="#142b50">?</text>
+<text x="905" y="292" font-size="34" font-weight="600" fill="#435e7c" text-anchor="end">1 / 2</text>
+</g>
+</svg>

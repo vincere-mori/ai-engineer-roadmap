@@ -13,7 +13,7 @@
 
 “How long does shipping take?” and “Where’s my package?” sound similar. One needs a handbook entry, the other an order lookup. Build a Python assistant that handles both without a paid API.
 
-**[Chapter 1. Search for a locker PIN](docs/en/01_service.md)** / [Practice](lab/README.en.md) / [Track progress](PROGRESS.en.md)
+**[Chapter 1. Search for a locker PIN](docs/en/01_service.md)** / [Read on the site](https://vincere-mori.github.io/ai-engineer-roadmap/en/01-service/) / [Practice](lab/README.en.md) / [Track progress](PROGRESS.en.md)
 
 <a name="curriculum"></a>
 

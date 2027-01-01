@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment and monitoring | AI Engineer Roadmap</title>
+<meta name="description" content="Measure response time including retries, trace a slow request and explore monitoring with Langfuse.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/07-serving/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/07-serving/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/07-serving/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Deployment and monitoring | AI Engineer Roadmap">
+<meta property="og:description" content="Measure response time including retries, trace a slow request and explore monitoring with Langfuse.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/en/07-serving/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/en/01-foundations/">ML <span>Engineer</span></a><a href="../../en/07-serving/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Map</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/07_serving.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../ru/07-serving/" hreflang="ru">RU</a><button id="all" aria-label="All chapters">Chapters<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>All chapters</summary><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/" aria-current="page"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../">Chapter 7 of 9<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="All chapters"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Search and APIs" aria-label="1. Search and APIs" style="left:4.113924050632911%;top:50%" href="../../en/01-service/"></a><a title="2. Language models" aria-label="2. Language models" style="left:16.772151898734176%;top:50%" href="../../en/02-llm/"></a><a title="3. Evaluation" aria-label="3. Evaluation" style="left:29.430379746835442%;top:50%" href="../../en/03-evals/"></a><a title="4. Search and RAG" aria-label="4. Search and RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../en/04-retrieval/"></a><a title="5. Tools and agents" aria-label="5. Tools and agents" style="left:43.67088607594937%;top:76.78571428571429%" href="../../en/05-tools/"></a><a title="6. Access and safety" aria-label="6. Access and safety" style="left:57.91139240506329%;top:50%" href="../../en/06-safety/"></a><a title="7. Deployment" aria-label="7. Deployment" style="left:70.56962025316456%;top:50%" href="../../en/07-serving/" aria-current="page"></a><a title="8. Choosing a model" aria-label="8. Choosing a model" style="left:83.22784810126582%;top:50%" href="../../en/08-optimization/"></a><a title="9. Portfolio" aria-label="9. Portfolio" style="left:95.88607594936708%;top:50%" href="../../en/09-portfolio/"></a></nav></div><h1>Deployment and monitoring</h1><a class="jump" href="#read-a-trace"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Find four missing seconds</a></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>A customer used to wait one second for a reply. Now it takes five. Before changing models, trace one slow request. Give the queue, search, order lookup and generation steps the same request ID so you can see where the time went.</p>
+<h2 id="read-a-trace">Read a trace</h2>
+<p>These example timings are in milliseconds. Each step starts when the previous one finishes.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align: right;">Earlier</th>
+<th style="text-align: right;">Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Queue</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>Search</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>Order lookup</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">4,150</td>
+</tr>
+<tr>
+<td>Generation</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">700</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where did the extra four seconds go? If you cut generation time in half, how long would the customer still wait?</p>
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>Subtract the earlier time from the new time for each stage. For the second question, change just one row and add up the stages again.</p>
+</details>
+
+<details>
+<summary><strong>Check the arithmetic</strong></summary>
+
+
+<p>Order lookup took 4,000 ms longer. Halving generation time would still leave <code>50 + 100 + 4150 + 350 = 4650</code> ms of waiting. I'd look inside <code>get_order</code> first. How long did it wait for a database connection?</p>
+</details>
+
+<details>
+<summary><strong>Measure p95 on saved Qwen3 replies</strong></summary>
+
+
+<p>A few requests in the <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/qwen3-1.7b.json" target="_blank" rel="noopener">original Qwen3 run</a> took less than a millisecond. How? Compute p95 once for all questions and once for requests that reached the model. Which figure would you use to discuss customer wait time?</p>
+<p>Create <code>latency.py</code> next to the <code>lab</code> folder in the <a href="../../en/01-service/#run-a-search">chapter 1 project</a>. For a nonempty list return <code>(request count, question ID at p95, time in ms)</code>. Use the nearest-rank convention. For 100 requests take the 95th fastest. Round a fractional rank up.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>import json
+from math import ceil
+from pathlib import Path
+
+def slow_case(rows):
+    return None
+
+rows = json.loads(Path(&quot;lab/qwen3-1.7b.json&quot;).read_text(encoding=&quot;utf-8&quot;))[&quot;results&quot;]
+calls = [row for row in rows if row[&quot;retrieved&quot;] is not None]
+print(slow_case(rows))
+print(slow_case(calls))</code></pre></div>
+<p>Run <code>python latency.py</code>. No Ollama setup required. As a quick test, pass 20 rows with times from 1 to 20 ms. You should get 19 ms.</p>
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>Sort whole rows to keep their IDs. Ranks start at one, Python indices at zero.</p>
+</details>
+
+<details>
+<summary><strong>Check the code and find the slow question</strong></summary>
+
+
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>def slow_case(rows):
+    ordered = sorted(rows, key=lambda row: row[&quot;ms&quot;])
+    rank = ceil(0.95 * len(ordered))
+    row = ordered[rank - 1]
+    return len(ordered), row[&quot;id&quot;], row[&quot;ms&quot;]</code></pre></div>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Requests</th>
+<th style="text-align: right;">Rank</th>
+<th>Question</th>
+<th style="text-align: right;">p95 in ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 24</td>
+<td style="text-align: right;">23</td>
+<td>q04</td>
+<td style="text-align: right;">3977.42</td>
+</tr>
+<tr>
+<td>19 with a model call</td>
+<td style="text-align: right;">19</td>
+<td>q18</td>
+<td style="text-align: right;">5313.37</td>
+</tr>
+</tbody>
+</table></div>
+<p>Search found no matching article for five questions, so the assistant handed them off immediately. With only 19 model calls, p95 is the maximum. A single slow locker reply sets the result.</p>
+<p>The <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/evaluate_ollama.py" target="_blank" rel="noopener">script</a> timed <code>ask()</code> after warm-up. The first row is closer to customer wait time, but omits the service queue and client network. The second includes search and reply handling. Time generation separately to compare models.</p>
+<p>To verify the second row, run <code>python lab/evaluate_ollama.py --replay lab/qwen3-1.7b.json</code> and look for <code>Warm calls</code>.</p>
+</details>
+
+</details>
+
+<h2 id="latency-after-retries">Latency after retries</h2>
+<p>The first attempt took 50 ms, the retry another 80. The log contains the first row twice. What would your dashboard show if it treated each row as a separate customer?</p>
+<p><strong><a href="https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb#scrollTo=request_p95-task" target="_blank" rel="noopener">Solve in Colab</a></strong> / <a href="https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm" target="_blank" rel="noopener">molab</a> / exercise 5 <code>request_p95</code></p>
+<details>
+<summary><strong>Implement <code>request_p95</code> and run the tests</strong></summary>
+
+
+<p>Implement <code>request_p95(attempts)</code>. Accept a list or generator. Each record is <code>(request_id, attempt_number, ms)</code>. Records may arrive out of order. Attempts run sequentially and each retry includes its preceding wait.</p>
+<p>Count exact duplicates once. Raise <code>ValueError</code> for conflicting times on the same attempt, missing numbers in the sequence starting at 1, or an empty log. Sum times per request, then return the nearest-rank p95. For <code>n</code> requests take position <code>ceil(0.95 * n)</code> counting from one.</p>
+<p>To <a href="../../en/notebooks/#coding-exercises">work locally</a>, edit <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/practice.py" target="_blank" rel="noopener">lab/practice.py</a> and run this from the project root.</p>
+<div class="codebox"><div class="codehead">Terminal<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="bash"><code>python lab/check_practice.py Latency</code></pre></div>
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>Group first by request ID, then by attempt number. Twenty requests and twenty-one log rows can give different p95 ranks.</p>
+</details>
+
+<details>
+<summary><strong>Check the code and interpret the result</strong></summary>
+
+
+<p><img loading="lazy" decoding="async" src="../../media/retries.en.svg" alt="The first 50 ms attempt appears twice in the log. The 80 ms retry counts once. The request contributes one 130 ms value to p95." /></p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>def request_p95(attempts):
+    requests = {}
+    for key, number, ms in attempts:
+        parts = requests.setdefault(key, {})
+        if number in parts and parts[number] != ms:
+            raise ValueError((key, number))
+        parts[number] = ms
+
+    if not requests:
+        raise ValueError(&quot;No requests&quot;)
+
+    times = []
+    for key, parts in requests.items():
+        if min(parts) != 1 or max(parts) != len(parts):
+            raise ValueError(key)
+        times.append(sum(parts.values()))
+    times.sort()
+    return times[ceil(0.95 * len(times)) - 1]</code></pre></div>
+<p>The customer waited 130 ms. Add a slow retry to one of twenty requests. How could the maximum rise by a second while p95 goes up by only a millisecond?</p>
+</details>
+
+</details>
+
+<details>
+<summary><strong>Your project</strong> / Measure the search API</summary>
+
+
+<p>Run <a href="../../en/01-service/#build">the FastAPI example</a> locally. Measure time around <code>retrieve</code> with <code>time.perf_counter()</code>. Send the same questions one by one, then concurrently. Repeat inside Docker if you have a container.</p>
+<p>Set deadlines and a limit on concurrent model calls. Test retries on reads before you try writes with <a href="../../en/06-safety/#read-the-request-log">idempotency keys</a>.</p>
+<p>Record median and p95 end-to-end latency. For streaming generation, measure time to first token separately from the first status message. Split requests that reach the model from quick handoffs. More handoffs can improve the median while generation gets slower.</p>
+<p>In a test environment, delay an order lookup. Locate the step in a trace and roll back. Record the code revision, prompt, model and index together.</p>
+</details>
+
+<h2 id="streaming-progress">Streaming progress</h2>
+<p>For a slow task, <code>POST /ask</code> can return a request ID. The browser subscribes to <code>GET /requests/{id}/events</code> using server-sent events (SSE). Check ownership at connection time and again on reconnect.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Payload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>Current step, such as “Looking up your order”</td>
+</tr>
+<tr>
+<td><code>delta</code></td>
+<td>A fragment that's safe to display</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>Validated reply with sources</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Error code and a reference for support</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you need the complete answer to validate it, stream only progress until validation finishes. Disconnect before <code>done</code>. Resume using the last event ID without creating another ticket.</p>
+<p>In Langfuse, group retrieval, tool calls and generation under one trace. Save anonymized failures for prompt comparisons. Check the next version on fresh questions too.</p>
+<details>
+<summary><strong>Further reading</strong></summary>
+
+
+<ul>
+<li><a href="https://fastapi.tiangolo.com/tutorial/server-sent-events/" target="_blank" rel="noopener">FastAPI SSE</a></li>
+<li><a href="https://langfuse.com/docs/observability/overview" target="_blank" rel="noopener">Tracing</a></li>
+<li><a href="https://langfuse.com/docs/evaluation/overview" target="_blank" rel="noopener">Evaluation</a></li>
+<li><a href="https://opentelemetry.io/docs/concepts/signals/traces/" target="_blank" rel="noopener">OpenTelemetry traces</a></li>
+<li><a href="https://docs.docker.com/learn/" target="_blank" rel="noopener">Docker Learn</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>Code review</strong> / Why doesn't p95 add up?</summary>
+
+
+<p>Build 100 traces with two sequential stages. Search and generation normally take 100 ms each. Slow search to 900 ms in the first ten traces and generation to 900 ms in the next ten.</p>
+<p>Compute p95 for each stage and for the full request. Move both slowdowns into the first ten traces. Which numbers change? Check with <code>request_p95</code>, using the two stages as consecutive parts of one request.</p>
+<details>
+<summary><strong>Check the numbers</strong></summary>
+
+
+<p>Both stages have p95 of 900 ms in both runs. Initially, 80 requests take 200 ms and 20 take 1,000 ms. The 95th value is 1,000 ms. With both slowdowns together, 90 take 200 ms and the other ten take 1,800 ms. The stage percentiles miss that change.</p>
+</details>
+
+</details>
+
+</div>
+<div class="navEnd"><a class="prevLink" href="../../en/06-safety/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-back"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Back</a><a class="nextLink" href="../../en/08-optimization/">Chapter 8. Choosing a model<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/07_serving.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Read on GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>In this chapter</h3><a href="#read-a-trace"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Read a trace</a>
+<a href="#latency-after-retries"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Latency after retries</a>
+<a href="#streaming-progress"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Streaming progress</a></section></div>
+</main>
+<dialog aria-label="All chapters"><div class="popHeading">All chapters<button class="reset" aria-label="Close"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/" aria-current="page"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav><a class="mapLink" href="../">Course map<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>
