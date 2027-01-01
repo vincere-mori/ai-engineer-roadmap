@@ -1,0 +1,342 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+<title id="title">Бюджет контекста</title>
+<desc id="desc">Правило и исключение занимают 90 токенов. При лимите 80 проходит только фрагмент на 20.</desc>
+<style>
+.exception{transform:translate(0px,0px) rotate(0deg)}
+@media (prefers-reduced-motion:no-preference){
+.exception{animation:k-exception 8.6s ease-in-out infinite}
+@keyframes k-exception{
+0%{transform:translate(0px,118px) rotate(0deg)}
+3.256%{transform:translate(0px,118px) rotate(0deg)}
+11.977%{transform:translate(0px,0px) rotate(0deg)}
+94.419%{transform:translate(0px,0px) rotate(0deg)}
+100%{transform:translate(0px,118px) rotate(0deg)}
+}}
+.pair{transform:translate(0px,0px) rotate(0deg)}
+@media (prefers-reduced-motion:no-preference){
+.pair{animation:k-pair 8.6s ease-in-out infinite}
+@keyframes k-pair{
+0%{transform:translate(0px,0px) rotate(0deg)}
+41.279%{transform:translate(0px,0px) rotate(0deg)}
+53.023%{transform:translate(-920px,0px) rotate(0deg)}
+90.698%{transform:translate(-920px,0px) rotate(0deg)}
+100%{transform:translate(0px,0px) rotate(0deg)}
+}}
+.pairFade{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.pairFade{animation:k-pairFade 8.6s ease-in-out infinite}
+@keyframes k-pairFade{
+0%{opacity:1}
+48.605%{opacity:1}
+53.023%{opacity:0}
+95.581%{opacity:0}
+100%{opacity:1}
+}}
+.single{transform:translate(0px,0px) rotate(0deg)}
+@media (prefers-reduced-motion:no-preference){
+.single{animation:k-single 8.6s ease-in-out infinite}
+@keyframes k-single{
+0%{transform:translate(0px,0px) rotate(0deg)}
+53.721%{transform:translate(0px,0px) rotate(0deg)}
+64.419%{transform:translate(0px,-122px) rotate(0deg)}
+90.698%{transform:translate(0px,-122px) rotate(0deg)}
+100%{transform:translate(0px,0px) rotate(0deg)}
+}}
+.over{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.over{animation:k-over 8.6s ease-in-out infinite}
+@keyframes k-over{
+0%{opacity:0}
+11.628%{opacity:0}
+16.279%{opacity:1}
+41.86%{opacity:1}
+46.512%{opacity:0}
+100%{opacity:0}
+}}
+.info{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.info{animation:k-info 8.6s ease-in-out infinite}
+@keyframes k-info{
+0%{opacity:1}
+52.326%{opacity:1}
+56.395%{opacity:0}
+96.512%{opacity:0}
+100%{opacity:1}
+}}
+.ruleNote{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.ruleNote{animation:k-ruleNote 8.6s ease-in-out infinite}
+@keyframes k-ruleNote{
+0%{opacity:1}
+58.14%{opacity:1}
+61.512%{opacity:0}
+96.744%{opacity:0}
+100%{opacity:1}
+}}
+.only{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+.only{animation:k-only 8.6s ease-in-out infinite}
+@keyframes k-only{
+0%{opacity:0}
+61.512%{opacity:0}
+64.535%{opacity:1}
+92.326%{opacity:1}
+96.395%{opacity:0}
+100%{opacity:0}
+}}
+</style>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="0" y="0" width="960" height="460" rx="0" fill="#e5edf5" stroke="none" stroke-width="1"/>
+<text x="59" y="58" font-size="34" font-weight="700" fill="#142b50" text-anchor="start" >Что передать модели?</text>
+<text x="904" y="56" font-size="25" font-weight="600" fill="#204a9a" text-anchor="end" >80 токенов</text>
+<path d="M59 81H905" fill="none" stroke="#142b50" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="66" y="144" width="720" height="101" rx="4" fill="#d0dde9" stroke="#142b50" stroke-width="2"/>
+<rect x="786" y="144" width="90" height="101" rx="3" fill="#f3ddd5" stroke="#c74b32" stroke-width="2"/>
+<text x="67" y="127" font-size="19" font-weight="400" fill="#142b50" text-anchor="start" >0</text>
+<text x="786" y="127" font-size="20" font-weight="600" fill="#142b50" text-anchor="middle" >80</text>
+<text x="876" y="127" font-size="19" font-weight="600" fill="#c74b32" text-anchor="middle" >90</text>
+<path d="M66 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M75 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M84 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M93 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M102 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M111 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M120 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M129 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M138 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M147 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M156 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M165 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M174 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M183 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M192 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M201 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M210 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M219 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M228 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M237 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M246 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M255 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M264 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M273 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M282 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M291 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M300 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M309 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M318 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M327 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M336 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M345 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M354 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M363 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M372 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M381 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M390 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M399 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M408 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M417 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M426 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M435 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M444 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M453 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M462 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M471 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M480 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M489 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M498 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M507 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M516 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M525 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M534 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M543 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M552 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M561 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M570 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M579 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M588 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M597 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M606 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M615 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M624 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M633 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M642 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M651 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M660 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M669 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M678 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M687 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M696 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M705 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M714 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M723 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M732 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M741 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M750 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M759 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M768 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M777 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M786 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M795 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M804 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M813 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M822 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M831 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M840 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M849 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M858 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M867 246v6" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M876 246v14" fill="none" stroke="#142b50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<defs>
+<g id="rule">
+<rect x="0" y="0" width="540" height="77" rx="3" fill="#b2cfed" stroke="#142b50" stroke-width="2"/>
+<path d="M9 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M27 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M36 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M45 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M54 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M63 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M72 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M81 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M90 2v10" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M99 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M108 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M117 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M126 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M135 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M144 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M153 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M162 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M171 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180 2v10" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M189 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M198 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M207 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M216 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M225 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M234 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M243 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M252 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M261 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M270 2v10" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M279 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M288 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M297 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M306 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M315 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M324 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M333 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M342 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M351 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M360 2v10" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M369 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M378 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M387 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M396 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M405 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M414 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M423 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M432 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M441 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M450 2v10" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M459 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M468 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M477 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M486 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M495 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M504 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M513 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M522 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M531 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="17" y="50" font-size="22" font-weight="600" fill="#142b50" text-anchor="start" >Правило возврата</text>
+<text x="525" y="51" font-size="25" font-weight="700" fill="#142b50" text-anchor="end" >60</text>
+</g>
+</defs>
+<defs>
+<g id="except">
+<rect x="0" y="0" width="270" height="77" rx="3" fill="#f5c497" stroke="#142b50" stroke-width="2"/>
+<path d="M9 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M27 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M36 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M45 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M54 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M63 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M72 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M81 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M90 2v10" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M99 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M108 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M117 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M126 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M135 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M144 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M153 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M162 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M171 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M180 2v10" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M189 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M198 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M207 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M216 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M225 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M234 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M243 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M252 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M261 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="17" y="50" font-size="22" font-weight="600" fill="#142b50" text-anchor="start" >Исключение</text>
+<text x="255" y="51" font-size="25" font-weight="700" fill="#142b50" text-anchor="end" >30</text>
+</g>
+</defs>
+<defs>
+<g id="hours">
+<rect x="0" y="0" width="180" height="77" rx="3" fill="#fcfbf6" stroke="#142b50" stroke-width="2"/>
+<path d="M9 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M27 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M36 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M45 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M54 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M63 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M72 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M81 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M90 2v10" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M99 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M108 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M117 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M126 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M135 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M144 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M153 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M162 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M171 2v5" fill="none" stroke="#142b50" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="17" y="50" font-size="16" font-weight="600" fill="#142b50" text-anchor="start" >Часы работы</text>
+<text x="165" y="51" font-size="25" font-weight="700" fill="#142b50" text-anchor="end" >20</text>
+</g>
+</defs>
+<g class="pairFade">
+<g class="pair">
+<use xlink:href="#rule" x="66" y="156"/>
+<g class="exception">
+<use xlink:href="#except" x="606" y="156"/>
+</g>
+</g>
+</g>
+<g class="single">
+<use xlink:href="#hours" x="66" y="278"/>
+</g>
+<path d="M786 134V263" fill="none" stroke="#c74b32" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<g class="over">
+<text x="828" y="294" font-size="25" font-weight="700" fill="#c74b32" text-anchor="middle" >+10</text>
+</g>
+<g class="info">
+<text x="64" y="383" font-size="19" font-weight="400" fill="#204a9a" text-anchor="start" >Отдельный фрагмент</text>
+</g>
+<g class="ruleNote">
+<text x="64" y="425" font-size="25" font-weight="600" fill="#142b50" text-anchor="start" >Правило без исключения отправлять нельзя.</text>
+</g>
+<g class="only">
+<text x="64" y="425" font-size="25" font-weight="600" fill="#142b50" text-anchor="start" >Вошёл только фрагмент на 20 токенов.</text>
+</g>
+</g>
+</svg>

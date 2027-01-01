@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оценка качества | AI Engineer Roadmap</title>
+<meta name="description" content="Две версии бота ответили правильно на 21 вопрос из 24. Сравни последствия трёх ошибок и выбери версию для запуска.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/03-evals/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/03-evals/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/03-evals/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Оценка качества | AI Engineer Roadmap">
+<meta property="og:description" content="Две версии бота ответили правильно на 21 вопрос из 24. Сравни последствия трёх ошибок и выбери версию для запуска.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/ru/03-evals/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/ru/01-foundations/">ML <span>Engineer</span></a><a href="../../ru/03-evals/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Карта</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/03_evals.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../en/03-evals/" hreflang="en">EN</a><button id="all" aria-label="Все главы">Главы<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>Все главы</summary><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/" aria-current="page"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../../">Глава 3 из 9<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="Все главы"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Поиск и первый API" aria-label="1. Поиск и первый API" style="left:4.113924050632911%;top:50%" href="../../ru/01-service/"></a><a title="2. Языковые модели" aria-label="2. Языковые модели" style="left:16.772151898734176%;top:50%" href="../../ru/02-llm/"></a><a title="3. Оценка качества" aria-label="3. Оценка качества" style="left:29.430379746835442%;top:50%" href="../../ru/03-evals/" aria-current="page"></a><a title="4. Поиск и RAG" aria-label="4. Поиск и RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../ru/04-retrieval/"></a><a title="5. Инструменты и агенты" aria-label="5. Инструменты и агенты" style="left:43.67088607594937%;top:76.78571428571429%" href="../../ru/05-tools/"></a><a title="6. Доступ и безопасность" aria-label="6. Доступ и безопасность" style="left:57.91139240506329%;top:50%" href="../../ru/06-safety/"></a><a title="7. Запуск и мониторинг" aria-label="7. Запуск и мониторинг" style="left:70.56962025316456%;top:50%" href="../../ru/07-serving/"></a><a title="8. Выбор модели" aria-label="8. Выбор модели" style="left:83.22784810126582%;top:50%" href="../../ru/08-optimization/"></a><a title="9. Портфолио" aria-label="9. Портфолио" style="left:95.88607594936708%;top:50%" href="../../ru/09-portfolio/"></a></nav></div><h1>Оценка качества</h1><a class="jump" href="#практика"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Сравнить потери двух версий</a></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>Обе версии справились с 21 вопросом из 24. А теперь представь, что тебе разбирать оставшиеся три. Что там случилось? Помощник позвал тебя зря или уже успел пообещать клиенту лишнее?</p>
+<h2 id="практика">Практика</h2>
+<p>Сначала посчитай потери по таблице. Сверить результат можно в <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb" target="_blank" rel="noopener">блокноте</a> в разделе «Сколько стоит ошибка?».</p>
+<p>Для набора «До разбора» сравни столбцы «Лишние отказы» и «Ошибочные ответы». Здесь отказ означает передачу оператору, хотя в справочнике был ответ. Ошибочным ответом считаем случай, когда система ответила без подходящего источника или выбрала чужой.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Версия</th>
+<th style="text-align: right;">Верно</th>
+<th style="text-align: right;">Лишние отказы</th>
+<th style="text-align: right;">Ошибочные ответы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/runs/unseen-before.json" target="_blank" rel="noopener">Исходная</a></td>
+<td style="text-align: right;">21/24</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/runs/unseen-first.json" target="_blank" rel="noopener">Первая попытка исправить</a></td>
+<td style="text-align: right;">21/24</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Допустим, лишний разговор с оператором стоит один балл, а неверный ответ обходится в три. Какую версию ты оставишь?</p>
+<p>При какой цене неверного ответа у версий снова будет ничья? Стоимость лишнего отказа оставь равной одному баллу.</p>
+<p>В <strong><a href="https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb" target="_blank" rel="noopener">Colab</a></strong> поменяй <code>penalty</code> и перезапусти ячейку. В <a href="https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm" target="_blank" rel="noopener">molab</a> или <a href="../../ru/notebooks/#запуск-кода">локальном marimo</a> подвигай ползунок «Цена ошибочного ответа».</p>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>По очереди поставь себя на место оператора. Сколько раз придётся просто ответить клиенту, а сколько раз ещё и исправлять обещание помощника? Посчитай эти потери отдельно.</p>
+</details>
+
+<details>
+<summary><strong>Посмотреть расчёт и примеры</strong></summary>
+
+
+<p><img loading="lazy" decoding="async" src="../../media/loss.svg" alt="Обе версии ответили верно на 21 вопрос из 24. При равной цене ошибок потери равны. Если неверный ответ стоит три балла, потери составляют 3 и 7." /></p>
+<ul>
+<li><strong>Первая версия</strong> зря позвала оператора трижды. Потери составили 3 балла.</li>
+<li><strong>Вторая</strong> позвала его зря один раз и дважды ответила без оснований. Получилось <code>1 + 2 * 3 = 7</code>.</li>
+</ul>
+<p>Я бы оставил первую. Если обе ошибки стоят одинаково, снова получится ничья.</p>
+<p>Посмотри <code>u12</code> и <code>u18</code>. Во второй версии помощник ответил на вопросы о деталях, которых в справочнике не было. После правки фильтра <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/runs/unseen-after.json" target="_blank" rel="noopener">получилось 23/24</a>. Для проверки следующей версии теперь нужны свежие вопросы.</p>
+</details>
+
+<h2 id="что-попадает-в-отчёт">Что попадает в отчёт</h2>
+<p>Здесь совпасть должны решение и источник. Текст ответа проверяй отдельно. Например, фраза «код действует 24 часа» со ссылкой на статью <code>locker</code> пройдёт проверку источника, хотя в статье написано 48.</p>
+<p>На <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/README.md#%D0%B7%D0%B0%D0%BC%D0%B5%D1%80%D1%8B-ollama" target="_blank" rel="noopener">всех 96 вопросах</a> результат вырос с 83 до 93 правильных решений. Эти 96,9% относятся ко всей системе после настройки на знакомых примерах. Часть запросов отсеял поиск, часть ответов остановил фильтр. Приписать весь результат модели было бы ошибкой.</p>
+<details>
+<summary><strong>Для своего проекта</strong> / Составить набор вопросов</summary>
+
+
+<p>Запиши несколько вопросов до очередной правки. Для каждого укажи нужную статью, обязательный факт и допустимость отказа. Перефразировки одного вопроса держи вместе. Одну группу отложи до конца работы.</p>
+<p>Если ответ неверный, подставь нужную статью вручную. Когда это помогает, есть смысл заняться поиском. Если нет, проверь сам текст статьи. Если нужной детали в статье нет, запиши «нужно дописать справочник».</p>
+</details>
+
+<details>
+<summary><strong>Ещё одна задача на 4500 обращениях</strong></summary>
+
+
+<p>В <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/README.md#1-%D0%BC%D0%B0%D1%80%D1%88%D1%80%D1%83%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B9" target="_blank" rel="noopener">классификаторе CLINC150</a> правильная тема стоит на первом месте в 92,47% случаев, а в первую тройку попадает в 97,42%. Какая цифра пригодится, если оператор выбирает тему из трёх вариантов? А если программа сразу отправляет вопрос в нужный отдел?</p>
+</details>
+
+<details>
+<summary><strong>Почитать по теме</strong></summary>
+
+
+<ul>
+<li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">Evaluation best practices</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>На ревью</strong> / Две версии набрали 11 из 13. Что изменилось?</summary>
+
+
+<p>В теме постаматов итоговый балл совпал. Сопоставь записи по ID и найди вопросы, где решение изменилось. Отдельно перечитай старый ответ на <code>u04</code>. Ты бы сам зачёл его?</p>
+<p><a href="../../ru/review/">Открыть разбор перед выпуском</a>. Здесь есть код сравнения, подмена одного вопроса и проверка того, что результат не зависит от порядка строк.</p>
+</details>
+
+</div>
+<div class="navEnd"><a class="prevLink" href="../../ru/02-llm/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-back"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Назад</a><a class="nextLink" href="../../ru/04-retrieval/">Глава 4. Поиск и RAG<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/03_evals.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Открыть на GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>В этой главе</h3><a href="#практика"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Практика</a>
+<a href="#что-попадает-в-отчёт"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Что попадает в отчёт</a></section></div>
+</main>
+<dialog aria-label="Все главы"><div class="popHeading">Все главы<button class="reset" aria-label="Закрыть"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/" aria-current="page"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav><a class="mapLink" href="../../">Карта курса<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

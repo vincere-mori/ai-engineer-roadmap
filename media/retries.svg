@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="374" viewBox="0 0 960 374" role="img" aria-labelledby="title desc">
+<title id="title">Повтор запроса</title>
+<desc id="desc">Время первой попытки 50 мс записано дважды. Вторую попытку в 80 мс прибавляем один раз. В p95 идёт одно значение 130 мс.</desc>
+<style>
+.strike{stroke-dasharray:299 299}
+.strike{stroke-dashoffset:0}
+.extra{transform:translate(0px,-144px) rotate(0deg)}
+.echo{opacity:0.42}
+.total{opacity:1}
+.dup{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.strike{animation:k-strike 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-strike{
+0%{stroke-dashoffset:299}
+16%{stroke-dashoffset:299}
+22%{stroke-dashoffset:0}
+89%{stroke-dashoffset:0}
+96%{stroke-dashoffset:299}
+100%{stroke-dashoffset:299}
+}
+.extra{animation:k-extra 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-extra{
+0%{transform:translate(0px,0px) rotate(0deg)}
+30%{transform:translate(0px,0px) rotate(0deg)}
+41%{transform:translate(0px,-144px) rotate(0deg)}
+91%{transform:translate(0px,-144px) rotate(0deg)}
+100%{transform:translate(0px,0px) rotate(0deg)}
+}
+.echo{animation:k-echo 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-echo{
+0%{opacity:1}
+18%{opacity:1}
+27%{opacity:0.42}
+92%{opacity:0.42}
+100%{opacity:1}
+}
+.total{animation:k-total 6.9s linear infinite}
+@keyframes k-total{
+0%{opacity:0}
+46%{opacity:0}
+53%{opacity:1}
+83%{opacity:1}
+88%{opacity:0}
+100%{opacity:0}
+}
+.dup{animation:k-dup 6.9s linear infinite}
+@keyframes k-dup{
+0%{opacity:0}
+18%{opacity:0}
+23%{opacity:1}
+85%{opacity:1}
+91%{opacity:0}
+100%{opacity:0}
+}
+}
+</style>
+<rect x="0" y="0" width="960" height="374" fill="#ebf1f6"/>
+<g font-family="Arial,Helvetica,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="40" y="49" font-size="27" fill="#435e7c">Журнал</text>
+<text x="414" y="49" font-size="27" fill="#435e7c">Ожидание клиента</text>
+<path d="M374 31V342" stroke="#a9bacc" stroke-width="2" fill="none" />
+<text x="40" y="117" font-size="30" fill="#142b50">Попытка 1</text>
+<text x="332" y="117" font-size="30" fill="#142b50" text-anchor="end">50 мс</text>
+<rect x="414" y="75" width="190" height="60" fill="#bbd6ed" rx="3"/><text x="509" y="116" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">50 мс</text>
+<g class="echo">
+<text x="40" y="189" font-size="30" fill="#142b50">Попытка 1</text><text x="332" y="189" font-size="30" fill="#142b50" text-anchor="end">50 мс</text>
+</g>
+<g class="strike">
+<path d="M39 182L337 175" stroke="#ac3c21" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="dup">
+<text x="40" y="216" font-size="23" fill="#ac3c21">Дубль в журнале</text>
+</g>
+<text x="40" y="262" font-size="30" fill="#142b50">Попытка 2</text>
+<text x="332" y="262" font-size="30" fill="#142b50" text-anchor="end">80 мс</text>
+<g class="extra">
+<rect x="604" y="219" width="304" height="60" fill="#f5b68b" rx="3"/><text x="756" y="260" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">80 мс</text>
+</g>
+<g class="total">
+<path d="M414 150v14H908v-14" stroke="#142b50" stroke-width="2" fill="none" /><text x="661" y="240" font-size="43" font-weight="600" fill="#184f96" text-anchor="middle">50 + 80 = 130 мс</text><text x="661" y="300" font-size="28" fill="#435e7c" text-anchor="middle">Одно обращение для p95</text>
+</g>
+</g>
+</svg>

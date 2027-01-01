@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="358" viewBox="0 0 960 358" role="img" aria-labelledby="title desc">
+<title id="title">The cost of a mistake</title>
+<desc id="desc">Both versions got 21 of 24 right. They tie with equal costs. At three points per wrong answer, losses are 3 and 7.</desc>
+<style>
+.early{opacity:0}
+.late{opacity:1}
+.slide1{transform:translate(0px,0px) rotate(0deg)}
+.stretch1{transform:scaleX(3.17647)}
+.digit1{transform:translate(108px,0px) rotate(0deg)}
+.slide2{transform:translate(148px,0px) rotate(0deg)}
+.stretch2{transform:scaleX(3.17647)}
+.digit2{transform:translate(108px,0px) rotate(0deg)}
+@media (prefers-reduced-motion:no-preference){
+.early{animation:k-early 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-early{
+0%{opacity:1}
+27%{opacity:1}
+30%{opacity:0}
+97%{opacity:0}
+99%{opacity:1}
+100%{opacity:1}
+}
+.late{animation:k-late 6.9s linear infinite}
+@keyframes k-late{
+0%{opacity:0}
+49%{opacity:0}
+52%{opacity:1}
+83%{opacity:1}
+86%{opacity:0}
+100%{opacity:0}
+}
+.slide1{animation:k-slide1 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-slide1{
+0%{transform:translate(0px,0px) rotate(0deg)}
+27%{transform:translate(0px,0px) rotate(0deg)}
+49%{transform:translate(0px,0px) rotate(0deg)}
+86%{transform:translate(0px,0px) rotate(0deg)}
+100%{transform:translate(0px,0px) rotate(0deg)}
+}
+.stretch1{animation:k-stretch1 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-stretch1{
+0%{transform:scaleX(1)}
+27%{transform:scaleX(1)}
+49%{transform:scaleX(3.17647)}
+86%{transform:scaleX(3.17647)}
+100%{transform:scaleX(1)}
+}
+.digit1{animation:k-digit1 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-digit1{
+0%{transform:translate(34px,0px) rotate(0deg)}
+27%{transform:translate(34px,0px) rotate(0deg)}
+49%{transform:translate(108px,0px) rotate(0deg)}
+86%{transform:translate(108px,0px) rotate(0deg)}
+100%{transform:translate(34px,0px) rotate(0deg)}
+}
+.slide2{animation:k-slide2 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-slide2{
+0%{transform:translate(0px,0px) rotate(0deg)}
+27%{transform:translate(0px,0px) rotate(0deg)}
+49%{transform:translate(148px,0px) rotate(0deg)}
+86%{transform:translate(148px,0px) rotate(0deg)}
+100%{transform:translate(0px,0px) rotate(0deg)}
+}
+.stretch2{animation:k-stretch2 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-stretch2{
+0%{transform:scaleX(1)}
+27%{transform:scaleX(1)}
+49%{transform:scaleX(3.17647)}
+86%{transform:scaleX(3.17647)}
+100%{transform:scaleX(1)}
+}
+.digit2{animation:k-digit2 6.9s cubic-bezier(.34,0,.18,1) infinite}
+@keyframes k-digit2{
+0%{transform:translate(34px,0px) rotate(0deg)}
+27%{transform:translate(34px,0px) rotate(0deg)}
+49%{transform:translate(108px,0px) rotate(0deg)}
+86%{transform:translate(108px,0px) rotate(0deg)}
+100%{transform:translate(34px,0px) rotate(0deg)}
+}
+}
+</style>
+<rect x="0" y="0" width="960" height="358" fill="#ebf1f6"/>
+<g font-family="Arial,Helvetica,sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="38" y="55" font-size="32" fill="#142b50" text-anchor="600">Both versions</text>
+<text x="264" y="55" font-size="33" font-weight="600" fill="#184f96">21 / 24</text>
+<text x="917" y="53" font-size="27" fill="#435e7c" text-anchor="end">Loss</text>
+<text x="39" y="143" font-size="31" fill="#142b50">Original</text>
+<text x="39" y="242" font-size="31" fill="#142b50">Revision</text>
+<rect x="264" y="102" width="68" height="58" fill="#bbd6ed" rx="3"/><text x="298" y="142" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">1</text><rect x="338" y="102" width="68" height="58" fill="#bbd6ed" rx="3"/><text x="372" y="142" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">1</text><rect x="412" y="102" width="68" height="58" fill="#bbd6ed" rx="3"/><text x="446" y="142" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">1</text>
+<rect x="264" y="201" width="68" height="58" fill="#bbd6ed" rx="3"/><text x="298" y="241" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">1</text>
+<g transform="translate(338 201)"><g class="slide1">
+<g class="stretch1">
+<rect x="0" y="0" width="68" height="58" fill="#f5b68b" rx="2"/>
+</g><g class="digit1">
+<g class="early">
+<text x="0" y="40" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">1</text>
+</g><g class="late">
+<text x="0" y="40" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">3</text>
+</g>
+</g>
+</g></g>
+<g transform="translate(412 201)"><g class="slide2">
+<g class="stretch2">
+<rect x="0" y="0" width="68" height="58" fill="#f5b68b" rx="2"/>
+</g><g class="digit2">
+<g class="early">
+<text x="0" y="40" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">1</text>
+</g><g class="late">
+<text x="0" y="40" font-size="33" font-weight="600" fill="#142b50" text-anchor="middle">3</text>
+</g>
+</g>
+</g></g>
+<text x="891" y="146" font-size="43" font-weight="600" fill="#142b50" text-anchor="end">3</text>
+<g class="early">
+<text x="891" y="245" font-size="43" font-weight="600" fill="#142b50" text-anchor="end">3</text>
+</g>
+<g class="late">
+<text x="891" y="245" font-size="43" font-weight="600" fill="#ac3c21" text-anchor="end">7</text>
+</g>
+<rect x="41" y="301" width="24" height="24" fill="#bbd6ed"/>
+<text x="77" y="323" font-size="27" fill="#142b50">Needless handoff</text>
+<rect x="408" y="301" width="24" height="24" fill="#f5b68b"/>
+<text x="445" y="323" font-size="27" fill="#142b50">Wrong answer</text>
+</g>
+</svg>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a model | AI Engineer Roadmap</title>
+<meta name="description" content="Compare models on cost, quality and latency. Decide when a LoRA experiment is worth running.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/08-optimization/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/08-optimization/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/08-optimization/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Choosing a model | AI Engineer Roadmap">
+<meta property="og:description" content="Compare models on cost, quality and latency. Decide when a LoRA experiment is worth running.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/en/08-optimization/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/en/01-foundations/">ML <span>Engineer</span></a><a href="../../en/08-optimization/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Map</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/08_optimization.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../ru/08-optimization/" hreflang="ru">RU</a><button id="all" aria-label="All chapters">Chapters<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>All chapters</summary><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/" aria-current="page"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../">Chapter 8 of 9<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="All chapters"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Search and APIs" aria-label="1. Search and APIs" style="left:4.113924050632911%;top:50%" href="../../en/01-service/"></a><a title="2. Language models" aria-label="2. Language models" style="left:16.772151898734176%;top:50%" href="../../en/02-llm/"></a><a title="3. Evaluation" aria-label="3. Evaluation" style="left:29.430379746835442%;top:50%" href="../../en/03-evals/"></a><a title="4. Search and RAG" aria-label="4. Search and RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../en/04-retrieval/"></a><a title="5. Tools and agents" aria-label="5. Tools and agents" style="left:43.67088607594937%;top:76.78571428571429%" href="../../en/05-tools/"></a><a title="6. Access and safety" aria-label="6. Access and safety" style="left:57.91139240506329%;top:50%" href="../../en/06-safety/"></a><a title="7. Deployment" aria-label="7. Deployment" style="left:70.56962025316456%;top:50%" href="../../en/07-serving/"></a><a title="8. Choosing a model" aria-label="8. Choosing a model" style="left:83.22784810126582%;top:50%" href="../../en/08-optimization/" aria-current="page"></a><a title="9. Portfolio" aria-label="9. Portfolio" style="left:95.88607594936708%;top:50%" href="../../en/09-portfolio/"></a></nav></div><h1>Choosing a model</h1><a class="jump" href="#the-cost-of-a-resolution"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Compare cost per resolved request</a></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>A cheap model can make support more expensive if most customers still need an agent. To estimate the cost of an automated resolution, count what you spent on every attempt, including unsuccessful ones, then divide by the number of cases solved without an operator.</p>
+<h2 id="the-cost-of-a-resolution">The cost of a resolution</h2>
+<p>Each model handled 1,000 cases, with exactly one request per case in this example. The costs are illustrative.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Total spend</th>
+<th style="text-align: right;">Resolved without an operator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">600 RUB</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">900 RUB</td>
+<td style="text-align: right;">750</td>
+</tr>
+</tbody>
+</table></div>
+<p>Which model costs less per request? Would you pick the same one if you paid attention to cost per resolution?</p>
+<p>Now 200 customers ask B one follow-up each, at 0.90 RUB per extra request. B still resolves the same number of cases. What does each resolution cost now?</p>
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>A customer sends one request and ends up calling support. Which count goes up, total requests or cases resolved by the assistant?</p>
+</details>
+
+<details>
+<summary><strong>Check the two rates</strong></summary>
+
+
+<p>A costs 0.60 RUB per request and B costs 0.90. Per resolution, A costs <code>600 / 300 = 2</code> RUB and B costs <code>900 / 750 = 1.20</code> RUB.</p>
+<p>Decide what counts as a resolution before the experiment. If the customer asks twice and still needs an agent, I'd count both attempts as costs and give the system no credit for resolving the issue.</p>
+<p>The follow-ups cost another <code>200 * 0.90 = 180</code> RUB. B now costs <code>1080 / 750 = 1.44</code> RUB per resolution.</p>
+</details>
+
+<h2 id="can-we-start-a-pilot">Can we start a pilot?</h2>
+<p>Support will accept a pilot only if total loss drops and no topic gets worse. The service team also sets a p95 limit. Does the revision qualify at 2,500 ms? What about 2,400?</p>
+<p><strong><a href="https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb#scrollTo=release-task" target="_blank" rel="noopener">Solve in Colab</a></strong> / <a href="https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm" target="_blank" rel="noopener">molab</a> / exercise 6 <code>release</code></p>
+<details>
+<summary><strong>Implement <code>release</code> and run the tests</strong></summary>
+
+
+<p>Implement <code>release(before, after, limit_ms)</code> using the <a href="../../en/review/">96 saved questions</a>. Use <code>old, new = load_runs()</code> for the full dataset. Locally, import <code>load_runs</code> from <code>review</code> first. Score decisions in loss points.</p>
+<ol type="1">
+<li>Call <code>review(before, after)</code> from <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/review.py" target="_blank" rel="noopener">review.py</a>. It checks that questions and labels match by ID, then returns transition counts and regression IDs. Incomplete or inconsistent pairs must raise <code>ValueError</code>.</li>
+<li>Use <code>outcome(row)</code> to price each decision. A <code>correct</code> decision costs 0, a <code>miss</code> costs 1 and a <code>wrong</code> answer costs 3. Group by <code>expected</code>, keeping <code>None</code> as its own group.</li>
+<li>Compute <a href="../../en/07-serving/#latency-after-retries">p95 for the revision</a>. Each row already contains the total <code>ms</code>, so count it as one attempt. A time equal to the limit passes.</li>
+</ol>
+<p>Return <code>(old_loss, new_loss, p95, regression_ids, allow_pilot)</code>. Sort the list of regression IDs in ascending order. The last field is <code>True</code> only if all conditions hold.</p>
+<p>To <a href="../../en/notebooks/#coding-exercises">work locally</a>, edit <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/practice.py" target="_blank" rel="noopener">lab/practice.py</a> and run this from the project root.</p>
+<div class="codebox"><div class="codehead">Terminal<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="bash"><code>python lab/check_practice.py Release</code></pre></div>
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>Suppose ten address questions improved but the assistant did worse on locker codes. What would you see in the total and in the breakdown by topic?</p>
+</details>
+
+<details>
+<summary><strong>Check the code and interpret the result</strong></summary>
+
+
+<p><img loading="lazy" decoding="async" src="../../media/limit.en.svg" alt="The measured p95 stays at 2,487.56 ms. It meets a 2,500 ms limit and exceeds a 2,400 ms limit." /></p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>def release(before, after, limit_ms):
+    _, regressions = review(before, after)
+    costs = {&quot;correct&quot;: 0, &quot;miss&quot;: 1, &quot;wrong&quot;: 3}
+
+    def losses(rows):
+        totals = {}
+        for row in rows:
+            topic = row[&quot;expected&quot;]
+            totals[topic] = totals.get(topic, 0) + costs[outcome(row)]
+        return totals
+
+    old, new = losses(before), losses(after)
+    previous, current = sum(old.values()), sum(new.values())
+    p95 = request_p95((row[&quot;id&quot;], 1, row[&quot;ms&quot;]) for row in after)
+    ok = (
+        current &lt; previous
+        and p95 &lt;= limit_ms
+        and all(new[topic] &lt;= cost for topic, cost in old.items())
+    )
+    return previous, current, p95, sorted(regressions), ok</code></pre></div>
+<p>Loss fell from 19 to 3 and p95 was 2,487.56 ms. The first limit passes and the second fails. Show support <code>c02</code>, <code>c08</code> and <code>u04</code>. Why didn't those regressions block the pilot? <a href="../../en/review/#read-three-conversations">Read the old answer to u04</a> before trusting the metric. These questions were also used for tuning.</p>
+</details>
+
+</details>
+
+<details>
+<summary><strong>Your project</strong> / Compare two prompts</summary>
+
+
+<p>Take the <a href="../../en/03-evals/">questions you set aside</a> and compare a short instruction with a version that includes borderline examples. Draw the examples from a different set. Keep the model and handbook fixed. Record resolution rate, p95 latency and total cost.</p>
+<p>For an API, price input and output tokens separately at the rates on the test date. Include idle time on rented machines. For a laptop experiment, wall time and peak memory may be enough.</p>
+</details>
+
+<h2 id="choose-the-next-experiment">Choose the next experiment</h2>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Failure you observed</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replies quote an expired policy</td>
+<td>Check document versions in the index</td>
+</tr>
+<tr>
+<td>Two intent labels keep getting confused</td>
+<td>Review their definitions and compare F1 for each class</td>
+</tr>
+<tr>
+<td>The model runs out of memory</td>
+<td>Try a shorter context or quantization, then measure quality again</td>
+</tr>
+<tr>
+<td>A receipt photo contains a reference number</td>
+<td>Compare OCR and a multimodal model on exact field matches</td>
+</tr>
+</tbody>
+</table></div>
+<details id="lora">
+<summary><strong>When would I try LoRA?</strong></summary>
+
+
+<p>Once the labels are stable and you have enough examples of a recurring mistake, freeze the base weights and train a small adapter. Keep the training settings. Compare it with the best prompt on the same held-out examples, including easy cases the original already got right.</p>
+</details>
+
+<details>
+<summary><strong>Further reading</strong></summary>
+
+
+<ul>
+<li><a href="https://huggingface.co/docs/peft/en/package_reference/lora" target="_blank" rel="noopener">PEFT LoRA</a></li>
+<li><a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener">vLLM</a></li>
+<li><a href="https://huggingface.co/docs/transformers/en/chat_templating_multimodal" target="_blank" rel="noopener">Multimodal chat templates</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>Code review</strong> / What do retries do to your budget?</summary>
+
+
+<p>Of 100 tickets, A resolved 80 with 100 initial calls and 20 retries, at 2 RUB per call. B resolved 90 with 100 calls at 2.90 RUB each and no retries. Agents handled the rest.</p>
+<p>Which version costs less per automated resolution? At what price per human conversation do the total costs tie? Which version would you pick at 6 RUB per conversation?</p>
+<details>
+<summary><strong>Check the numbers</strong></summary>
+
+
+<p>A costs <code>120 * 2 / 80 = 3</code> RUB per resolution. B costs about 3.22 RUB. At a human cost of <code>x</code>, compare <code>240 + 20 * x</code> with <code>290 + 10 * x</code>. They tie at 5 RUB, with 340 RUB in total. At 6 RUB, B costs 350 RUB against 360 for A. Count every retry in spend and only distinct resolved ticket IDs in the denominator.</p>
+</details>
+
+</details>
+
+</div>
+<div class="navEnd"><a class="prevLink" href="../../en/07-serving/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-back"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Back</a><a class="nextLink" href="../../en/09-portfolio/">Chapter 9. Portfolio and interviews<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/08_optimization.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Read on GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>In this chapter</h3><a href="#the-cost-of-a-resolution"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>The cost of a resolution</a>
+<a href="#can-we-start-a-pilot"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Can we start a pilot?</a>
+<a href="#choose-the-next-experiment"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Choose the next experiment</a></section></div>
+</main>
+<dialog aria-label="All chapters"><div class="popHeading">All chapters<button class="reset" aria-label="Close"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/" aria-current="page"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav><a class="mapLink" href="../">Course map<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запуск и мониторинг | AI Engineer Roadmap</title>
+<meta name="description" content="Измерь задержки с учётом повторных запросов и найди причину медленного ответа. Пример мониторинга в Langfuse.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/07-serving/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/07-serving/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/07-serving/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Запуск и мониторинг | AI Engineer Roadmap">
+<meta property="og:description" content="Измерь задержки с учётом повторных запросов и найди причину медленного ответа. Пример мониторинга в Langfuse.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/ru/07-serving/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/ru/01-foundations/">ML <span>Engineer</span></a><a href="../../ru/07-serving/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Карта</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/07_serving.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../en/07-serving/" hreflang="en">EN</a><button id="all" aria-label="Все главы">Главы<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>Все главы</summary><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/" aria-current="page"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../../">Глава 7 из 9<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="Все главы"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Поиск и первый API" aria-label="1. Поиск и первый API" style="left:4.113924050632911%;top:50%" href="../../ru/01-service/"></a><a title="2. Языковые модели" aria-label="2. Языковые модели" style="left:16.772151898734176%;top:50%" href="../../ru/02-llm/"></a><a title="3. Оценка качества" aria-label="3. Оценка качества" style="left:29.430379746835442%;top:50%" href="../../ru/03-evals/"></a><a title="4. Поиск и RAG" aria-label="4. Поиск и RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../ru/04-retrieval/"></a><a title="5. Инструменты и агенты" aria-label="5. Инструменты и агенты" style="left:43.67088607594937%;top:76.78571428571429%" href="../../ru/05-tools/"></a><a title="6. Доступ и безопасность" aria-label="6. Доступ и безопасность" style="left:57.91139240506329%;top:50%" href="../../ru/06-safety/"></a><a title="7. Запуск и мониторинг" aria-label="7. Запуск и мониторинг" style="left:70.56962025316456%;top:50%" href="../../ru/07-serving/" aria-current="page"></a><a title="8. Выбор модели" aria-label="8. Выбор модели" style="left:83.22784810126582%;top:50%" href="../../ru/08-optimization/"></a><a title="9. Портфолио" aria-label="9. Портфолио" style="left:95.88607594936708%;top:50%" href="../../ru/09-portfolio/"></a></nav></div><h1>Запуск и мониторинг</h1><a class="jump" href="#практика"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Найти задержку в работе сервиса</a></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>Вчера помощник отвечал за секунду, сегодня за пять. Куда делись четыре секунды? Собери по одному ID запроса время в очереди, на поиск, вызов инструмента и генерацию.</p>
+<h2 id="практика">Практика</h2>
+<p>Ниже учебные замеры двух запросов. Все этапы выполнялись последовательно, время указано в миллисекундах.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Этап</th>
+<th style="text-align: right;">Раньше</th>
+<th style="text-align: right;">Сейчас</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Очередь</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>Поиск</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr>
+<td>Чтение заказа</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">4150</td>
+</tr>
+<tr>
+<td>Ответ модели</td>
+<td style="text-align: right;">700</td>
+<td style="text-align: right;">700</td>
+</tr>
+</tbody>
+</table></div>
+<p>Найди этап, на котором потеряны четыре секунды. Сколько времени займёт второй запрос, если ускорить только модель вдвое?</p>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>Вычти старое время из нового отдельно для каждого этапа. Во второй части задачи измени только одну строку и заново сложи времена.</p>
+</details>
+
+<details>
+<summary><strong>Сверить расчёт</strong></summary>
+
+
+<p>Все четыре секунды добавились в <code>get_order</code>. Даже с ускоренной моделью ответ займёт <code>50 + 100 + 4150 + 350 = 4650</code> мс.</p>
+<p>Сначала я бы замерил, сколько времени уходит на ожидание соединения с базой и сколько на сам запрос.</p>
+</details>
+
+<details>
+<summary><strong>Посчитать p95 на ответах Qwen3</strong></summary>
+
+
+<p>В <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/qwen3-1.7b.json" target="_blank" rel="noopener">исходном запуске Qwen3</a> несколько запросов заняли меньше миллисекунды. Почему так быстро? Посчитай p95 по всем вопросам, а потом только по тем, где вызывали модель. Какую цифру показать коллеге, который разбирает жалобу на долгое ожидание?</p>
+<p>Создай <code>latency.py</code> рядом с папкой <code>lab</code> в <a href="../../ru/01-service/#практика">проекте из первой главы</a>. Для непустого списка верни тройку <code>(число запросов, ID вопроса на границе p95, время в мс)</code>. В этом отчёте p95 берём по ближайшему рангу. Для 100 запросов это 95-е время по возрастанию. Дробную позицию округли вверх.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>import json
+from math import ceil
+from pathlib import Path
+
+def slow_case(rows):
+    return None
+
+rows = json.loads(Path(&quot;lab/qwen3-1.7b.json&quot;).read_text(encoding=&quot;utf-8&quot;))[&quot;results&quot;]
+calls = [row for row in rows if row[&quot;retrieved&quot;] is not None]
+print(slow_case(rows))
+print(slow_case(calls))</code></pre></div>
+<p>Запусти <code>python latency.py</code>. Ollama не нужна. Для самопроверки передай функции 20 строк со временем от 1 до 20 мс. Должно получиться 19 мс.</p>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>Сортируй целые строки, чтобы не потерять ID. Счёт позиций в отчёте начинается с единицы, а в Python с нуля.</p>
+</details>
+
+<details>
+<summary><strong>Сверить код и найти медленный вопрос</strong></summary>
+
+
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>def slow_case(rows):
+    ordered = sorted(rows, key=lambda row: row[&quot;ms&quot;])
+    rank = ceil(0.95 * len(ordered))
+    row = ordered[rank - 1]
+    return len(ordered), row[&quot;id&quot;], row[&quot;ms&quot;]</code></pre></div>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Какие запросы</th>
+<th style="text-align: right;">Ранг</th>
+<th>Вопрос</th>
+<th style="text-align: right;">p95, мс</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Все 24</td>
+<td style="text-align: right;">23</td>
+<td>q04</td>
+<td style="text-align: right;">3977,42</td>
+</tr>
+<tr>
+<td>19 с вызовом модели</td>
+<td style="text-align: right;">19</td>
+<td>q18</td>
+<td style="text-align: right;">5313,37</td>
+</tr>
+</tbody>
+</table></div>
+<p>На пяти вопросах поиск не выбрал статью. Помощник сразу передал их оператору. На оставшихся 19 вопросах p95 совпал с максимумом. Одна медленная реплика про постамат меняет весь результат.</p>
+<p><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/evaluate_ollama.py" target="_blank" rel="noopener">Скрипт</a> замерял время <code>ask()</code> после прогрева. Первая строка ближе к тому, что чувствует клиент, но не учитывает сеть и очередь сервиса. Вторая включает поиск и обработку ответа. Для сравнения самой генерации её время нужно записать отдельно.</p>
+<p>Сверь вторую строку с отчётом. В терминале запусти <code>python lab/evaluate_ollama.py --replay lab/qwen3-1.7b.json</code> и найди <code>Warm calls</code>.</p>
+</details>
+
+</details>
+
+<h2 id="сколько-ждал-клиент-с-учётом-повторов">Сколько ждал клиент с учётом повторов</h2>
+<p>На первой попытке сервис ждал 50 мс, на второй ещё 80. В журнале первая строка почему-то встречается дважды. Какое время попало бы в отчёт, если считать каждую строку отдельным клиентом?</p>
+<p><strong><a href="https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb#scrollTo=request_p95-task" target="_blank" rel="noopener">Решить в Colab</a></strong> / <a href="https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm" target="_blank" rel="noopener">molab</a> / задание 5 <code>request_p95</code></p>
+<details>
+<summary><strong>Написать <code>request_p95</code> и пройти тесты</strong></summary>
+
+
+<p>Допиши <code>request_p95(attempts)</code>. На входе список или генератор троек <code>(ID обращения, номер попытки, мс)</code> в произвольном порядке. Попытки последовательные, ожидание между ними уже включено во время следующей попытки.</p>
+<p>Одинаковые записи учитывай один раз. Если у одной попытки два разных времени, нумерация не идёт подряд с 1 или журнал пуст, вызови <code>ValueError</code>. Сложи время по каждому обращению и верни p95 по ближайшему рангу. Для <code>n</code> обращений это позиция <code>ceil(0.95 * n)</code> при счёте с единицы.</p>
+<p>Для <a href="../../ru/notebooks/#задания-с-тестами">локального запуска</a> пиши код в <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/practice.py" target="_blank" rel="noopener">lab/practice.py</a>. Проверка из корня проекта</p>
+<div class="codebox"><div class="codehead">Терминал<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="bash"><code>python lab/check_practice.py Latency</code></pre></div>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>Сгруппируй данные сначала по ID обращения, затем по номеру попытки. Двадцать обращений и двадцать одна строка в журнале могут запросто дать разные позиции p95.</p>
+</details>
+
+<details>
+<summary><strong>Сверить код и разобрать результат</strong></summary>
+
+
+<p><img loading="lazy" decoding="async" src="../../media/retries.svg" alt="Время первой попытки 50 мс записано дважды. Вторую попытку в 80 мс прибавляем один раз. В p95 идёт одно значение 130 мс." /></p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>def request_p95(attempts):
+    requests = {}
+    for key, number, ms in attempts:
+        parts = requests.setdefault(key, {})
+        if number in parts and parts[number] != ms:
+            raise ValueError((key, number))
+        parts[number] = ms
+
+    if not requests:
+        raise ValueError(&quot;No requests&quot;)
+
+    times = []
+    for key, parts in requests.items():
+        if min(parts) != 1 or max(parts) != len(parts):
+            raise ValueError(key)
+        times.append(sum(parts.values()))
+    times.sort()
+    return times[ceil(0.95 * len(times)) - 1]</code></pre></div>
+<p>Клиент ждал 130 мс. Добавь к тесту медленную попытку для одного из двадцати обращений. Почему максимум мог вырасти на секунду, а p95 всего на миллисекунду?</p>
+</details>
+
+</details>
+
+<details>
+<summary><strong>Для своего проекта</strong> / Снять замеры с работающего API</summary>
+
+
+<p>Запусти <a href="../../ru/01-service/#как-превратить-поиск-в-api">первую версию API</a> локально. Замерь время до и после вызова <code>retrieve</code> через <code>time.perf_counter()</code>. Если сервис уже упакован в Docker, повтори замер в контейнере. Сначала отправь несколько вопросов подряд, потом те же вопросы параллельно. Ограничь число одновременных вызовов модели и задай таймаут. Повторные запросы сначала проверь на операции чтения. Перед повторной записью заявки проверь <a href="../../ru/06-safety/#практика">ключ идемпотентности</a>.</p>
+<p>Запиши медиану (p50) и p95 полной задержки. Для потоковой генерации добавь время до первого токена (TTFT). Время до первой надписи «Ищем заказ» измеряй отдельно, если хочешь понять, что видит клиент.</p>
+<p>Раздели запросы на те, где вызывалась модель, и те, где хватило поиска. Если после обновления стало больше быстрых отказов, общая медиана может улучшиться даже при замедлившейся генерации.</p>
+<p>Для проверки добавь на стенде задержку в чтение заказа. Найди её в трассировке, затем откати версию. Сохрани вместе версии кода, промпта, модели и индекса, чтобы восстановить тот же результат.</p>
+</details>
+
+<h2 id="поток-ответов-и-langfuse">Поток ответов и Langfuse</h2>
+<p>Если запрос занимает несколько секунд, сервер может отправлять промежуточные события прямо в браузер. Такой поток событий называют SSE. В этом варианте API создание задачи и чтение потока разделены. <code>POST /ask</code> создаёт запрос и возвращает его ID. Клиент подписывается на <code>GET /requests/{id}/events</code>. Проверь владельца запроса при подключении и повторной подписке.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Событие в потоке SSE</th>
+<th>Что получает клиент</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>status</code></td>
+<td>Этап обработки, например "Поиск по справочнику"</td>
+</tr>
+<tr>
+<td><code>delta</code></td>
+<td>Фрагмент допустимого для показа текста</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>Проверенный результат с источниками</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Код сбоя и идентификатор для поддержки</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для задач со строгой валидацией показывай только ход работы до проверки всего ответа. Отключи сеть перед <code>done</code>. Проверь восстановление по идентификатору события без повторного создания заявки.</p>
+<p>В Langfuse свяжи поиск, вызовы инструментов и генерацию одной трассировкой. Сохрани обезличенные неудачные случаи в набор для оценки. Сравни две версии промпта на нём, затем проверь улучшение на новых запросах.</p>
+<p><a href="https://fastapi.tiangolo.com/tutorial/server-sent-events/" target="_blank" rel="noopener">SSE в FastAPI</a> / <a href="https://langfuse.com/docs/observability/overview" target="_blank" rel="noopener">Трассировка</a> / <a href="https://langfuse.com/docs/evaluation/overview" target="_blank" rel="noopener">Оценка</a></p>
+<details>
+<summary><strong>Почитать по теме</strong></summary>
+
+
+<ul>
+<li><a href="https://opentelemetry.io/docs/concepts/signals/traces/" target="_blank" rel="noopener">OpenTelemetry traces</a></li>
+<li><a href="https://docs.docker.com/learn/" target="_blank" rel="noopener">Docker Learn</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>На ревью</strong> / Почему сумма p95 не равна p95 запроса?</summary>
+
+
+<p>Собери 100 трасс. Обычно поиск занимает 100 мс, генерация ещё 100 мс. В первых десяти трассах замедли поиск до 900 мс, в следующих десяти генерацию до 900 мс. Этапы идут последовательно.</p>
+<p>Посчитай p95 каждого этапа и всего запроса. Перенеси оба замедления в первые десять трасс. Какие показатели изменятся? Проверь расчёт функцией <code>request_p95</code>, передав этапы как две части одного запроса.</p>
+<details>
+<summary><strong>Сверить расчёт</strong></summary>
+
+
+<p>В обоих опытах p95 каждого этапа равен 900 мс. В первом 80 запросов заняли 200 мс, остальные 20 по 1000 мс. Время на 95-м месте равно 1000 мс. Во втором опыте 90 запросов заняли 200 мс, а последние десять по 1800 мс. По отдельным графикам этапов разницы не видно.</p>
+</details>
+
+</details>
+
+</div>
+<div class="navEnd"><a class="prevLink" href="../../ru/06-safety/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-back"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Назад</a><a class="nextLink" href="../../ru/08-optimization/">Глава 8. Выбор модели и дообучение<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/07_serving.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Открыть на GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>В этой главе</h3><a href="#практика"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Практика</a>
+<a href="#сколько-ждал-клиент-с-учётом-повторов"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Сколько ждал клиент с учётом повторов</a>
+<a href="#поток-ответов-и-langfuse"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Поток ответов и Langfuse</a></section></div>
+</main>
+<dialog aria-label="Все главы"><div class="popHeading">Все главы<button class="reset" aria-label="Закрыть"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/" aria-current="page"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav><a class="mapLink" href="../../">Карта курса<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

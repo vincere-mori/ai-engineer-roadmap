@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrieval and RAG | AI Engineer Roadmap</title>
+<meta name="description" content="Find a return policy and its exception, check the context passed to a RAG system and try retrieval with pgvector.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/04-retrieval/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/04-retrieval/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/04-retrieval/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Retrieval and RAG | AI Engineer Roadmap">
+<meta property="og:description" content="Find a return policy and its exception, check the context passed to a RAG system and try retrieval with pgvector.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/en/04-retrieval/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/en/01-foundations/">ML <span>Engineer</span></a><a href="../../en/04-retrieval/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Map</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/04_retrieval.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../ru/04-retrieval/" hreflang="ru">RU</a><button id="all" aria-label="All chapters">Chapters<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>All chapters</summary><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/" aria-current="page"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../">Chapter 4 of 9<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="All chapters"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Search and APIs" aria-label="1. Search and APIs" style="left:4.113924050632911%;top:50%" href="../../en/01-service/"></a><a title="2. Language models" aria-label="2. Language models" style="left:16.772151898734176%;top:50%" href="../../en/02-llm/"></a><a title="3. Evaluation" aria-label="3. Evaluation" style="left:29.430379746835442%;top:50%" href="../../en/03-evals/"></a><a title="4. Search and RAG" aria-label="4. Search and RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../en/04-retrieval/" aria-current="page"></a><a title="5. Tools and agents" aria-label="5. Tools and agents" style="left:43.67088607594937%;top:76.78571428571429%" href="../../en/05-tools/"></a><a title="6. Access and safety" aria-label="6. Access and safety" style="left:57.91139240506329%;top:50%" href="../../en/06-safety/"></a><a title="7. Deployment" aria-label="7. Deployment" style="left:70.56962025316456%;top:50%" href="../../en/07-serving/"></a><a title="8. Choosing a model" aria-label="8. Choosing a model" style="left:83.22784810126582%;top:50%" href="../../en/08-optimization/"></a><a title="9. Portfolio" aria-label="9. Portfolio" style="left:95.88607594936708%;top:50%" href="../../en/09-portfolio/"></a></nav></div><h1>Retrieval and RAG</h1><a class="jump" href="#the-missing-paragraph"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Find the exception to a return policy</a></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>A long handbook rarely fits into a single useful answer. Retrieval-augmented generation (RAG) looks up passages and sends them to a language model along with the question. The choice of passages matters most when the rule has exceptions.</p>
+<h2 id="the-missing-paragraph">The missing paragraph</h2>
+<p>A customer asks, “I opened the box my headphones came in. Can I take them back to a pickup point?” The fictional handbook has three entries.</p>
+<ol type="1">
+<li>Customers may return purchases to any pickup point within 14 days.</li>
+<li>For headphones in opened packaging, arrange a return through a support agent in chat.</li>
+<li>The app lists opening hours for each location.</li>
+</ol>
+<p>Search returned only the first entry. Which passage would you add? Write a one-sentence reply before reading the answer.</p>
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>Imagine the customer never opened the box. Which passage explains why that detail might change your reply?</p>
+</details>
+
+<details>
+<summary><strong>Compare your reply</strong></summary>
+
+
+<p>“Since you've opened the box, please contact support in chat to arrange the return.” The second passage supplies the exception. The general rule alone gives the assistant no reason to suspect one exists.</p>
+</details>
+
+<h2 id="will-the-exception-fit">Will the exception fit?</h2>
+<p>You have 80 tokens left. The return policy costs 60, the headphones exception another 30. A standalone passage farther down the list costs 20. What reaches the model?</p>
+<p><strong><a href="https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.en.ipynb#scrollTo=pack_context-task" target="_blank" rel="noopener">Solve in Colab</a></strong> / <a href="https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama_en.py/wasm" target="_blank" rel="noopener">molab</a> / exercise 4 <code>pack_context</code></p>
+<details>
+<summary><strong>Implement <code>pack_context</code> and run the tests</strong></summary>
+
+
+<p>Implement <code>pack_context(ranked, chunks, budget)</code>. Search has already ordered the IDs in <code>ranked</code>. Each entry in <code>chunks</code> maps an ID to <code>(token_count, required_next_id)</code>. A value of <code>None</code> ends the chain.</p>
+<p>Visit candidates in rank order. Take a passage only with its entire chain. If an ID is missing or the chain won't fit, skip that candidate and try the next one. Return the IDs in insertion order. Never charge twice for a shared passage. On a cycle, stop before the repeated ID and include each passage once.</p>
+<p>To <a href="../../en/notebooks/#coding-exercises">work locally</a>, edit <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/practice.py" target="_blank" rel="noopener">lab/practice.py</a> and run this from the project root.</p>
+<div class="codebox"><div class="codehead">Terminal<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="bash"><code>python lab/check_practice.py Context</code></pre></div>
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>Build a temporary list for one chain. When is it safe to spend the tokens? What if two policies rely on the same exception?</p>
+</details>
+
+<details>
+<summary><strong>Check the code and interpret the result</strong></summary>
+
+
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>def pack_context(ranked, chunks, budget):
+    result = []
+    used = set()
+    for start in ranked:
+        group = []
+        visited = set()
+        cost = 0
+        key = start
+        while key is not None and key not in used and key not in visited:
+            if key not in chunks:
+                break
+            visited.add(key)
+            group.append(key)
+            size, key = chunks[key]
+            cost += size
+        else:
+            if cost &lt;= budget:
+                result.extend(group)
+                used.update(group)
+                budget -= cost
+    return result</code></pre></div>
+<p><img loading="lazy" decoding="async" src="../../media/context.en.svg" alt="The rule and exception need 90 tokens together. With 80 available, only the 20-token passage fits." /></p>
+<p>With 80 tokens only the third passage fits. With 90 the policy and its exception fit. If that third passage only lists opening hours, should the assistant answer a return question? Test that decision separately.</p>
+</details>
+
+</details>
+
+<details>
+<summary><strong>Your project</strong> / Split a handbook without losing exceptions</summary>
+
+
+<p>Choose a page with a rule and a qualification. Split at headings. Store the heading, URL, document version and effective date with each passage. Print exactly what the model receives.</p>
+<p>If the exception went missing, try including the neighboring paragraph. Check whether the answer now mentions the opened box and how much longer the context got.</p>
+</details>
+
+<h2 id="when-embeddings-help">When embeddings help</h2>
+<p>A part number is a good candidate for exact matching. “My parcel hasn't arrived” and “delivery delays” share little wording. Embeddings represent a passage as numbers so you can compare texts with similar meanings.</p>
+<ol type="1">
+<li>Collect both kinds of question and mark the right passages. Start with BM25, a word-based ranking method. Count how often the right passage appears in the first five results.</li>
+<li>Repeat with embeddings. Keep a few queries where each method wins.</li>
+<li>If the methods complement each other, combine their ranked lists with reciprocal rank fusion. Try a reranker that reads each query and candidate together.</li>
+</ol>
+<p>Check the final answers too. Getting the exception into the top five doesn't mean the model used it.</p>
+<details id="pgvector">
+<summary><strong>Try exact and approximate searches with PostgreSQL and pgvector</strong></summary>
+
+
+<p>Assume a <code>chunks</code> table with an <code>embedding</code> column of type <code>vector(d)</code>, where <code>d</code> matches the embedding dimension. Run the exact query before creating an approximate index. Bind <code>$1</code> to the question vector and <code>$2</code> to the organization ID from the verified session.</p>
+<div class="codebox"><div class="codehead">SQL<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="sql"><code>SELECT chunk_id, body, embedding &lt;=&gt; $1 AS distance
+FROM chunks
+WHERE tenant_id = $2 AND is_current
+ORDER BY embedding &lt;=&gt; $1
+LIMIT 5;</code></pre></div>
+<p>Lower cosine distance means a closer match. Add the index below and repeat on the same questions.</p>
+<div class="codebox"><div class="codehead">SQL<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="sql"><code>CREATE INDEX chunks_cosine_idx ON chunks
+USING hnsw (embedding vector_cosine_ops);</code></pre></div>
+<p>Inspect <code>EXPLAIN ANALYZE</code> to see which plan ran. Compare p95 latency, overlap with the exact top five and the share of questions with the right document. Check whether filtering leaves fewer than five results. Choose any distance cutoff on validation data.</p>
+<p>For a follow-up such as “How long does it last?”, try rewriting the query with the previous turn about the locker code. Save both versions so you can catch changes in meaning.</p>
+</details>
+
+<details>
+<summary><strong>Further reading</strong></summary>
+
+
+<ul>
+<li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector and HNSW</a></li>
+<li><a href="https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter" target="_blank" rel="noopener">Text splitters</a></li>
+<li><a href="https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html" target="_blank" rel="noopener">Retrieve and re-rank</a></li>
+<li><a href="https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion" target="_blank" rel="noopener">Reciprocal rank fusion</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>Code review</strong> / The policy was retrieved. The exception wasn't.</summary>
+
+
+<p>A complete answer needs passages A and B. Search returns A, C and D. You have a hit and recall of 1/2, yet the answer is incomplete.</p>
+<p>Measure the share of queries whose top three results contain <strong>all</strong> required passages. Compare BM25 with vector search on the same queries. Save the ranks of A and B, retrieval time and context length. Would you fetch more passages or store the exception with its rule?</p>
+</details>
+
+</div>
+<div class="navEnd"><a class="prevLink" href="../../en/03-evals/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-back"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Back</a><a class="nextLink" href="../../en/05-tools/">Chapter 5. Tools and agents<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/04_retrieval.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Read on GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>In this chapter</h3><a href="#the-missing-paragraph"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>The missing paragraph</a>
+<a href="#will-the-exception-fit"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Will the exception fit?</a>
+<a href="#when-embeddings-help"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>When embeddings help</a></section></div>
+</main>
+<dialog aria-label="All chapters"><div class="popHeading">All chapters<button class="reset" aria-label="Close"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/" aria-current="page"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav><a class="mapLink" href="../">Course map<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

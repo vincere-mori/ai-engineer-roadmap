@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-c="ai" data-layout="press" data-first="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search and a first API | AI Engineer Roadmap</title>
+<meta name="description" content="Fix a search for locker PIN, compare matching thresholds and build a first FastAPI endpoint.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/01-service/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/01-service/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/01-service/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Search and a first API | AI Engineer Roadmap">
+<meta property="og:description" content="Fix a search for locker PIN, compare matching thresholds and build a first FastAPI endpoint.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/en/01-service/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+<script src="../../exercise.js" defer></script>
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/en/01-foundations/">ML <span>Engineer</span></a><a href="../../en/01-service/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Map</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/01_service.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../ru/01-service/" hreflang="ru">RU</a><button id="all" aria-label="All chapters">Chapters<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><h1>Search and a first API</h1><p>Fix a search for locker PIN, compare matching thresholds and build a first FastAPI endpoint.</p><details><summary>All chapters</summary><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/" aria-current="page"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav></details></noscript>
+<section class="scene" id="exercise"><div class="details"><div class="words"><div class="byline"><a href="../">Chapter 1</a><i></i>Search and a first API</div><h1>Is my code <br>still valid?</h1><p>When does the locker code expire? Edit the query so that at least two different words match the text on the parcel.</p></div><div class="answer"><form class="submit"><div class="field"><input name="query" aria-label="Customer query" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><button type="submit" class="try">Search <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div></form><div class="feedback"><span role="status" class="report"></span><button type="button" class="moreQ" hidden></button></div></div></div><div class="thing"><div class="package" role="group" aria-label="Article"><canvas class="parcel" aria-hidden="true"></canvas><canvas class="waybill" aria-hidden="true"></canvas><span class="sr">the locker code expires in 48 hours</span></div></div></section><section class="board" id="python"><div class="explain"><h2>Why PIN didn’t match</h2><nav class="micro" aria-label="All chapters"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Search and APIs" aria-label="1. Search and APIs" style="left:4.113924050632911%;top:50%" href="../../en/01-service/" aria-current="page"></a><a title="2. Language models" aria-label="2. Language models" style="left:16.772151898734176%;top:50%" href="../../en/02-llm/"></a><a title="3. Evaluation" aria-label="3. Evaluation" style="left:29.430379746835442%;top:50%" href="../../en/03-evals/"></a><a title="4. Search and RAG" aria-label="4. Search and RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../en/04-retrieval/"></a><a title="5. Tools and agents" aria-label="5. Tools and agents" style="left:43.67088607594937%;top:76.78571428571429%" href="../../en/05-tools/"></a><a title="6. Access and safety" aria-label="6. Access and safety" style="left:57.91139240506329%;top:50%" href="../../en/06-safety/"></a><a title="7. Deployment" aria-label="7. Deployment" style="left:70.56962025316456%;top:50%" href="../../en/07-serving/"></a><a title="8. Choosing a model" aria-label="8. Choosing a model" style="left:83.22784810126582%;top:50%" href="../../en/08-optimization/"></a><a title="9. Portfolio" aria-label="9. Portfolio" style="left:95.88607594936708%;top:50%" href="../../en/09-portfolio/"></a></nav></div>
+<p class="problem">Search compares words exactly. It treats <code>PIN</code> and <code>code</code> as different words. Edit the first line to see which words match.</p>
+<div class="workshop"><div class="workarea"><div class="source languageCode"><div class="stmt"><span class="g">1</span>question = <span class="fieldText"><span>"</span><input name="query" aria-label="Query in the first line" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60"><span>"</span></span></div><div class="stmt"><span class="g">2</span>article = (</div><div class="stmt indent"><span class="g">3</span><span class="phrase"></span></div><div class="stmt indent"><span class="g">4</span><span class="phrase"></span></div><div class="stmt"><span class="g">5</span>)</div></div><div class="sideNote"><svg class="pencil" aria-hidden="true" viewBox="0 0 122 142" preserveAspectRatio="none"><path class="turn" d="M14 10Q12 118 109 111L85 85M109 111L84 131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"/><path class="brace" d="M6 5C48 4 9 67 53 68C14 70 47 129 5 135M61 68Q93 63 113 66L94 55M113 66L97 79" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/></svg><div class="scribble"><div class="marker"></div><span class="sr total"></span></div></div></div>
+<div class="actions"><div class="outcome" role="status"></div><button type="button" class="restart"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-reset"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 2.3 8"/></svg>Reset</button></div></div></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><h2 id="run-a-search">Finding words in common</h2><p>Write <code>matched_words(question, article)</code>. Return the set of words the two strings share, in lowercase. Words are separated by spaces. Ignore synonyms for now.</p>
+<details><summary>Original query and article</summary><div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>question = &quot;locker PIN&quot;
+article = (
+    &quot;the locker code &quot;
+    &quot;expires in 48 hours&quot;
+)</code></pre></div></details>
+<p>Use <a href="https://colab.research.google.com/" target="_blank" rel="noopener">Colab</a> or a file called <code>search_demo.py</code>. Add these lines after your function and the sample data. Predict the output, then try replacing <code>PIN</code> with <code>code</code>.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>hits = matched_words(question, article)
+print(sorted(hits))
+print(len(hits) &gt;= 2)</code></pre></div>
+<p>The delivery company's <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/desk.py" target="_blank" rel="noopener">handbook</a> has four one-sentence articles. We can read them all in a few seconds. That makes it easy to tell whether a bad answer came from the search code or from a gap in the handbook.</p>
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>What would a loop count for <code>locker locker</code>? Try splitting each string with <code>split()</code> and keeping the words in a <code>set</code>.</p>
+</details>
+
+<details>
+<summary><strong>Test your function on different questions</strong></summary>
+
+
+<p>Run this after defining your function. You should see <code>True</code> next to each query.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>sample = &quot;print your return label&quot;
+cases = {
+    &quot;RETURN label&quot;: {&quot;return&quot;, &quot;label&quot;},
+    &quot;label label&quot;: {&quot;label&quot;},
+    &quot;delivery date&quot;: set(),
+}
+
+for query, expected in cases.items():
+    found = matched_words(query, sample)
+    print(query, found == expected)</code></pre></div>
+</details>
+
+<details>
+<summary><strong>Check the output and see one solution</strong></summary>
+
+
+<p>The first query prints <code>['locker']</code> and <code>False</code>. With <code>code</code> it prints <code>['code', 'locker']</code> and <code>True</code>. Lowercasing fixes capitalization. It can’t turn <code>pin</code> into <code>code</code>.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>def matched_words(question, article):
+    words = set(question.lower().split())
+    return words &amp; set(article.lower().split())</code></pre></div>
+<p>The <code>&amp;</code> operator keeps only the words that occur in both sets.</p>
+</details>
+
+<h2 id="a-threshold-that-loses-a-good-match">A threshold that loses a good match</h2>
+<p>The full search compares all four articles. It ignores common words such as <em>the</em> and returns the highest-scoring article if there's a clear winner with enough matches. A tie means the question goes to support.</p>
+<p>Of the <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/cases.jsonl" target="_blank" rel="noopener">ten test questions</a>, six have an answer in the handbook. The other four have <code>expected</code> set to <code>null</code>.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Minimum matches</th>
+<th style="text-align: right;">Right article</th>
+<th style="text-align: right;">Correct handoff</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One word</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">1/4</td>
+<td style="text-align: right;">7/10</td>
+</tr>
+<tr>
+<td>Two words</td>
+<td style="text-align: right;">5/6</td>
+<td style="text-align: right;">4/4</td>
+<td style="text-align: right;">9/10</td>
+</tr>
+</tbody>
+</table></div>
+<p>The missed question, <code>q06</code>, asks “When does my PIN expire for the locker?” Try to retrieve the article while still handing off “How do I rent a locker?” What happens if you simply lower the threshold to one word?</p>
+<details>
+<summary><strong>Check your prediction</strong></summary>
+
+
+<p><img loading="lazy" decoding="async" src="../../media/pin.en.svg" alt="With locker in the question, PIN maps to code. The first question now has two matches. The rental question only matches locker." /></p>
+<p>Even <em>expire</em> and <em>expires</em> count as different words here. At a threshold of one, the shared word <em>locker</em> is enough to retrieve the article about the code. It says nothing about rentals.</p>
+<p>In <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/desk.py" target="_blank" rel="noopener">desk.py</a>, <code>retrieve</code> keeps the two-word threshold and treats <em>PIN</em> as <em>code</em> when the question also mentions a locker. Try a bank PIN as a counterexample.</p>
+</details>
+
+<details>
+<summary><strong>Run all ten questions from a terminal</strong></summary>
+
+
+<p>Use Git and Python 3.10 or newer. If you have the repository already, run the last two commands from its root.</p>
+<div class="codebox"><div class="codehead">Terminal<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="bash"><code>git clone https://github.com/vincere-mori/ai-engineer-roadmap.git
+cd ai-engineer-roadmap
+python lab/evaluate.py
+python -m unittest discover -s lab</code></pre></div>
+<p>The evaluation compares the thresholds without synonyms. Look for <code>correct=7/10</code> and <code>correct=9/10</code>. The tests also check the synonym rule and the bank PIN case.</p>
+</details>
+
+<h2 id="build">Build</h2>
+<p>If you can explain why the rental question went wrong, you're ready for chapter 2. For a working API, expand the project below.</p>
+<details>
+<summary><strong>Your project</strong> / Serve the search function with FastAPI</summary>
+
+
+<p>Use the clone instructions above. Create <code>service.py</code> in the project root, next to the <code>lab</code> directory. The endpoint accepts a JSON question and returns a source and an answer.</p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="python"><code>from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+from lab.desk import ARTICLES, retrieve
+
+app = FastAPI()
+
+class Question(BaseModel):
+    question: str = Field(pattern=r&quot;\S&quot;)
+
+@app.post(&quot;/ask&quot;)
+def ask(request: Question):
+    source = retrieve(request.question)
+    return {&quot;source&quot;: source, &quot;answer&quot;: ARTICLES.get(source, &quot;Please contact support.&quot;)}</code></pre></div>
+<p>Run the server from the same folder.</p>
+<div class="codebox"><div class="codehead">Terminal<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="bash"><code>python -m pip install fastapi uvicorn
+python -m uvicorn service:app</code></pre></div>
+<p>Open <code>http://127.0.0.1:8000/docs</code>. Expand <code>POST /ask</code>, click <strong>Try it out</strong>, paste this request and click <strong>Execute</strong>.</p>
+<div class="codebox"><div class="codehead">JSON<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="json"><code>{&quot;question&quot;: &quot;Where is my return label?&quot;}</code></pre></div>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Expected response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The request above</td>
+<td>200, source <code>returns</code> and the article text</td>
+</tr>
+<tr>
+<td>“Do you accept cash?”</td>
+<td>200, <code>source: null</code> and a handoff</td>
+</tr>
+<tr>
+<td>A missing question or only spaces</td>
+<td>422, input validation error</td>
+</tr>
+<tr>
+<td>Article storage unavailable</td>
+<td>503 with a request ID once you add storage</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three cases work with this example. The pattern <code>\S</code> requires a non-whitespace character. Stop the server with Ctrl+C.</p>
+<p>For the fourth case, move article text into SQLite and simulate an unavailable database. If the app treats a read failure like a missing article, a database outage will look like a sudden rush of unfamiliar questions.</p>
+<p><a href="https://fastapi.tiangolo.com/tutorial/first-steps/" target="_blank" rel="noopener">Your first FastAPI endpoint</a> / <a href="https://fastapi.tiangolo.com/tutorial/testing/" target="_blank" rel="noopener">Testing</a></p>
+</details>
+
+<details>
+<summary><strong>Further reading</strong></summary>
+
+
+<ul>
+<li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python tutorial</a></li>
+<li><a href="https://docs.python.org/3/library/asyncio-task.html" target="_blank" rel="noopener">asyncio tasks</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>Code review</strong> / Can you change search without breaking API clients?</summary>
+
+
+<p>A client sends <code>{"question": "locker PIN"}</code>. Agree on three separate responses. For example, return 422 for blank input, 200 with an empty result for a valid query without matches and 503 when the store is unavailable.</p>
+<p>Cover all three with TestClient. In a fourth test, pad the query with spaces. Count model calls and verify that a search with no results makes none.</p>
+</details></div>
+<div class="navEnd"><a class="nextLink" href="../../en/02-llm/">Chapter 2. Working with a language model<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/01_service.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Read on GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div></div>
+</main>
+<dialog aria-label="All chapters"><div class="popHeading">All chapters<button class="reset" aria-label="Close"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/" aria-current="page"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav><a class="mapLink" href="../">Course map<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

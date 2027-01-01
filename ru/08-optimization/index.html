@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Выбор модели и дообучение | AI Engineer Roadmap</title>
+<meta name="description" content="Сравни модели по стоимости, качеству и задержке. Реши, стоит ли пробовать дообучение с LoRA.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/08-optimization/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/08-optimization/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/08-optimization/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Выбор модели и дообучение | AI Engineer Roadmap">
+<meta property="og:description" content="Сравни модели по стоимости, качеству и задержке. Реши, стоит ли пробовать дообучение с LoRA.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/ru/08-optimization/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/ru/01-foundations/">ML <span>Engineer</span></a><a href="../../ru/08-optimization/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Карта</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/08_optimization.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../en/08-optimization/" hreflang="en">EN</a><button id="all" aria-label="Все главы">Главы<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>Все главы</summary><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/" aria-current="page"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../../">Глава 8 из 9<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="Все главы"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="7" fill="var(--inkB)" stroke="var(--inkB)" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Поиск и первый API" aria-label="1. Поиск и первый API" style="left:4.113924050632911%;top:50%" href="../../ru/01-service/"></a><a title="2. Языковые модели" aria-label="2. Языковые модели" style="left:16.772151898734176%;top:50%" href="../../ru/02-llm/"></a><a title="3. Оценка качества" aria-label="3. Оценка качества" style="left:29.430379746835442%;top:50%" href="../../ru/03-evals/"></a><a title="4. Поиск и RAG" aria-label="4. Поиск и RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../ru/04-retrieval/"></a><a title="5. Инструменты и агенты" aria-label="5. Инструменты и агенты" style="left:43.67088607594937%;top:76.78571428571429%" href="../../ru/05-tools/"></a><a title="6. Доступ и безопасность" aria-label="6. Доступ и безопасность" style="left:57.91139240506329%;top:50%" href="../../ru/06-safety/"></a><a title="7. Запуск и мониторинг" aria-label="7. Запуск и мониторинг" style="left:70.56962025316456%;top:50%" href="../../ru/07-serving/"></a><a title="8. Выбор модели" aria-label="8. Выбор модели" style="left:83.22784810126582%;top:50%" href="../../ru/08-optimization/" aria-current="page"></a><a title="9. Портфолио" aria-label="9. Портфолио" style="left:95.88607594936708%;top:50%" href="../../ru/09-portfolio/"></a></nav></div><h1>Выбор модели и дообучение</h1><a class="jump" href="#практика"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Сравнить стоимость решённого обращения</a></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>Один клиент получил ответ сразу. Второй переспросил три раза и всё равно ушёл к оператору. За все эти запросы мы заплатили, а самостоятельно закрыли только одно обращение.</p>
+<h2 id="практика">Практика</h2>
+<p>Каждой модели досталось по 1000 обращений. В этом примере на каждое обращение пришёлся ровно один запрос. Расходы условные.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Модель</th>
+<th style="text-align: right;">Расходы</th>
+<th style="text-align: right;">Решено без оператора</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>А</td>
+<td style="text-align: right;">600 руб.</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td>Б</td>
+<td style="text-align: right;">900 руб.</td>
+<td style="text-align: right;">750</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сколько стоит один запрос к каждой модели? Как изменится выбор, если посчитать стоимость решённого обращения?</p>
+<p>Теперь у Б 200 клиентов переспросили по одному разу. Каждый дополнительный запрос стоит 0,90 рубля. Число решённых обращений не изменилось. Сколько теперь стоит одно решение у Б?</p>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>Клиент задал вопрос, а в итоге позвонил оператору. Куда прибавишь единицу, к числу запросов или к числу решённых обращений?</p>
+</details>
+
+<details>
+<summary><strong>Проверить расчёт</strong></summary>
+
+
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Цена в рублях</th>
+<th style="text-align: right;">А</th>
+<th style="text-align: right;">Б</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Запрос</td>
+<td style="text-align: right;"><strong>0,60</strong></td>
+<td style="text-align: right;">0,90</td>
+</tr>
+<tr>
+<td>Решённое обращение</td>
+<td style="text-align: right;">2,00</td>
+<td style="text-align: right;"><strong>1,20</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>За один запрос к Б платим больше. Зато она сама закрыла 750 обращений. Делим 900 рублей на 750 и получаем 1,20 рубля за решение. У А выходит 600 / 300 = 2 рубля.</p>
+<p>Если клиент переспросил и в итоге помог оператор, в расходы идут обе попытки. Самостоятельного решения тут нет.</p>
+<p>За повторы заплатим ещё <code>200 * 0,90 = 180</code> рублей. У Б одно решение теперь стоит <code>1080 / 750 = 1,44</code> рубля.</p>
+</details>
+
+<h2 id="можно-ли-начать-пробный-запуск">Можно ли начать пробный запуск?</h2>
+<p>На встрече с поддержкой вы договорились о двух условиях. По каждой теме потери должны хотя бы не вырасти, а в сумме должны снизиться. У команды сервиса есть ещё лимит на p95. Пройдёт ли новая версия с лимитом 2500 мс? А с 2400?</p>
+<p><strong><a href="https://colab.research.google.com/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/ollama.ipynb#scrollTo=release-task" target="_blank" rel="noopener">Решить в Colab</a></strong> / <a href="https://molab.marimo.io/github/vincere-mori/ai-engineer-roadmap/blob/main/lab/explore_ollama.py/wasm" target="_blank" rel="noopener">molab</a> / задание 6 <code>release</code></p>
+<details>
+<summary><strong>Написать <code>release</code> и пройти тесты</strong></summary>
+
+
+<p>Реализуй <code>release(before, after, limit_ms)</code> на <a href="../../ru/review/">96 сохранённых вопросах</a>. Оба прогона доступны через <code>old, new = load_runs()</code>. Для локального запуска импортируй <code>load_runs</code> из <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/review.py" target="_blank" rel="noopener">review.py</a>. Сравнивай потери в баллах.</p>
+<ol type="1">
+<li>Вызови <code>review(before, after)</code>. Эта функция проверяет совпадение вопросов и разметки по ID, возвращает счётчики переходов и список новых ошибок. Неполные или противоречивые пары должны дать <code>ValueError</code>.</li>
+<li>Считай потери через <code>outcome(row)</code>. За <code>correct</code> начисли 0 баллов, за <code>miss</code> один, за <code>wrong</code> три. Группируй по <code>expected</code>, включая <code>None</code> как отдельную группу.</li>
+<li>Вычисли <a href="../../ru/07-serving/#сколько-ждал-клиент-с-учётом-повторов">p95 новой версии</a>. Каждая строка уже содержит полное время <code>ms</code>, считай её одной попыткой. Лимит включительный.</li>
+</ol>
+<p>Верни <code>(потери до, потери после, p95, список ID новых ошибок, разрешить пилот)</code>. ID отсортируй по возрастанию. Последнее поле должно быть <code>True</code>, только если выполнены все условия.</p>
+<p>Для <a href="../../ru/notebooks/#задания-с-тестами">локального запуска</a> пиши код в <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/practice.py" target="_blank" rel="noopener">lab/practice.py</a>. Проверка из корня проекта</p>
+<div class="codebox"><div class="codehead">Терминал<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="bash"><code>python lab/check_practice.py Release</code></pre></div>
+<details>
+<summary><strong>Подсказка</strong></summary>
+
+
+<p>Проверь случай, в котором помощник исправил десять ошибок с адресами, но хуже отвечает про постаматы. Что покажут общая сумма и разбивка по темам?</p>
+</details>
+
+<details>
+<summary><strong>Сверить код и разобрать результат</strong></summary>
+
+
+<p><img loading="lazy" decoding="async" src="../../media/limit.svg" alt="Задержка p95 остаётся равной 2487,56 мс. Она укладывается в лимит 2500 мс и превышает лимит 2400 мс." /></p>
+<div class="codebox"><div class="codehead">Python<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Копировать</button></div><pre class="python"><code>def release(before, after, limit_ms):
+    _, regressions = review(before, after)
+    costs = {&quot;correct&quot;: 0, &quot;miss&quot;: 1, &quot;wrong&quot;: 3}
+
+    def losses(rows):
+        totals = {}
+        for row in rows:
+            topic = row[&quot;expected&quot;]
+            totals[topic] = totals.get(topic, 0) + costs[outcome(row)]
+        return totals
+
+    old, new = losses(before), losses(after)
+    previous, current = sum(old.values()), sum(new.values())
+    p95 = request_p95((row[&quot;id&quot;], 1, row[&quot;ms&quot;]) for row in after)
+    ok = (
+        current &lt; previous
+        and p95 &lt;= limit_ms
+        and all(new[topic] &lt;= cost for topic, cost in old.items())
+    )
+    return previous, current, p95, sorted(regressions), ok</code></pre></div>
+<p>На этих записях потери снизились с 19 до 3, p95 составил 2487,56 мс. Первый лимит пройден, второй нет. Покажи поддержке <code>c02</code>, <code>c08</code> и <code>u04</code>. Почему новые ошибки не заблокировали пилот? <a href="../../ru/review/#открой-три-разговора">Перечитай ответ на u04</a>, прежде чем доверять метрике. На этих же данных помощника настраивали.</p>
+</details>
+
+</details>
+
+<details>
+<summary><strong>Для своего проекта</strong> / Сравнить две инструкции</summary>
+
+
+<p>Возьми <a href="../../ru/03-evals/">отложенные вопросы</a> и сравни короткую инструкцию с вариантом, где есть примеры спорных случаев. Для примеров используй другую часть данных. Зафиксируй версию модели и справочника. Запиши долю решённых вопросов, p95 задержки и расходы на все попытки.</p>
+<p>Для API посчитай входные и выходные токены по тарифам на дату эксперимента. Если платишь за аренду машины, учти и время простоя. При локальном запуске на своём компьютере можно ограничиться временем и пиковой памятью. Так проще повторить замер.</p>
+</details>
+
+<h2 id="что-попробовать-после-замера">Что попробовать после замера</h2>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Что увидел в ошибках</th>
+<th>Что попробовать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Помощник цитирует старые условия доставки</td>
+<td>Проверить версии документов в индексе</td>
+</tr>
+<tr>
+<td>Модель смешивает две темы даже с хорошими примерами</td>
+<td>Уточнить границу между классами в разметке, сравнить F1 по каждому классу</td>
+</tr>
+<tr>
+<td>Модель не помещается в память</td>
+<td>Уменьшить контекст или попробовать квантование, повторить замер качества</td>
+</tr>
+<tr>
+<td>В сообщении фотография квитанции</td>
+<td>Сравнить OCR и мультимодальную модель по точности чтения номера и суммы</td>
+</tr>
+</tbody>
+</table></div>
+<details id="lora">
+<summary><strong>Когда попробовать LoRA</strong></summary>
+
+
+<p>Если разметка уже устоялась и у тебя накопилось много похожих ошибок, обучи небольшой адаптер при замороженных весах основной модели. Сохрани параметры обучения и сравни с лучшим вариантом инструкции на одной выборке. Проверь также простые обращения, с которыми исходная модель справлялась.</p>
+</details>
+
+<details>
+<summary><strong>Почитать по теме</strong></summary>
+
+
+<ul>
+<li><a href="https://huggingface.co/docs/peft/en/package_reference/lora" target="_blank" rel="noopener">PEFT LoRA</a></li>
+<li><a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener">vLLM</a></li>
+<li><a href="https://huggingface.co/docs/transformers/en/chat_templating_multimodal" target="_blank" rel="noopener">Multimodal chat templates</a></li>
+</ul>
+</details>
+
+<details>
+<summary><strong>На ревью</strong> / Что будет с бюджетом при повторных запросах?</summary>
+
+
+<p>Пришло 100 обращений. Версия А закрыла 80, потратила 100 первых вызовов и 20 повторов по 2 рубля за каждый вызов. Версия Б закрыла 90 за 100 вызовов по 2,90 рубля без повторов. Остальное забрали операторы.</p>
+<p>Какая версия дешевле в расчёте на одно автоматическое решение? Теперь учти расходы на операторов. При какой цене разговора общие затраты сравняются? Что выберешь при цене 6 рублей?</p>
+<details>
+<summary><strong>Сверить расчёт</strong></summary>
+
+
+<p>У А вышло <code>120 * 2 / 80 = 3</code> рубля за решение. У Б примерно 3,22 рубля. Обозначим цену разговора через <code>x</code>. Сравниваем <code>240 + 20 * x</code> и <code>290 + 10 * x</code>. При 5 рублях обе версии стоят 340 рублей. При 6 рублях Б дешевле, 350 рублей против 360. Проверь, что в журнале повторы увеличивают расходы, а число закрытых обращений считаешь по уникальным ID.</p>
+</details>
+
+</details>
+
+</div>
+<div class="navEnd"><a class="prevLink" href="../../ru/07-serving/"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-back"><path d="M21 12H4m7-7-7 7 7 7"/></svg>Назад</a><a class="nextLink" href="../../ru/09-portfolio/">Глава 9. Портфолио и собеседование<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-next"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/08_optimization.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Открыть на GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>В этой главе</h3><a href="#практика"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Практика</a>
+<a href="#можно-ли-начать-пробный-запуск"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Можно ли начать пробный запуск?</a>
+<a href="#что-попробовать-после-замера"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Что попробовать после замера</a></section></div>
+</main>
+<dialog aria-label="Все главы"><div class="popHeading">Все главы<button class="reset" aria-label="Закрыть"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Главы</div><nav aria-label="Все главы"><a class="row" href="../../ru/01-service/"><b>01</b>Поиск и первый API</a><a class="row" href="../../ru/02-llm/"><b>02</b>Языковые модели</a><a class="row" href="../../ru/03-evals/"><b>03</b>Оценка качества</a><a class="row" href="../../ru/04-retrieval/"><b>04</b>Поиск и RAG</a><a class="row" href="../../ru/05-tools/"><b>05</b>Инструменты и агенты</a><a class="row" href="../../ru/06-safety/"><b>06</b>Доступ и безопасность</a><a class="row" href="../../ru/07-serving/"><b>07</b>Запуск и мониторинг</a><a class="row" href="../../ru/08-optimization/" aria-current="page"><b>08</b>Выбор модели</a><a class="row" href="../../ru/09-portfolio/"><b>09</b>Портфолио</a><div class="extra"><a class="also" href="../../ru/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>Вопросы и ответы</a><a class="also" href="../../ru/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Книги и курсы</a><a class="also" href="../../ru/review/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Задача на ревью</a></div></nav><a class="mapLink" href="../../">Карта курса<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>

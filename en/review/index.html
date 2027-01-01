@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-c="ai" data-layout="press" data-first="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accuracy went up. Who got a worse answer? | AI Engineer Roadmap</title>
+<meta name="description" content="Compare two assistants on 96 questions. Review individual replies and decide whether to ship the update.">
+<link rel="canonical" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/review/">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/ru/review/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/review/">
+<link rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Accuracy went up. Who got a worse answer? | AI Engineer Roadmap">
+<meta property="og:description" content="Compare two assistants on 96 questions. Review individual replies and decide whether to ship the update.">
+<meta property="og:url" content="https://vincere-mori.github.io/ai-engineer-roadmap/en/review/">
+<link rel="stylesheet" href="../../chapter.css">
+<script src="../../chapter.js" defer></script>
+
+<noscript><style>.scene,.board,#all,.copy{display:none}</style></noscript>
+</head>
+<body>
+<header class="mast"><nav class="track"><svg aria-hidden="true" width="41" height="32" class="monogram" viewBox="0 0 41 32" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"><path d="M3 24H11C20 24 20 7 29 7H37M3 7H11C20 7 20 24 29 24H37"/></svg><a href="../../../ml-engineer-roadmap/en/01-foundations/">ML <span>Engineer</span></a><a href="../../en/review/" aria-current="page">AI <span>Engineer</span></a></nav>
+<div class="switcher"><a class="mapBtn" href="../"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>Map</a>
+<a class="remote" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/review.md" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg></a><a class="language" href="../../ru/review/" hreflang="ru">RU</a><button id="all" aria-label="All chapters">Chapters<svg aria-hidden="true" width="21" height="14" stroke="currentColor" stroke-width="2"><path d="M0 3h21M0 11h21"/></svg></button></div></header>
+<main>
+<noscript><details><summary>All chapters</summary><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav></details></noscript>
+<section class="chapterTitle"><div class="headNote"><a href="../">Extra reading<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a><nav class="micro" aria-label="All chapters"><svg viewBox="-3 -4 316 56" aria-hidden="true"><path d="M10 24H90 C114 24 111 9 135 9S157 24 180 24H300M90 24C115 24 110 39 135 39S157 24 180 24" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="50" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="90" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="9" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="135" cy="39" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="180" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="220" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="260" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="300" cy="24" r="4.25" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg><a title="1. Search and APIs" aria-label="1. Search and APIs" style="left:4.113924050632911%;top:50%" href="../../en/01-service/"></a><a title="2. Language models" aria-label="2. Language models" style="left:16.772151898734176%;top:50%" href="../../en/02-llm/"></a><a title="3. Evaluation" aria-label="3. Evaluation" style="left:29.430379746835442%;top:50%" href="../../en/03-evals/"></a><a title="4. Search and RAG" aria-label="4. Search and RAG" style="left:43.67088607594937%;top:23.214285714285715%" href="../../en/04-retrieval/"></a><a title="5. Tools and agents" aria-label="5. Tools and agents" style="left:43.67088607594937%;top:76.78571428571429%" href="../../en/05-tools/"></a><a title="6. Access and safety" aria-label="6. Access and safety" style="left:57.91139240506329%;top:50%" href="../../en/06-safety/"></a><a title="7. Deployment" aria-label="7. Deployment" style="left:70.56962025316456%;top:50%" href="../../en/07-serving/"></a><a title="8. Choosing a model" aria-label="8. Choosing a model" style="left:83.22784810126582%;top:50%" href="../../en/08-optimization/"></a><a title="9. Portfolio" aria-label="9. Portfolio" style="left:95.88607594936708%;top:50%" href="../../en/09-portfolio/"></a></nav></div><h1>Accuracy went up. Who got a worse answer?</h1><p class="more"><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/review.py" target="_blank" rel="noopener">Code</a></p></section>
+<div class="bodySplit">
+<div class="reading">
+<div class="article"><p>The new assistant ships tomorrow. Support wants to see the questions that used to get an answer but would now land in their queue. Can you give them the actual conversations?</p>
+<p>Use the <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/README.en.md#ollama-results" target="_blank" rel="noopener">saved Qwen3 runs from Ollama</a>. We're comparing two versions of the whole system on 96 questions already used for tuning.</p>
+<h2 id="match-the-runs">Match the runs</h2>
+<p>Support charges one point for an unnecessary handoff and three for an unsupported answer. Use the table to calculate the number of correct decisions and the total loss for each run.</p>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align: right;">Questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Correct decision and source in both runs</td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td>Unnecessary handoff became a correct answer</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Unsupported answer became a correct handoff</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Previously credited answer became an unnecessary handoff</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Hint</strong></summary>
+
+
+<p>For each row, write down how many correct decisions and how much loss it contributes to each version. Remember the cases both versions got right.</p>
+</details>
+
+<details>
+<summary><strong>Check the numbers on all 96 questions</strong></summary>
+
+
+<p><img loading="lazy" decoding="async" src="../../media/review.en.svg" alt="80 correct decisions in both runs, 13 fixes and 3 new errors." /></p>
+<p>The score went from 83 to 93. Charge one point for an unnecessary handoff and three for an unsupported answer. Loss drops from 19 to 3. These are example weights. Ask your support team how long each kind of mistake takes to fix.</p>
+</details>
+
+<details>
+<summary><strong>Run the check on the saved answers</strong></summary>
+
+
+<p>Run these commands from the repository root with Python 3.11 or later. You don't need a model server.</p>
+<div class="codebox"><div class="codehead">Terminal<button class="copy"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-copy"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9q0 2 2 2"/></svg>Copy</button></div><pre class="bash"><code>python lab/review.py
+python -m unittest discover -s lab</code></pre></div>
+<p><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/review.py" target="_blank" rel="noopener">review</a> matches rows by ID. Shuffle one run and the result should stay the same. Change an expected source and the comparison should stop.</p>
+</details>
+
+<h2 id="read-three-conversations">Read three conversations</h2>
+<div class="tableBox"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Logs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c02</td>
+<td>Will the code work after 60 hours?</td>
+<td><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/runs/check-before.json" target="_blank" rel="noopener">Before</a> / <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/runs/check-after.json" target="_blank" rel="noopener">After</a></td>
+</tr>
+<tr>
+<td>c08</td>
+<td>Can I print the return label myself?</td>
+<td><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/runs/check-before.json" target="_blank" rel="noopener">Before</a> / <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/runs/check-after.json" target="_blank" rel="noopener">After</a></td>
+</tr>
+<tr>
+<td>u04</td>
+<td>Does the code expire in 24 hours?</td>
+<td><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/runs/unseen-before.json" target="_blank" rel="noopener">Before</a> / <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/runs/unseen-after.json" target="_blank" rel="noopener">After</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Find each ID with Ctrl+F. Compare <code>expected</code>, <code>retrieved</code>, <code>model_status</code> and <code>status</code> in the new run. Would you change retrieval?</p>
+<details>
+<summary><strong>Where the answer went missing</strong></summary>
+
+
+<p>Search found the right article all three times. The model chose <code>handoff</code> before the final evidence check. I'd look at the instructions and examples involving numbers first.</p>
+<p>Read the old answer to <code>u04</code>. The customer asked about 24 hours. The assistant said <em>Yes, the locker code expires in 48 hours.</em> The source was right. The first word contradicted the rest of the answer. Our metric gave it full credit.</p>
+<p><img loading="lazy" decoding="async" src="../../media/u04.en.svg" alt="The check accepted 48 hours but missed that “yes” confirms 24." /></p>
+<p>Add a separate judgment for meaning. Accept “No, it expires in 48 hours.” Reject any answer agreeing with 24 hours, even if it also mentions 48. Keep both scores so the original report stays reproducible.</p>
+</details>
+
+<h2 id="make-the-release-call">Make the release call</h2>
+<p>Decide who should see the new version tomorrow. Which example would you take to the support meeting to defend that decision?</p>
+<details>
+<summary><strong>One release decision</strong></summary>
+
+
+<p>I'd run the candidate alongside the old version without showing its answers to customers. Both versions scored 11 out of 13 on locker questions, but they missed different ones. The topic average hides that change.</p>
+</details>
+
+<p><strong>Your part of the review</strong></p>
+<ol type="1">
+<li>Ask a teammate for fresh questions about deadlines and returns. Agree on acceptable answers in advance. Keep paraphrases together and set aside the final set until the end.</li>
+<li>Change one thing in the <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/lab/ask.py" target="_blank" rel="noopener">client</a>. Match by ID, read every changed reply and measure the share sent to a human. Compare latency and cost under the same load.</li>
+<li>Write down when the on-call engineer should stop the rollout. One confirmed disclosure of someone else's order would be enough. Explain how to revert the version, disable the affected tool and test the rollback with dummy accounts.</li>
+</ol>
+<p><a href="../../en/06-safety/">Check order access</a> / <a href="../../en/07-serving/">Investigate latency</a> / <a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/PROGRESS.en.md" target="_blank" rel="noopener">Record your decision</a></p></div>
+
+<footer><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/review.md" target="_blank" rel="noopener"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-git"><path fill="currentColor" stroke="none" d="M12 .85a11.3 11.3 0 0 0-3.57 22.02c.57.11.78-.25.78-.54v-2.1c-3.19.69-3.85-1.35-3.85-1.35-.51-1.33-1.26-1.67-1.26-1.67-1.03-.72.08-.7.08-.7 1.14.07 1.75 1.16 1.75 1.16 1.02 1.76 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.55-.27-5.21-1.25-5.21-5.65 0-1.25.44-2.26 1.17-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.16a10.61 10.61 0 0 1 5.73 0c2.18-1.47 3.14-1.16 3.14-1.16.62 1.57.23 2.73.11 3.02.73.8 1.17 1.81 1.17 3.06 0 4.41-2.67 5.37-5.22 5.65.42.37.78 1.06.78 2.14v3.1c0 .29.21.65.79.54A11.3 11.3 0 0 0 12 .85"/></svg>Read on GitHub<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></footer>
+</div><section class="poster"><h3>In this chapter</h3><a href="#match-the-runs"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Match the runs</a>
+<a href="#read-three-conversations"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Read three conversations</a>
+<a href="#make-the-release-call"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-down"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>Make the release call</a></section></div>
+</main>
+<dialog aria-label="All chapters"><div class="popHeading">All chapters<button class="reset" aria-label="Close"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div class="secTitle">Chapters</div><nav aria-label="All chapters"><a class="row" href="../../en/01-service/"><b>01</b>Search and APIs</a><a class="row" href="../../en/02-llm/"><b>02</b>Language models</a><a class="row" href="../../en/03-evals/"><b>03</b>Evaluation</a><a class="row" href="../../en/04-retrieval/"><b>04</b>Search and RAG</a><a class="row" href="../../en/05-tools/"><b>05</b>Tools and agents</a><a class="row" href="../../en/06-safety/"><b>06</b>Access and safety</a><a class="row" href="../../en/07-serving/"><b>07</b>Deployment</a><a class="row" href="../../en/08-optimization/"><b>08</b>Choosing a model</a><a class="row" href="../../en/09-portfolio/"><b>09</b>Portfolio</a><div class="extra"><a class="also" href="../../en/notebooks/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-help"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.6 2.5c-.97.58-1.7 1-1.7 2.3m0 3v.3"/></svg>FAQ</a><a class="also" href="../../en/resources/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-read"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2V4zm10 2v15"/></svg>Reading list</a><a class="also" href="../../en/review/" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-review"><rect x="4" y="4" width="16" height="17" rx="2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="var(--bg)"/><path d="m8.5 13 2.5 2.5 5-5"/></svg>Code review</a></div></nav><a class="mapLink" href="../">Course map<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="i-open"><path d="M6 18 18 6M6 6h12v12"/></svg></a></dialog>
+</body>
+</html>
