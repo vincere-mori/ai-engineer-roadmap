@@ -7,7 +7,7 @@
 
 <div align="center">
 
-**Русский** / [English](README.en.md) / [Книги](docs/ru/resources.md#бесплатные-книги) / [FAQ](docs/ru/notebooks.md) &nbsp; <a href="https://github.com/vincere-mori/ai-engineer-roadmap#top" title="Вверху репозитория нажми Star"><img src="assets/star.svg" height="34" align="middle" alt="Поставить звезду"></a>
+**Русский** / [English](README.en.md) / [Книги](docs/ru/resources.md#бесплатные-книги) / [FAQ](docs/ru/notebooks.md) &nbsp; <a href="https://github.com/vincere-mori/ai-engineer-roadmap#top"><img src="assets/star.svg" height="34" align="middle" alt="Поставить звезду"></a> <sub>&nbsp;Вверху&nbsp;нажми&nbsp;<strong>Star</strong></sub>
 
 </div>
 
