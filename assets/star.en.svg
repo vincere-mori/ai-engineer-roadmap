@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="167" height="40" viewBox="0 0 167 40" role="img" aria-label="Star on GitHub">
+  <style>
+    @media (prefers-reduced-motion:no-preference){
+      @keyframes press{0%,25%,100%{transform:translateY(0)}49%,60%{transform:translateY(2px)}}
+      .stamp{animation:press .8s .35s ease-in-out}
+    }
+  </style>
+  <rect x="1" y="3" width="165" height="36" rx="5" fill="#153672"/><rect x="1" y="1" width="165" height="35" rx="5" stroke="#153672" stroke-width="1.5" fill="#e7eef4"/><path d="M6 1h33v35H6q-5 0-5-5V6q0-5 5-5" fill="#234b9c"/>
+  <g transform="translate(20 18)" stroke="#142b51" stroke-width="1.6" stroke-linejoin="round">
+    <g class="stamp"><path fill="#ffdc77" d="M0-12 3.7-4 12-3 6 3l1.6 8L0 7l-7.6 4L-6 3l-6-6 8.3-1Z"/><path fill="#f2ab38" stroke="none" d="M0 0 3.7-4 12-3ZM0 0 6 3l1.6 8ZM0 0 0 7l-7.6 4ZM0 0-6 3l-6-6ZM0 0l-3.7-4L0-12Z"/></g>
+  </g>
+  <text x="103" y="24" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#142b51">Star on GitHub</text>
+</svg>

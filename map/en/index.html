@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Engineer / Course map</title>
+<meta name="description" content="AI Engineer. Follow a customer request through retrieval, tool calls and access checks.">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/">
+<link rel="stylesheet" href="../map.css?v=1">
+<script defer src="../map.js?v=1"></script>
+</head>
+<body class="ai">
+<nav>
+<a href="https://vincere-mori.github.io/ml-engineer-roadmap/en/">ML Engineer</a>
+<a aria-current="page" href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/README.en.md">AI Engineer</a>
+<a id="lang" hreflang="ru" href="../">RU</a>
+<button id="zoom" aria-pressed="false">Zoom in</button>
+</nav>
+<main>
+<aside>
+<h1>Order 123</h1>
+<p id="lead">“Is my order ready for pickup? How long will they hold it?”</p>
+
+<p id="hint"></p>
+<section id="rail">
+<input type="range" min="0" value="0" step="1" aria-label="Animation progress">
+<div class="controls"><button id="play">Pause</button><button id="restart">Restart</button></div>
+</section>
+</aside>
+<div id="view" class="sheet" aria-label="Map with chapter and exercise links"></div>
+</main>
+<noscript><style>main,#zoom{display:none}</style><a href="https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/README.en.md">Chapters and exercises on GitHub</a></noscript>
+<script type="application/json" id="course">
+{
+  "notes": {"top":"Start by testing the service on 96 customer questions.","both":"<span><b>04</b> Look up the pickup deadline in the store policy.</span><span><b class=\"tools\">05</b> Call get_order to check the order status.</span>","access":"Can a second customer see this order? Try two test accounts.","finish":"Where does the service spend its time? Measure latency before switching models.","done":"Use the same order in your demo to show how the service checks access."},
+  "desktop": [
+    {"key":"01-extra","title":"First endpoint","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/01_service.md#build","box":[0,0,386.667,93],"labels":[["First endpoint",24]]},
+    {"key":"02-extra","title":"Run Ollama","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/02_llm.md#ollama","box":[386.667,0,386.667,93],"labels":[["Ollama",24]]},
+    {"key":"03-extra","title":"96-case review","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/review.md","box":[773.333,0,386.667,93],"labels":[["96-case review",24]]},
+    {"key":"01","title":"01. Python and FastAPI","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/01_service.md","box":[0,93,386.667,187],"x":183,"y":137,"r":32,"labels":[["Python and FastAPI",26],["Handbook search",23]]},
+    {"key":"02","title":"02. Language models","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/02_llm.md","box":[386.667,93,386.667,187],"x":580,"y":137,"r":32,"labels":[["Language models",26],["Context and when to abstain",23]]},
+    {"key":"03","title":"03. Evaluation","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/03_evals.md","box":[773.333,93,386.667,187],"x":966,"y":137,"r":32,"labels":[["Evaluation",26],["Cost of mistakes",23]]},
+    {"key":"04","title":"04. Retrieval and RAG","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/04_retrieval.md","box":[0,400,580,130],"x":300,"y":448,"r":30,"labels":[["Retrieval and RAG",29]]},
+    {"key":"05","title":"05. Tools and agents","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/05_tools.md","box":[580,400,580,130],"x":860,"y":448,"r":30,"labels":[["Tools and agents",29]]},
+    {"key":"04-extra","title":"pgvector","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/04_retrieval.md#pgvector","box":[0,530,580,77],"labels":[["pgvector",24]]},
+    {"key":"05-extra","title":"MCP","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/05_tools.md#sharing-tools-with-another-client","box":[580,530,580,77],"labels":[["MCP",24]]},
+    {"key":"06","title":"06. Access control","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/06_safety.md","box":[0,607,290,165],"x":149,"y":667,"r":32,"labels":[["Access control",26]]},
+    {"key":"07","title":"07. Monitoring","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/07_serving.md","box":[290,607,290,165],"x":430,"y":667,"r":32,"labels":[["Monitoring",26]]},
+    {"key":"08","title":"08. Model selection","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/08_optimization.md","box":[580,607,290,165],"x":711,"y":667,"r":32,"labels":[["Model selection",26]]},
+    {"key":"09","title":"09. Portfolio","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/09_portfolio.md","box":[870,607,290,165],"x":988,"y":667,"r":32,"labels":[["Portfolio",26]]},
+    {"key":"06-extra","title":"Access tests","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/06_safety.md#checks-worth-keeping","box":[0,772,290,128],"labels":[["Access tests",23]]},
+    {"key":"07-extra","title":"Langfuse","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/07_serving.md#streaming-progress","box":[290,772,290,128],"labels":[["Langfuse",23]]},
+    {"key":"08-extra","title":"LoRA","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/08_optimization.md#lora","box":[580,772,290,128],"labels":[["LoRA",23]]},
+    {"key":"09-extra","title":"Mock interview","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/09_portfolio.md#try-a-mock-interview","box":[870,772,290,128],"labels":[["Interview",23]]}
+  ],
+  "mobile": [
+    {"key":"01-extra","title":"First endpoint","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/01_service.md#build","box":[0,0,160,77],"labels":[["FastAPI",19]]},
+    {"key":"02-extra","title":"Run Ollama","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/02_llm.md#ollama","box":[160,0,160,77],"labels":[["Ollama",19]]},
+    {"key":"03-extra","title":"96-case review","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/review.md","box":[320,0,160,77],"labels":[["96 cases",19]]},
+    {"key":"01","title":"01. Python and FastAPI","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/01_service.md","box":[0,77,160,116],"x":80,"y":108,"r":22,"labels":[["Python",20]]},
+    {"key":"02","title":"02. Language models","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/02_llm.md","box":[160,77,160,116],"x":240,"y":108,"r":22,"labels":[["LLMs",20]]},
+    {"key":"03","title":"03. Evaluation","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/03_evals.md","box":[320,77,160,116],"x":400,"y":108,"r":22,"labels":[["Evaluation",20]]},
+    {"key":"04","title":"04. Retrieval and RAG","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/04_retrieval.md","box":[0,277,240,104],"x":120,"y":307,"r":22,"labels":[["Search and RAG",20]]},
+    {"key":"05","title":"05. Tools and agents","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/05_tools.md","box":[240,277,240,104],"x":360,"y":307,"r":22,"labels":[["Tools",20]]},
+    {"key":"04-extra","title":"pgvector","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/04_retrieval.md#pgvector","box":[0,381,240,76],"labels":[["pgvector",20]]},
+    {"key":"05-extra","title":"MCP","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/05_tools.md#sharing-tools-with-another-client","box":[240,381,240,76],"labels":[["MCP",20]]},
+    {"key":"06","title":"06. Access control","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/06_safety.md","box":[0,457,120,135],"x":60,"y":516,"r":22,"labels":[["Access",20]]},
+    {"key":"07","title":"07. Monitoring","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/07_serving.md","box":[120,457,120,135],"x":180,"y":516,"r":22,"labels":[["Latency",20]]},
+    {"key":"08","title":"08. Model selection","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/08_optimization.md","box":[240,457,120,135],"x":300,"y":516,"r":22,"labels":[["Model",20]]},
+    {"key":"09","title":"09. Portfolio","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/09_portfolio.md","box":[360,457,120,135],"x":420,"y":516,"r":22,"labels":[["Demo",20]]},
+    {"key":"06-extra","title":"Access tests","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/06_safety.md#checks-worth-keeping","box":[0,592,120,98],"labels":[["Tests",20]]},
+    {"key":"07-extra","title":"Langfuse","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/07_serving.md#streaming-progress","box":[120,592,120,98],"labels":[["Langfuse",20]]},
+    {"key":"08-extra","title":"LoRA","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/08_optimization.md#lora","box":[240,592,120,98],"labels":[["LoRA",20]]},
+    {"key":"09-extra","title":"Mock interview","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/en/09_portfolio.md#try-a-mock-interview","box":[360,592,120,98],"labels":[["Interview",20]]}
+  ]
+}
+</script>
+</body>
+</html>

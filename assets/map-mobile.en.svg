@@ -1,77 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="690" viewBox="0 0 480 690" role="img" aria-labelledby="title desc">
-  <title id="title">AI Engineer / chapter map</title>
-  <desc id="desc">Chapters 4 and 5 cover retrieval and tools. Check permissions for both in chapter 6.</desc>
-  <rect width="480" height="690" rx="8" fill="#e7eef4"/>
-  <g font-family="Arial,Helvetica,sans-serif">
-    <rect x="0" y="193" width="480" height="264" rx="0" fill="#d7e3ed"/>
-    <path d="M0 193h480M0 457h480" fill="none" stroke="#adc0d0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M400 108H449q18 0 18 18v85q0 17 -17 17H399" fill="none" stroke="#4b5a6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <text x="240" y="235" font-size="21" font-weight="bold" fill="#1d4595" text-anchor="middle">Build both parts of the service</text>
-    <path d="M461 177.0l6 6l6 -6" fill="none" stroke="#4b5a6f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M240 250v18 M120 307v-21q0 -18 18 -18H342q18 0 18 18v21" fill="none" stroke="#4b5a6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M360 307H449q18 0 18 18V419q0 20 -20 20H33q-20 0 -20 20" fill="none" stroke="#4b5a6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M120 307H31q-18 0 -18 18V494q0 22 22 22H60" fill="none" stroke="#4b5a6f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M7 465.0l6 6l6 -6" fill="none" stroke="#4b5a6f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M137 322q8 7 20 7h41q17 0 17 17v44q0 15 -15 15h-28" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="172" cy="405" r="5" fill="#1d4595"/>
-    <text x="158" y="412" font-size="20" font-weight="bold" fill="#1d4595" text-anchor="end">pgvector</text>
-    <circle cx="120" cy="307" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
-    <text x="120" y="314" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">04</text>
-    <text x="120" y="367" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Search and RAG</text>
-    <path d="M377 322q8 7 20 7h41q17 0 17 17v44q0 15 -15 15h-28" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="412" cy="405" r="5" fill="#1d4595"/>
-    <text x="398" y="412" font-size="20" font-weight="bold" fill="#1d4595" text-anchor="end">MCP</text>
-    <circle cx="360" cy="307" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
-    <text x="360" y="314" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">05</text>
-    <text x="360" y="367" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Tools</text>
-    <path d="M80 108H400" fill="none" stroke="#4b5a6f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M80 87V55" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="80" cy="55" r="5" fill="#1d4595"/>
-    <text x="80" y="35" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">FastAPI</text>
-    <circle cx="80" cy="108" r="22" fill="#1d4595" stroke="#1d4595" stroke-width="2.09"/>
-    <text x="80" y="115" font-size="19" font-weight="bold" fill="#e7eef4" text-anchor="middle">01</text>
-    <text x="80" y="169" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Python</text>
-    <path d="M156 102l6 6l-6 6" fill="none" stroke="#4b5a6f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M240 87V55" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="240" cy="55" r="5" fill="#1d4595"/>
-    <text x="240" y="35" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">Ollama</text>
-    <circle cx="240" cy="108" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
-    <text x="240" y="115" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">02</text>
-    <text x="240" y="169" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">LLMs</text>
-    <path d="M316 102l6 6l-6 6" fill="none" stroke="#4b5a6f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M400 87V55" fill="none" stroke="#1d4595" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="400" cy="55" r="5" fill="#1d4595"/>
-    <text x="400" y="35" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">96 cases</text>
-    <circle cx="400" cy="108" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
-    <text x="400" y="115" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">03</text>
-    <text x="400" y="169" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Evaluation</text>
-    <path d="M60 516H420" fill="none" stroke="#4b5a6f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M73 533q7 8 23 8h0q16 0 16 16v35q0 16 -16 16H60" fill="none" stroke="#1d4595" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="60" cy="608" r="5" fill="#1d4595"/>
-    <text x="60" y="642" font-size="20" font-weight="bold" fill="#1d4595" text-anchor="middle">Tests</text>
-    <circle cx="60" cy="516" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
-    <text x="60" y="523" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">06</text>
-    <text x="60" y="577" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Access</text>
-    <path d="M116 510l6 6l-6 6" fill="none" stroke="#4b5a6f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M193 533q7 8 23 8h0q16 0 16 16v35q0 16 -16 16H180" fill="none" stroke="#1d4595" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="180" cy="608" r="5" fill="#1d4595"/>
-    <text x="180" y="642" font-size="20" font-weight="bold" fill="#1d4595" text-anchor="middle">Langfuse</text>
-    <circle cx="180" cy="516" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
-    <text x="180" y="523" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">07</text>
-    <text x="180" y="577" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Latency</text>
-    <path d="M236 510l6 6l-6 6" fill="none" stroke="#4b5a6f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M313 533q7 8 23 8h0q16 0 16 16v35q0 16 -16 16H300" fill="none" stroke="#1d4595" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="300" cy="608" r="5" fill="#1d4595"/>
-    <text x="300" y="642" font-size="20" font-weight="bold" fill="#1d4595" text-anchor="middle">LoRA</text>
-    <circle cx="300" cy="516" r="22" fill="#e7eef4" stroke="#1d4595" stroke-width="2.09"/>
-    <text x="300" y="523" font-size="19" font-weight="bold" fill="#1d4595" text-anchor="middle">08</text>
-    <text x="300" y="577" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Model</text>
-    <path d="M356 510l6 6l-6 6" fill="none" stroke="#4b5a6f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M433 533q7 8 23 8h0q16 0 16 16v35q0 16 -16 16H420" fill="none" stroke="#1d4595" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 8"/>
-    <circle cx="420" cy="608" r="5" fill="#1d4595"/>
-    <text x="420" y="642" font-size="20" font-weight="bold" fill="#1d4595" text-anchor="middle">Interview</text>
-    <circle cx="420" cy="516" r="22" fill="#1d4595" stroke="#1d4595" stroke-width="2.09"/>
-    <text x="420" y="523" font-size="19" font-weight="bold" fill="#e7eef4" text-anchor="middle">09</text>
-    <text x="420" y="577" font-size="20" font-weight="bold" fill="#172337" text-anchor="middle">Demo</text>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 690" role="img" aria-label="AI Engineer. Chapters and exercises" width="480" height="690"><style>
+svg{font-family:Arial,Helvetica,sans-serif;--ink:#162941;--paper:#edf3f7;--middle:#dfeaf2;--guide:#a6bacc;--accent:#1d4a92;--dim:#45576f;--tool:#a34727;--muted:#596c80;}
+.route { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.route .guide { stroke: var(--guide); }
+.route .ink { stroke: var(--accent); }
+.route .tools { stroke: var(--tool); }
+.mapLink { outline: none; fill: var(--ink); --color: var(--accent); }
+.mapLink.tools { --color: var(--tool); }
+.mapLink.other { --color: var(--muted); fill: var(--dim); }
+.mapLink text { pointer-events: none; text-anchor: middle; }
+.mapLink .num { fill: var(--color); font-weight: bold; }
+.mapLink .label { font-weight: 600; }
+.mapLink.extra .label { font-weight: normal; fill: var(--color); }
+.mapLink .note { fill: var(--dim); }
+.mapLink .outline { fill: var(--paper); stroke: var(--color); }
+.mapLink.mid .outline { fill: var(--middle); }
+.mapLink .solid { fill: var(--color); pointer-events: none; }
+.mapLink .solid text { font-weight: bold; fill: rgb(255, 255, 255); }
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes trace0{from{opacity:0;stroke-dashoffset:1;animation-timing-function:cubic-bezier(.33333,0,.66667,.33333)}0.1%{opacity:1}13.74182%{stroke-dashoffset:0.920345}86.25818%{stroke-dashoffset:0.079655;animation-timing-function:cubic-bezier(.33333,.66667,.66667,1)}to{stroke-dashoffset:0}}
+#draw0{animation:trace0 961ms linear 425ms backwards}
+@keyframes trace1{from{opacity:0;stroke-dashoffset:1;animation-timing-function:cubic-bezier(.33333,0,.66667,.33333)}0.1%{opacity:1}13.74182%{stroke-dashoffset:0.920345}86.25818%{stroke-dashoffset:0.079655;animation-timing-function:cubic-bezier(.33333,.66667,.66667,1)}to{stroke-dashoffset:0}}
+#draw1{animation:trace1 961ms linear 1784ms backwards}
+@keyframes trace2{from{opacity:0;stroke-dashoffset:1;animation-timing-function:cubic-bezier(.33333,0,.66667,.33333)}0.1%{opacity:1}4.70355%{stroke-dashoffset:0.975916}to{stroke-dashoffset:0}}
+#draw2{animation:trace2 2806ms linear 3142ms backwards}
+@keyframes trace3{from{opacity:0;stroke-dashoffset:1;}0.1%{opacity:1}87.75367%{stroke-dashoffset:0.065226;animation-timing-function:cubic-bezier(.33333,.66667,.66667,1)}to{stroke-dashoffset:0}}
+#draw3,#draw5{animation:trace3 1078ms linear 5949ms backwards}
+@keyframes trace4{from{opacity:0;stroke-dashoffset:1;animation-timing-function:cubic-bezier(.33333,0,.66667,.33333)}0.1%{opacity:1}14.4367%{stroke-dashoffset:0.922201}to{stroke-dashoffset:0}}
+#draw4,#draw6{animation:trace4 914ms linear 8004ms backwards}
+@keyframes trace7{from{opacity:0;stroke-dashoffset:1;}0.1%{opacity:1}93.97382%{stroke-dashoffset:0.031067;animation-timing-function:cubic-bezier(.33333,.66667,.66667,1)}to{stroke-dashoffset:0}}
+#draw7{animation:trace7 2190ms linear 8919ms backwards}
+@keyframes trace8{from{opacity:0;stroke-dashoffset:1;animation-timing-function:cubic-bezier(.33333,0,.66667,.33333)}0.1%{opacity:1}19.5597%{stroke-dashoffset:0.878421}80.4403%{stroke-dashoffset:0.121579;animation-timing-function:cubic-bezier(.33333,.66667,.66667,1)}to{stroke-dashoffset:0}}
+#draw8{animation:trace8 675ms linear 11507ms backwards}
+@keyframes trace9{from{opacity:0;stroke-dashoffset:1;animation-timing-function:cubic-bezier(.33333,0,.66667,.33333)}0.1%{opacity:1}19.5597%{stroke-dashoffset:0.878421}80.4403%{stroke-dashoffset:0.121579;animation-timing-function:cubic-bezier(.33333,.66667,.66667,1)}to{stroke-dashoffset:0}}
+#draw9{animation:trace9 675ms linear 12580ms backwards}
+@keyframes trace10{from{opacity:0;stroke-dashoffset:1;animation-timing-function:cubic-bezier(.33333,0,.66667,.33333)}0.1%{opacity:1}19.5597%{stroke-dashoffset:0.878421}80.4403%{stroke-dashoffset:0.121579;animation-timing-function:cubic-bezier(.33333,.66667,.66667,1)}to{stroke-dashoffset:0}}
+#draw10{animation:trace10 675ms linear 13653ms backwards}
+@keyframes wipeRight{from{width:0}}@keyframes wipeDown{from{height:0}}
+#mask01{animation:wipeRight 195ms cubic-bezier(.33333,0,.66667,1) 0ms backwards}
+#mask02{animation:wipeRight 218ms cubic-bezier(.33333,0,.66667,1) 1386ms backwards}
+#mask03{animation:wipeRight 218ms cubic-bezier(.33333,0,.66667,1) 2744ms backwards}
+#mask04{animation:wipeDown 218ms cubic-bezier(.33333,0,.66667,1) 7026ms backwards}
+#mask05{animation:wipeDown 218ms cubic-bezier(.33333,0,.66667,1) 7026ms backwards}
+#mask06{animation:wipeDown 218ms cubic-bezier(.33333,0,.66667,1) 11109ms backwards}
+#mask07{animation:wipeRight 218ms cubic-bezier(.33333,0,.66667,1) 12182ms backwards}
+#mask08{animation:wipeRight 218ms cubic-bezier(.33333,0,.66667,1) 13255ms backwards}
+#mask09{animation:wipeRight 218ms cubic-bezier(.33333,0,.66667,1) 14328ms backwards}
+}
+</style>
+  <rect width="480" height="690" fill="var(--paper)"/>
+  <rect y="193" width="480" height="264" fill="var(--middle)"/>
+  <defs><path id="edge0" d="M102 108H218" pathLength="1"/><path id="edge1" d="M262 108H378" pathLength="1"/><path id="edge2" d="M422 108H449Q467 108 467 126V195Q467 213 449 213H258Q240 213 240 231V240" pathLength="1"/><path id="edge3" d="M240 240L230 250Q216 264 206 264H141Q120 264 120 285" pathLength="1"/><path id="edge4" d="M142 307H177Q187 307 197 317L240 360" pathLength="1"/><path id="edge5" d="M240 240L250 250Q264 264 274 264H339Q360 264 360 285" pathLength="1"/><path id="edge6" d="M338 307H303Q293 307 283 317L240 360" pathLength="1"/><path id="edge7" d="M240 360V415Q240 437 218 437H82Q60 437 60 459V494" pathLength="1"/><path id="edge8" d="M82 516H158" pathLength="1"/><path id="edge9" d="M202 516H278" pathLength="1"/><path id="edge10" d="M322 516H398" pathLength="1"/></defs>
+  <g class="route"><use class="guide" href="#edge0" stroke-width="2"/><use class="ink " id="draw0" href="#edge0" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge1" stroke-width="2"/><use class="ink " id="draw1" href="#edge1" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge2" stroke-width="2"/><use class="ink " id="draw2" href="#edge2" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge3" stroke-width="2"/><use class="ink " id="draw3" href="#edge3" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge4" stroke-width="2"/><use class="ink " id="draw4" href="#edge4" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge5" stroke-width="2"/><use class="ink tools" id="draw5" href="#edge5" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge6" stroke-width="2"/><use class="ink tools" id="draw6" href="#edge6" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge7" stroke-width="2"/><use class="ink " id="draw7" href="#edge7" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge8" stroke-width="2"/><use class="ink " id="draw8" href="#edge8" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge9" stroke-width="2"/><use class="ink " id="draw9" href="#edge9" stroke-width="3.6" stroke-dasharray="1 1.1"/><use class="guide" href="#edge10" stroke-width="2"/><use class="ink " id="draw10" href="#edge10" stroke-width="3.6" stroke-dasharray="1 1.1"/></g>
+  <g class="mapLink extra"><text class="label" x="80" y="47" font-size="19">FastAPI</text></g>
+<g class="mapLink extra"><text class="label" x="240" y="47" font-size="19">Ollama</text></g>
+<g class="mapLink extra"><text class="label" x="400" y="47" font-size="19">96 cases</text></g>
+<g class="mapLink"><circle class="outline" cx="80" cy="108" r="22" stroke-width="2.3"/><g class="num"><text x="80" y="114.65" font-size="19">01</text></g><clipPath id="wipe01"><rect id="mask01" x="58" y="86" width="44" height="44"/></clipPath>
+        <g class="solid" clip-path="url(#wipe01)"><circle cx="80" cy="108" r="22"/><text x="80" y="114.65" font-size="19">01</text></g><text class="label" x="80" y="168" font-size="20">Python</text></g>
+<g class="mapLink"><circle class="outline" cx="240" cy="108" r="22" stroke-width="2.3"/><g class="num"><text x="240" y="114.65" font-size="19">02</text></g><clipPath id="wipe02"><rect id="mask02" x="218" y="86" width="44" height="44"/></clipPath>
+        <g class="solid" clip-path="url(#wipe02)"><circle cx="240" cy="108" r="22"/><text x="240" y="114.65" font-size="19">02</text></g><text class="label" x="240" y="168" font-size="20">LLMs</text></g>
+<g class="mapLink"><circle class="outline" cx="400" cy="108" r="22" stroke-width="2.3"/><g class="num"><text x="400" y="114.65" font-size="19">03</text></g><clipPath id="wipe03"><rect id="mask03" x="378" y="86" width="44" height="44"/></clipPath>
+        <g class="solid" clip-path="url(#wipe03)"><circle cx="400" cy="108" r="22"/><text x="400" y="114.65" font-size="19">03</text></g><text class="label" x="400" y="168" font-size="20">Evaluation</text></g>
+<g class="mapLink mid"><circle class="outline" cx="120" cy="307" r="22" stroke-width="2.3"/><g class="num"><text x="120" y="313.65" font-size="19">04</text></g><clipPath id="wipe04"><rect id="mask04" x="98" y="285" width="44" height="44"/></clipPath>
+        <g class="solid" clip-path="url(#wipe04)"><circle cx="120" cy="307" r="22"/><text x="120" y="313.65" font-size="19">04</text></g><text class="label" x="120" y="367" font-size="20">Search and RAG</text></g>
+<g class="mapLink mid tools"><circle class="outline" cx="360" cy="307" r="22" stroke-width="2.3"/><g class="num"><text x="360" y="313.65" font-size="19">05</text></g><clipPath id="wipe05"><rect id="mask05" x="338" y="285" width="44" height="44"/></clipPath>
+        <g class="solid" clip-path="url(#wipe05)"><circle cx="360" cy="307" r="22"/><text x="360" y="313.65" font-size="19">05</text></g><text class="label" x="360" y="367" font-size="20">Tools</text></g>
+<g class="mapLink extra mid"><text class="label" x="120" y="412" font-size="20">pgvector</text></g>
+<g class="mapLink extra mid tools"><text class="label" x="360" y="412" font-size="20">MCP</text></g>
+<g class="mapLink"><circle class="outline" cx="60" cy="516" r="22" stroke-width="2.3"/><g class="num"><text x="60" y="522.65" font-size="19">06</text></g><clipPath id="wipe06"><rect id="mask06" x="38" y="494" width="44" height="44"/></clipPath>
+        <g class="solid" clip-path="url(#wipe06)"><circle cx="60" cy="516" r="22"/><text x="60" y="522.65" font-size="19">06</text></g><text class="label" x="60" y="576" font-size="20">Access</text></g>
+<g class="mapLink"><circle class="outline" cx="180" cy="516" r="22" stroke-width="2.3"/><g class="num"><text x="180" y="522.65" font-size="19">07</text></g><clipPath id="wipe07"><rect id="mask07" x="158" y="494" width="44" height="44"/></clipPath>
+        <g class="solid" clip-path="url(#wipe07)"><circle cx="180" cy="516" r="22"/><text x="180" y="522.65" font-size="19">07</text></g><text class="label" x="180" y="576" font-size="20">Latency</text></g>
+<g class="mapLink"><circle class="outline" cx="300" cy="516" r="22" stroke-width="2.3"/><g class="num"><text x="300" y="522.65" font-size="19">08</text></g><clipPath id="wipe08"><rect id="mask08" x="278" y="494" width="44" height="44"/></clipPath>
+        <g class="solid" clip-path="url(#wipe08)"><circle cx="300" cy="516" r="22"/><text x="300" y="522.65" font-size="19">08</text></g><text class="label" x="300" y="576" font-size="20">Model</text></g>
+<g class="mapLink"><circle class="outline" cx="420" cy="516" r="22" stroke-width="2.3"/><g class="num"><text x="420" y="522.65" font-size="19">09</text></g><clipPath id="wipe09"><rect id="mask09" x="398" y="494" width="44" height="44"/></clipPath>
+        <g class="solid" clip-path="url(#wipe09)"><circle cx="420" cy="516" r="22"/><text x="420" y="522.65" font-size="19">09</text></g><text class="label" x="420" y="576" font-size="20">Demo</text></g>
+<g class="mapLink extra"><text class="label" x="60" y="645" font-size="20">Tests</text></g>
+<g class="mapLink extra"><text class="label" x="180" y="645" font-size="20">Langfuse</text></g>
+<g class="mapLink extra"><text class="label" x="300" y="645" font-size="20">LoRA</text></g>
+<g class="mapLink extra"><text class="label" x="420" y="645" font-size="20">Interview</text></g>
+  </svg>
