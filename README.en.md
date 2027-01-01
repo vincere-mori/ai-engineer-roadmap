@@ -7,7 +7,7 @@
 
 <div align="center">
 
-[Русский](README.md) / **English** / [Books](docs/en/resources.md#free-books) / [FAQ](docs/en/notebooks.md) &nbsp; <a href="https://github.com/vincere-mori/ai-engineer-roadmap#top"><img src="assets/star.en.svg" height="34" align="middle" alt="Star on GitHub"></a> <sub>&nbsp;Click&nbsp;<strong>Star</strong>&nbsp;at&nbsp;the&nbsp;top</sub>
+[Русский](README.md) / **English** / [Books](docs/en/resources.md#free-books) / [FAQ](docs/en/notebooks.md)
 
 </div>
 
@@ -58,4 +58,8 @@ Qwen3 notebook / **[Colab](https://colab.research.google.com/github/vincere-mori
 
 ---
 
-[ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md) / [Contribute](https://github.com/vincere-mori/ai-engineer-roadmap/issues/new) / [CC BY-SA 4.0](LICENSE)
+[ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap/blob/main/README.en.md) / [AI for Beginners](https://vincere-mori.github.io/ai-for-everyone/en/) / [Contribute](https://github.com/vincere-mori/ai-engineer-roadmap/issues/new) / [CC BY-SA 4.0](LICENSE) / [Buy me a coffee](https://pay.cloudtips.ru/p/6c077990)
+
+<p align="center">
+  <a href="https://github.com/vincere-mori/ai-engineer-roadmap#top"><img src="assets/star-location.png" width="562" alt="Where to find Star on ai-engineer-roadmap"></a>
+</p>

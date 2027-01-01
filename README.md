@@ -7,7 +7,7 @@
 
 <div align="center">
 
-**Русский** / [English](README.en.md) / [Книги](docs/ru/resources.md#бесплатные-книги) / [FAQ](docs/ru/notebooks.md) &nbsp; <a href="https://github.com/vincere-mori/ai-engineer-roadmap#top"><img src="assets/star.svg" height="34" align="middle" alt="Поставить звезду"></a> <sub>&nbsp;Вверху&nbsp;нажми&nbsp;<strong>Star</strong></sub>
+**Русский** / [English](README.en.md) / [Книги](docs/ru/resources.md#бесплатные-книги) / [FAQ](docs/ru/notebooks.md)
 
 </div>
 
@@ -58,4 +58,8 @@
 
 ---
 
-[ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap) / [Предложить правку](https://github.com/vincere-mori/ai-engineer-roadmap/issues/new) / [Лицензия CC BY-SA 4.0](LICENSE)
+[ML Engineer Roadmap](https://github.com/vincere-mori/ml-engineer-roadmap) / [ИИ для начинающих](https://vincere-mori.github.io/ai-for-everyone/) / [Предложить правку](https://github.com/vincere-mori/ai-engineer-roadmap/issues/new) / [Лицензия CC BY-SA 4.0](LICENSE) / [На кофе](https://pay.cloudtips.ru/p/6c077990)
+
+<p align="center">
+  <a href="https://github.com/vincere-mori/ai-engineer-roadmap#top"><img src="assets/star-location.png" width="562" alt="Где найти Star в шапке ai-engineer-roadmap"></a>
+</p>
