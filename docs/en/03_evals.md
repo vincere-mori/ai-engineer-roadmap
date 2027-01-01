@@ -33,6 +33,8 @@ Price each kind of mistake separately. How many times does support have to answe
 <summary><strong>Compare costs and inspect the changed replies</strong></summary>
 <p></p>
 
+![Both versions got 21 of 24 right. They tie with equal costs. At three points per wrong answer, losses are 3 and 7.](../../assets/loss.en.svg)
+
 The original loses 3 points. The revision loses `1 + 2 * 3 = 7`. I'd keep the original at those prices. At one point per wrong answer, the two versions tie again.
 
 Inspect `u12` and `u18`. The revision answered questions about delivery and printing details missing from the handbook. The next filter change brought the score to [23/24](../../lab/runs/unseen-after.json). Switch to **After review** to see it. These questions have now influenced the design.

@@ -90,6 +90,8 @@ The missed question, `q06`, asks “When does my PIN expire for the locker?” T
 <summary><strong>Check your prediction</strong></summary>
 <p></p>
 
+![With locker in the question, PIN maps to code. The first question now has two matches. The rental question only matches locker.](../../assets/pin.en.svg)
+
 Even *expire* and *expires* count as different words here. At a threshold of one, the shared word *locker* is enough to retrieve the article about the code. It says nothing about rentals.
 
 In [desk.py](../../lab/desk.py), `retrieve` keeps the two-word threshold and treats *PIN* as *code* when the question also mentions a locker. Try a bank PIN as a counterexample.

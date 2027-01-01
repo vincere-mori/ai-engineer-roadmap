@@ -126,6 +126,8 @@ Group first by request ID, then by attempt number. Twenty requests and twenty-on
 <summary><strong>Check the code and interpret the result</strong></summary>
 <p></p>
 
+![The first 50 ms attempt appears twice in the log. The 80 ms retry counts once. The request contributes one 130 ms value to p95.](../../assets/retries.en.svg)
+
 ```python
 def request_p95(attempts):
     requests = {}

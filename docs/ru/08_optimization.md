@@ -80,6 +80,8 @@ python lab/check_practice.py Release
 <summary><strong>Сверить код и разобрать результат</strong></summary>
 <p></p>
 
+![Задержка p95 остаётся равной 2487,56 мс. Она укладывается в лимит 2500 мс и превышает лимит 2400 мс.](../../assets/limit.svg)
+
 ```python
 def release(before, after, limit_ms):
     _, regressions = review(before, after)

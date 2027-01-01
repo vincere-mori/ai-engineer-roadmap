@@ -128,6 +128,8 @@ python lab/check_practice.py Latency
 <summary><strong>Сверить код и разобрать результат</strong></summary>
 <p></p>
 
+![Время первой попытки 50 мс записано дважды. Вторую попытку в 80 мс прибавляем один раз. В p95 идёт одно значение 130 мс.](../../assets/retries.svg)
+
 ```python
 def request_p95(attempts):
     requests = {}

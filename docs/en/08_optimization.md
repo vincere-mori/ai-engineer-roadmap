@@ -75,6 +75,8 @@ Suppose ten address questions improved but the assistant did worse on locker cod
 <summary><strong>Check the code and interpret the result</strong></summary>
 <p></p>
 
+![The measured p95 stays at 2,487.56 ms. It meets a 2,500 ms limit and exceeds a 2,400 ms limit.](../../assets/limit.en.svg)
+
 ```python
 def release(before, after, limit_ms):
     _, regressions = review(before, after)
