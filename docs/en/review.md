@@ -68,6 +68,8 @@ Search found the right article all three times. The model chose `handoff` before
 
 Read the old answer to `u04`. The customer asked about 24 hours. The assistant said *Yes, the locker code expires in 48 hours.* The source was right. The first word contradicted the rest of the answer. Our metric gave it full credit.
 
+![The check accepted 48 hours but missed that “yes” confirms 24.](../../assets/u04.en.svg)
+
 Add a separate judgment for meaning. Accept “No, it expires in 48 hours.” Reject any answer agreeing with 24 hours, even if it also mentions 48. Keep both scores so the original report stays reproducible.
 
 </details>

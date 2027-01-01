@@ -32,6 +32,14 @@ Click a chapter to open it. Complete both branches before chapter 6.
 </p>
 
 <details>
+<summary><strong>How to follow both branches before chapter 6</strong></summary>
+<p></p>
+
+![Finish both retrieval and tools before chapter 6.](assets/routes.en.svg)
+
+</details>
+
+<details>
 <summary><strong>Chapters and exercises as a list</strong></summary>
 <p></p>
 

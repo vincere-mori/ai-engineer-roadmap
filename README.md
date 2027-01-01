@@ -32,6 +32,14 @@
 </p>
 
 <details>
+<summary><strong>Как пройти обе ветки перед главой 6</strong></summary>
+<p></p>
+
+![Перед главой 6 пройди и поиск, и инструменты.](assets/routes.svg)
+
+</details>
+
+<details>
 <summary><strong>Все главы и задания списком</strong></summary>
 <p></p>
 

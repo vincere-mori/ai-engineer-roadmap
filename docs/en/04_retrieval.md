@@ -88,6 +88,8 @@ def pack_context(ranked, chunks, budget):
     return result
 ```
 
+![The rule and exception need 90 tokens together. With 80 available, only the 20-token passage fits.](../../assets/context.en.svg)
+
 With 80 tokens only the third passage fits. With 90 the policy and its exception fit. If that third passage only lists opening hours, should the assistant answer a return question? Test that decision separately.
 
 </details>
