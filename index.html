@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Engineer / Карта курса</title>
+<meta name="description" content="AI Engineer. От поиска по справочнику до проверки доступа к заказу.">
+<link rel="alternate" hreflang="ru" href="https://vincere-mori.github.io/ai-engineer-roadmap/">
+<link rel="alternate" hreflang="en" href="https://vincere-mori.github.io/ai-engineer-roadmap/en/">
+<link rel="stylesheet" href="./map.css?v=1">
+<script defer src="./map.js?v=1"></script>
+</head>
+<body class="ai">
+<nav>
+<a href="https://vincere-mori.github.io/ml-engineer-roadmap/">ML Engineer</a>
+<a aria-current="page" href="https://github.com/vincere-mori/ai-engineer-roadmap">AI Engineer</a>
+<a id="lang" hreflang="en" href="./en/">EN</a>
+<button id="zoom" aria-pressed="false">Крупнее</button>
+</nav>
+<main>
+<aside>
+<h1>Заказ 123</h1>
+<p id="lead">«Заказ уже в пункте выдачи? Сколько дней его там хранят?»</p>
+
+<p id="hint"></p>
+<section id="rail">
+<input type="range" min="0" value="0" step="1" aria-label="Ход анимации">
+<div class="controls"><button id="play">Пауза</button><button id="restart">Сначала</button></div>
+</section>
+</aside>
+<div id="view" class="sheet" aria-label="Карта со ссылками на главы и задания"></div>
+</main>
+<noscript><style>main,#zoom{display:none}</style><a href="https://github.com/vincere-mori/ai-engineer-roadmap">Главы и задания на GitHub</a></noscript>
+<script type="application/json" id="course">
+{
+  "notes": {"top":"Сначала проверим ответы сервиса на 96 вопросах клиентов.","both":"<span><b>04</b> Срок хранения найдём в правилах.</span><span><b class=\"tools\">05</b> Статус заказа вернёт get_order.</span>","access":"Увидит ли другой клиент статус этого заказа? Проверь на двух тестовых аккаунтах.","finish":"Где сервис теряет время? Измерь задержку перед сменой модели.","done":"Для демо возьми тот же заказ и покажи, как сервис проверяет доступ."},
+  "desktop": [
+    {"key":"01-extra","title":"Первый API","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/01_service.md#как-превратить-поиск-в-api","box":[0,0,386.667,93],"labels":[["Первый API",24]]},
+    {"key":"02-extra","title":"Запуск в Ollama","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/02_llm.md#ollama","box":[386.667,0,386.667,93],"labels":[["Ollama",24]]},
+    {"key":"03-extra","title":"Разбор 96 вопросов","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/review.md","box":[773.333,0,386.667,93],"labels":[["96 вопросов",24]]},
+    {"key":"01","title":"01. Python и FastAPI","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/01_service.md","box":[0,93,386.667,187],"x":183,"y":137,"r":32,"labels":[["Python и FastAPI",26],["Поиск по справочнику",23]]},
+    {"key":"02","title":"02. Языковые модели","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/02_llm.md","box":[386.667,93,386.667,187],"x":580,"y":137,"r":32,"labels":[["Языковые модели",26],["Контекст, ответ или отказ",23]]},
+    {"key":"03","title":"03. Оценка качества","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/03_evals.md","box":[773.333,93,386.667,187],"x":966,"y":137,"r":32,"labels":[["Оценка качества",26],["Цена ошибки",23]]},
+    {"key":"04","title":"04. Поиск и RAG","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/04_retrieval.md","box":[0,400,580,130],"x":300,"y":448,"r":30,"labels":[["Поиск и RAG",29]]},
+    {"key":"05","title":"05. Инструменты","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/05_tools.md","box":[580,400,580,130],"x":860,"y":448,"r":30,"labels":[["Инструменты и агенты",29]]},
+    {"key":"04-extra","title":"pgvector","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/04_retrieval.md#postgresql-и-pgvector","box":[0,530,580,77],"labels":[["pgvector",24]]},
+    {"key":"05-extra","title":"MCP","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/05_tools.md#где-пригодится-mcp","box":[580,530,580,77],"labels":[["MCP",24]]},
+    {"key":"06","title":"06. Права доступа","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/06_safety.md","box":[0,607,290,165],"x":149,"y":667,"r":32,"labels":[["Права доступа",26]]},
+    {"key":"07","title":"07. Мониторинг","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/07_serving.md","box":[290,607,290,165],"x":430,"y":667,"r":32,"labels":[["Мониторинг",26]]},
+    {"key":"08","title":"08. Выбор модели","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/08_optimization.md","box":[580,607,290,165],"x":711,"y":667,"r":32,"labels":[["Выбор модели",26]]},
+    {"key":"09","title":"09. Портфолио","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/09_portfolio.md","box":[870,607,290,165],"x":988,"y":667,"r":32,"labels":[["Портфолио",26]]},
+    {"key":"06-extra","title":"Тесты доступа","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/06_safety.md#набор-проверок","box":[0,772,290,128],"labels":[["Тесты доступа",23]]},
+    {"key":"07-extra","title":"Langfuse","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/07_serving.md#поток-ответов-и-langfuse","box":[290,772,290,128],"labels":[["Langfuse",23]]},
+    {"key":"08-extra","title":"LoRA","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/08_optimization.md#lora","box":[580,772,290,128],"labels":[["LoRA",23]]},
+    {"key":"09-extra","title":"Интервью","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/09_portfolio.md#пробное-собеседование","box":[870,772,290,128],"labels":[["Интервью",23]]}
+  ],
+  "mobile": [
+    {"key":"01-extra","title":"Первый API","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/01_service.md#как-превратить-поиск-в-api","box":[0,0,160,77],"labels":[["FastAPI",19]]},
+    {"key":"02-extra","title":"Запуск в Ollama","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/02_llm.md#ollama","box":[160,0,160,77],"labels":[["Ollama",19]]},
+    {"key":"03-extra","title":"Разбор 96 вопросов","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/review.md","box":[320,0,160,77],"labels":[["96 вопросов",19]]},
+    {"key":"01","title":"01. Python и FastAPI","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/01_service.md","box":[0,77,160,116],"x":80,"y":108,"r":22,"labels":[["Python",20]]},
+    {"key":"02","title":"02. Языковые модели","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/02_llm.md","box":[160,77,160,116],"x":240,"y":108,"r":22,"labels":[["LLM",20]]},
+    {"key":"03","title":"03. Оценка качества","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/03_evals.md","box":[320,77,160,116],"x":400,"y":108,"r":22,"labels":[["Оценка",20]]},
+    {"key":"04","title":"04. Поиск и RAG","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/04_retrieval.md","box":[0,277,240,104],"x":120,"y":307,"r":22,"labels":[["Поиск и RAG",20]]},
+    {"key":"05","title":"05. Инструменты","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/05_tools.md","box":[240,277,240,104],"x":360,"y":307,"r":22,"labels":[["Инструменты",20]]},
+    {"key":"04-extra","title":"pgvector","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/04_retrieval.md#postgresql-и-pgvector","box":[0,381,240,76],"labels":[["pgvector",20]]},
+    {"key":"05-extra","title":"MCP","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/05_tools.md#где-пригодится-mcp","box":[240,381,240,76],"labels":[["MCP",20]]},
+    {"key":"06","title":"06. Права доступа","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/06_safety.md","box":[0,457,120,135],"x":60,"y":516,"r":22,"labels":[["Доступ",20]]},
+    {"key":"07","title":"07. Мониторинг","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/07_serving.md","box":[120,457,120,135],"x":180,"y":516,"r":22,"labels":[["Задержки",20]]},
+    {"key":"08","title":"08. Выбор модели","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/08_optimization.md","box":[240,457,120,135],"x":300,"y":516,"r":22,"labels":[["Модель",20]]},
+    {"key":"09","title":"09. Портфолио","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/09_portfolio.md","box":[360,457,120,135],"x":420,"y":516,"r":22,"labels":[["Демо",20]]},
+    {"key":"06-extra","title":"Тесты доступа","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/06_safety.md#набор-проверок","box":[0,592,120,98],"labels":[["Тесты",20]]},
+    {"key":"07-extra","title":"Langfuse","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/07_serving.md#поток-ответов-и-langfuse","box":[120,592,120,98],"labels":[["Langfuse",20]]},
+    {"key":"08-extra","title":"LoRA","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/08_optimization.md#lora","box":[240,592,120,98],"labels":[["LoRA",20]]},
+    {"key":"09-extra","title":"Интервью","url":"https://github.com/vincere-mori/ai-engineer-roadmap/blob/main/docs/ru/09_portfolio.md#пробное-собеседование","box":[360,592,120,98],"labels":[["Интервью",20]]}
+  ]
+}
+</script>
+</body>
+</html>
